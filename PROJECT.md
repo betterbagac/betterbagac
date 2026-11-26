@@ -15,7 +15,7 @@ It is **not an official government website**. See "Identity conflict" below.
 | Host | What it is | Repo |
 | --- | --- | --- |
 | `betterbagac.org` | Resident portal. The product. | this repo |
-| `transparency.betterbagac.org` | The FY2027 budget record. | separate Vite/React deploy |
+| `budget.betterbagac.org` | The FY2027 budget record. | separate Vite/React deploy |
 
 **Decision: do not merge them.** Two products, one brand.
 

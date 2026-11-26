@@ -108,7 +108,7 @@ export const siteConfig = {
 
   links: {
     /** Separate deployment: the FY2027 budget record. Not part of this app. */
-    publicRecord: "https://transparency.betterbagac.org/",
+    publicRecord: "https://budget.betterbagac.org/",
     officialPortal: "https://bagac.gov.ph/",
     facebook: "https://www.facebook.com/LGUbagac",
     transparencySeal: "https://bagac.gov.ph/transparency-seal/",

@@ -7,7 +7,7 @@ verified backlog, and the rules below.
 
 - **This is our own product.** Upstream (`BetterSolano/bettersolano`, `react-typescript` branch) is
   dormant since 2026-01-30. Never spend effort syncing from upstream; use it for inspiration only.
-- **`transparency.betterbagac.org` is not this repo.** It is a separate config-only fork of
+- **`budget.betterbagac.org` is not this repo.** It is a separate config-only fork of
   `bettergovph/transparency-portal`. Do not port its code here or merge the two.
 - **Style belongs in data, not templates.** Put branding, copy, and tokens in
   `src/data/site.config.ts`, `public/assets/css/theme.local.css`, `src/data/i18n/`, and the

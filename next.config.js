@@ -11,7 +11,7 @@ const nextConfig = {
     return [
       {
         source: "/transparency",
-        destination: "https://transparency.betterbagac.org/",
+        destination: "https://budget.betterbagac.org/",
         permanent: true,
       },
     ];

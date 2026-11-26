@@ -46,7 +46,7 @@ Two claims a neighboring product could not truthfully copy:
 ## Operating Context
 
 - **Two hosts, one brand, two products.** `betterbagac.org` is this portal.
-  `transparency.betterbagac.org` is a separate deployment (a config-only fork of
+  `budget.betterbagac.org` is a separate deployment (a config-only fork of
   `bettergovph/transparency-portal`) carrying the FY2027 budget record. They are deliberately
   not merged; this repo links to the record host rather than absorbing it.
 - **Volunteer-run**, maintained outside LGU employment, on personal time.
