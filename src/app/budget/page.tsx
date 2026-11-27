@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatPesoMillions, fy2024Finance } from "@/data/finance";
+import dpwhSource from "@/data/dpwh-projects.json";
 import { siteConfig } from "@/data/site.config";
 import { DPWHProjectsTable } from "./DPWHProjectsTable";
 
@@ -259,10 +260,43 @@ export default function BudgetPage() {
 
           <div className="dpwh-section-head">
             <h3>{t("budget-dpwh-section-title")}</h3>
-            <p>{t("budget-dpwh-section-desc")}</p>
+            <p>
+              {t("budget-dpwh-section-desc", { date: dpwhSource.summary.asOf })}
+            </p>
           </div>
 
           <DPWHProjectsTable />
+
+          <div className="infra-project-v5">
+            <div className="infra-project-main">
+              <div className="infra-project-tags">
+                <span className="infra-tag-year">{t("budget-tag-fy2027")}</span>
+                <span className="infra-tag-category">
+                  <i className="bi bi-file-earmark-bar-graph"></i>{" "}
+                  {t("budget-tag-proposed")}
+                </span>
+              </div>
+              <h3>{t("budget-fy2027-title")}</h3>
+              <p className="infra-location">
+                <i className="bi bi-geo-alt"></i> {t("budget-fy2027-desc")}
+              </p>
+            </div>
+            <div className="infra-project-footer">
+              <span className="infra-source">
+                <i className="bi bi-info-circle"></i> {t("budget-source-label")}{" "}
+                {t("budget-source-fy2027")}
+              </span>
+              <a
+                href={siteConfig.links.publicRecord}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="infra-link"
+              >
+                {t("budget-link-fy2027")}{" "}
+                <i className="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
 
           <div className="infra-project-v5">
             <div className="infra-project-main">
