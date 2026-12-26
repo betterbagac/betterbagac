@@ -24,8 +24,8 @@ wants to verify where any figure came from.
 - **Material world:** Plaza & Baldosa (Lime Plaster `#F6F1E7`, Piedra Stone `#EAE0CE`, Warm Paper
   `#FCF9F2`, Narra `#2B1D14`, Stone Muted `#5E4B3C`, Stone Rule `#D6C6AC`, Baldosa Terracotta
   `#9A3D24`, Aged Brass `#B08D4F`).
-- **Typography:** Newsreader Variable (`h1`–`h3`, `-0.01em`, `text-wrap: balance`), IBM Plex Sans
-  (body/UI, `tabular-nums`), IBM Plex Mono (`>=12px` IDs, dates, provenance stamps).
+- **Typography:** Inter Variable (`h1`–`h3` `700` bold, `-0.02em`, `text-wrap: balance`; body/UI
+  with `tabular-nums`), IBM Plex Mono (`>=12px` IDs, dates, provenance stamps).
 - **Front door:** Compact `HotlineBar` + sticky `Header` + 4px `HeaderCornice`; inline typeable
   errand counter combobox inside the SVG Capiz lattice `SearchFrame` with compact category
   `<select>`, verified-first ranking, and 4 verified bilingual quick errands; aligned `Civic Ledger`

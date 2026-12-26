@@ -16,28 +16,30 @@ colors:
   alert-vermilion: "#B82924"
 typography:
   display:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
+    fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
     fontSize: "2.5rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
+    fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
     fontSize: "2rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.2
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "'Newsreader Variable', Georgia, serif"
+    fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.3
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "'IBM Plex Sans', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "'IBM Plex Sans', sans-serif"
+    fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
@@ -120,7 +122,7 @@ button depends on English word lengths.
 **Key Characteristics:**
 - Warm lime-plaster ground with alternating Piedra Stone and Warm Paper surfaces.
 - Baldosa Terracotta as the single active accent; Aged Brass as decorative trim only.
-- Three type families with strict jobs: Newsreader (headings), IBM Plex Sans (body/UI),
+- Two type families with strict jobs: Inter Variable (headings, body, and UI) and
   IBM Plex Mono (IDs, fiscal years, dates, provenance stamps).
 - Architectural precision at 3px / 2px corners plus true 50% circles; zero resting shadows on
   content cards.
@@ -196,13 +198,11 @@ dividers, not resting shadows.
 
 Self-hosted via `@fontsource`, imported in `src/styles/global.css`:
 
-- **Display — Newsreader** (`@fontsource-variable/newsreader`, `--font-display`): headings
-  only (`h1`–`h3`, card titles, section titles). An editorial serif with optical size; never
-  paired with a second serif.
-- **Body & UI — IBM Plex Sans** (`@fontsource/ibm-plex-sans`, `--font-body`): body copy,
-  navigation, controls, tables, and labels. Use `font-variant-numeric: tabular-nums`
-  (`tabular-nums`) for figures, fees, populations, fiscal amounts, and peso columns so values
-  do not wobble.
+- **Display, Body & UI — Inter Variable** (`@fontsource-variable/inter`, `--font-display`,
+  `--font-body`): crisp, high-legibility neo-grotesque sans-serif for headings (`700` bold,
+  `-0.02em` tracking, `text-wrap: balance`), body copy, navigation, controls, tables, and
+  labels. Use `font-variant-numeric: tabular-nums` (`tabular-nums`) for figures, fees,
+  populations, fiscal amounts, and peso columns so values do not wobble.
 - **Identifiers & Stamps — IBM Plex Mono** (`@fontsource/ibm-plex-mono`, `--font-mono`):
   record IDs, contract IDs, fiscal years, dates, and provenance stamps
   (`BLGF · 2026-11-09`, `Source pending verification`). Never used for reading paragraphs
@@ -210,19 +210,20 @@ Self-hosted via `@fontsource`, imported in `src/styles/global.css`:
 
 ### Hierarchy
 
-- **Display** (Newsreader 600, `2.5rem`–`3rem`/40–48px tight): homepage hero and major page
-  titles.
-- **Headline** (Newsreader 600, `1.5rem`–`2rem`): section headings and card group titles.
-- **Title** (Newsreader 600, `1.125rem`–`1.5rem`): card titles and subsection headings.
-- **Body** (IBM Plex Sans 400, `1rem`/16px, 1.6): reading copy, capped near 70ch.
-- **Label** (IBM Plex Sans 600 or IBM Plex Mono 500, `12px` / `0.75rem` minimum floor,
+- **Display** (Inter Variable 700, `2.5rem`–`3rem`/40–48px, `-0.02em` tight): homepage hero
+  and major page titles.
+- **Headline** (Inter Variable 700, `1.5rem`–`2rem`, `-0.02em`): section headings and card
+  group titles.
+- **Title** (Inter Variable 700, `1.125rem`–`1.5rem`): card titles and subsection headings.
+- **Body** (Inter Variable 400, `1rem`/16px, 1.6): reading copy, capped near 70ch.
+- **Label** (Inter Variable 600 or IBM Plex Mono 500, `12px` / `0.75rem` minimum floor,
   uppercase with `0.06em`–`0.08em` tracking): badges, stamps, and table column headers.
   Uppercase is reserved for labels and never used for sentences or heading eyebrows.
 
 ### Named Rules
 
-**The Three-Face Rule.** Newsreader for headings, IBM Plex Sans for reading and UI, IBM Plex
-Mono for identifiers/dates/stamps. No other typeface is introduced.
+**The Two-Face Rule.** Inter Variable for headings, reading, and UI; IBM Plex Mono for
+identifiers, dates, and provenance stamps. No other typeface is introduced.
 
 **The Honest Figure Rule.** Every comparable number (fees, populations, contract amounts,
 dates) is set in tabular figures and paired with its source or provenance stamp.
@@ -340,7 +341,7 @@ cornice.
 ### Ten Doors Grid
 
 Homepage and `/services` present the 10 canonical categories in a 5×2 grid with category
-name in Newsreader, count stamp in mono aligned with the heading, and a 1px Stone Rule lattice.
+name in Inter Variable, count stamp in mono aligned with the heading, and a 1px Stone Rule lattice.
 Every cell links to its category page; no dead cells.
 
 ### OriginCard / Folklore Card

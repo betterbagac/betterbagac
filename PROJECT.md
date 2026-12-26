@@ -38,9 +38,9 @@ What shipped in Phase 1:
   localized 404 and `?lang=fil` bridge (`portal-lang` localStorage); dual-language build-time
   search index; legal/accessibility English bodies with Filipino notice.
 - **Plaza & Baldosa design system:** Lime Plaster/Piedra Stone/Warm Paper palette, Narra ink,
-  Baldosa Terracotta + Aged Brass accents, Newsreader + IBM Plex Sans + IBM Plex Mono,
+  Baldosa Terracotta + Aged Brass accents, Inter Variable + IBM Plex Mono,
   3px/2px/50% radii, zero resting shadows, 4px terracotta cornice, Capiz search frame,
-  *Lumbak + Tagak* motif divider, and OriginCard.
+  geometric Baldosa motif divider, and OriginCard.
 - **Selective React islands:** `SearchModal`, `LiveStatusBar` (honest Loading/Live/Unavailable +
   Retry), `DPWHTable`, `StatsCharts`, `ServiceFaqAccordion`, and one shared `CivicFactPopover`.
   Static reading pages (terms, privacy, accessibility, sitemap, 404) ship zero islands; legal

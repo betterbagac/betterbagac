@@ -56,8 +56,7 @@ Apply these rules to every change in this repository. They are non-negotiable.
 - Verified `#1F5E48`, ongoing/partial `#8A4610`, emergency/error `#B82924`.
 - Radii: `3px` containers, `2px` controls and stamps, `50%` circles. Zero resting card shadows. No scroll-hiding reveal animations.
 - Typography is self-hosted via `@fontsource`:
-  - `Newsreader` (`@fontsource-variable/newsreader`) for headings only; never a second serif.
-  - `IBM Plex Sans` (`@fontsource/ibm-plex-sans`) for body and UI; use `tabular-nums` for figures and tables.
+  - `Inter Variable` (`@fontsource-variable/inter`) for headings (`700`, `-0.02em`), body, and UI; use `tabular-nums` for figures and tables.
   - `IBM Plex Mono` (`@fontsource/ibm-plex-mono`) only for IDs, fiscal years, dates, and provenance stamps.
 - Define and consume tokens through `src/site/theme.css`; map them into Tailwind v4 `@theme` and shadcn variables rather than scattering raw hex values.
 

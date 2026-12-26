@@ -125,7 +125,7 @@ Two claims a neighboring product could not truthfully copy:
   municipality-agnostic and swappable.
 - **Stack:** Astro 5 (`output: "static"`), TypeScript 5 strict, Tailwind CSS v4 (`@tailwindcss/vite`),
   React 18 with selective local shadcn/ui primitive style, Chart.js + `react-chartjs-2`,
-  `lucide-react`, self-hosted `@fontsource` fonts (Newsreader, IBM Plex Sans, IBM Plex Mono),
+  `lucide-react`, self-hosted `@fontsource` fonts (Inter Variable, IBM Plex Mono),
   Vitest, Biome, pnpm, Node 20+, Vercel (`vercel.json`) + Cloudflare (`public/_redirects`).
 - **No analytics, no tracking, no accounts, no backend database, no server functions.**
 
@@ -156,7 +156,7 @@ Two claims a neighboring product could not truthfully copy:
   project's inbox is `volunteer@betterbagac.org`.
 - **License:** code MIT; civic content and compiled data Public Domain (CC0 1.0).
 - **Design identity:** Plaza & Baldosa — the Las Casas Heritage Civic Reading Room (see
-  `DESIGN.md`), with self-hosted Newsreader, IBM Plex Sans, and IBM Plex Mono.
+  `DESIGN.md`), with self-hosted Inter Variable and IBM Plex Mono.
 - **Assets:** self-hosted logo and white variants, favicon, and warm Plaza & Baldosa Open Graph
   banner under `public/assets/images/`.
 

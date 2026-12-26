@@ -16,14 +16,14 @@ bilingual routing, provenance, deployment, tests, and boundaries.
   primitives (`@radix-ui/react-accordion`, `@radix-ui/react-dialog`,
   `@radix-ui/react-popover`, `@radix-ui/react-tabs`), `clsx`, `tailwind-merge`. Local shadcn
   primitives live in `src/core/islands/ui/`; `components.json` points aliases at `@core/*`.
-- **Self-hosted fonts:** `@fontsource-variable/newsreader`, `@fontsource/ibm-plex-sans`,
-  `@fontsource/ibm-plex-mono`, imported in `src/styles/global.css`.
+- **Self-hosted fonts:** `@fontsource-variable/inter` and `@fontsource/ibm-plex-mono`,
+  imported in `src/styles/global.css`.
 - **Runtime constraints:** no server runtime, no backend functions, no database, no auth, no
   analytics or tracking. Billing is external (Filipizen links open in a new tab).
 - **Commands:** `pnpm dev` (Astro dev server, `http://localhost:4321`), `pnpm build`
   (`astro check && astro build`), `pnpm preview`, `pnpm test` (`vitest run`), `pnpm lint`
   (`biome check`), `pnpm fix` (`biome check --write`).
-- **Baseline:** Biome reports 0 errors / 0 warnings; Vitest passes 11 files / 99 tests
+- **Baseline:** Biome reports 0 errors / 0 warnings; Vitest passes 11 files / 104 tests
   including the post-build `dist/` audit.
 
 ## Modular Municipality Template Boundary

@@ -40,12 +40,12 @@ statistics, legislative records, and history in English and Filipino.
   exist only when full body copy is present.
 - **Honest live widgets** — Open-Meteo weather and Frankfurter USD→PHP exchange rate with
   explicit `Loading…`, timestamped `Live`, and `Unavailable` + `Retry` states (no silent static
-  fallbacks), plus an OpenStreetMap embed iframe.
+  fallbacks), plus a click-to-load OpenStreetMap interactive map facade.
 - **Plaza & Baldosa design** — the Las Casas heritage civic reading room: Lime Plaster
   `#F6F1E7`, Piedra Stone `#EAE0CE`, Warm Paper `#FCF9F2`, Narra ink `#2B1D14`, Baldosa
-  Terracotta `#9A3D24`, Aged Brass `#B08D4F`; self-hosted Newsreader, IBM Plex Sans, and IBM
-  Plex Mono; 3px/2px corners; zero resting card shadows; a 4px terracotta cornice, Capiz search
-  frame, *Lumbak + Tagak* engraved divider, and OriginCard folklore card.
+  Terracotta `#9A3D24`, Aged Brass `#B08D4F`; self-hosted Inter Variable and IBM Plex Mono;
+  3px/2px corners; zero resting card shadows; a 4px terracotta cornice, Capiz search frame,
+  geometric Baldosa divider, and OriginCard folklore card.
 - **Zero-JS reading pages** — static Astro pages for legal, accessibility, sitemap, 404,
   government, and data-sources routes ship no React islands; only focused interactive islands
   hydrate.
@@ -62,9 +62,9 @@ statistics, legislative records, and history in English and Filipino.
 | Charts | [Chart.js](https://www.chartjs.org/) + [react-chartjs-2](https://react-chartjs-2.js.org/) (island only) |
 | Icons | [lucide-react](https://lucide.dev/) |
 | Content | Astro 5 Content Layer (`glob()` loader) + [Zod](https://zod.dev/) schemas |
-| Fonts | Self-hosted `@fontsource` (Newsreader, IBM Plex Sans, IBM Plex Mono) |
+| Fonts | Self-hosted `@fontsource` (Inter Variable, IBM Plex Mono) |
 | SEO | `@astrojs/sitemap` (`sitemap-index.xml` / `sitemap-0.xml`) + `robots.txt` |
-| Maps & live data | OpenStreetMap embed iframe, Open-Meteo, Frankfurter |
+| Maps & live data | Click-to-load OpenStreetMap facade, Open-Meteo, Frankfurter |
 | Testing | [Vitest](https://vitest.dev/) + Testing Library (unit, schema, island, post-build `dist/` audit) |
 | Tooling | [Biome](https://biomejs.dev/) (lint + format, 0 errors / 0 warnings), [pnpm](https://pnpm.io/) |
 
