@@ -1,0 +1,25 @@
+---
+import ServiceDetailPage from "@core/pages/ServiceDetailPage.astro";
+import { getInternalServices } from "@core/lib/services";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services");
+  const internal = getInternalServices(
+    services.map((entry) => entry.data),
+  );
+
+  return internal
+    .filter((service) => Boolean(service.slug ?? service.id))
+    .map((service) => ({
+      params: { slug: service.slug ?? service.id ?? "" },
+    }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) {
+  throw new Error("Missing slug route parameter");
+}
+---
+
+<ServiceDetailPage lang="fil" slug={slug} />

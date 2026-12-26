@@ -1,0 +1,151 @@
+---
+import ServiceCard from "@core/components/ServiceCard.astro";
+import TenDoorsGrid from "@core/components/TenDoorsGrid.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import SearchModal from "@core/islands/SearchModal";
+import PageShell from "@core/layouts/PageShell.astro";
+import { buildSearchIndex } from "@core/lib/search";
+import { resolveLocalizedText } from "@core/lib/services";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [categoryEntries, serviceEntries] = await Promise.all([
+  getCollection("categories"),
+  getCollection("services"),
+]);
+
+const allServices = serviceEntries.map((entry) => entry.data);
+const allCategories = categoryEntries.map((entry) => entry.data);
+
+const sortedCategories = [...categoryEntries].sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+const searchEntries = buildSearchIndex(allServices, allCategories);
+const searchCategories = sortedCategories.map((entry) => ({
+  id: entry.data.id ?? entry.data.slug ?? entry.id,
+  name: resolveLocalizedText(entry.data.name, lang),
+}));
+
+const externalServices = serviceEntries
+  .map((entry) => entry.data)
+  .filter((service) => Boolean(service.externalUrl))
+  .sort((a, b) => a.title.en.localeCompare(b.title.en));
+
+const sourceFilePath =
+  lang === "fil"
+    ? "src/pages/fil/services/index.astro"
+    : "src/pages/services/index.astro";
+const intro = tChrome(lang, "services.intro");
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "services.title")}
+  description={intro}
+  canonicalPath="/services"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.services")}
+        </li>
+      </ol>
+    </nav>
+
+    <header
+      class="mt-4 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <div class="min-w-0">
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {tChrome(lang, "services.eyebrow")}
+        </p>
+        <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+          {tChrome(lang, "services.title")}
+        </h1>
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+          {intro}
+        </p>
+      </div>
+      <div class="shrink-0">
+        <SearchModal
+          client:load
+          lang={lang}
+          entries={searchEntries}
+          categories={searchCategories}
+        />
+      </div>
+    </header>
+
+    <section class="mt-10" aria-labelledby="ten-doors-heading">
+      <h2
+        id="ten-doors-heading"
+        class="font-display text-2xl font-semibold text-ink"
+      >
+        {tChrome(lang, "home.tenDoorsTitle")}
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "home.tenDoorsIntro")}
+      </p>
+      <TenDoorsGrid
+        categories={allCategories}
+        services={allServices}
+        lang={lang}
+        class="mt-4"
+        ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
+      />
+    </section>
+
+    <section class="mt-12" aria-labelledby="online-filipizen-heading">
+      <div
+        class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-3"
+      >
+        <div class="min-w-0">
+          <h2
+            id="online-filipizen-heading"
+            class="font-display text-2xl font-semibold text-ink"
+          >
+            {tChrome(lang, "services.onlineTitle")}
+          </h2>
+          <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "services.onlineIntro")}
+          </p>
+        </div>
+        <span class="rounded-[var(--radius-stamp)] border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+          {tChrome(lang, "services.count", {
+            count: externalServices.length,
+          })}
+        </span>
+      </div>
+
+      <ul class="mt-4 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          externalServices.map((service) => (
+            <li>
+              <ServiceCard service={service} lang={lang} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</PageShell>

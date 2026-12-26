@@ -1,0 +1,115 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import { resolveLocalizedService } from "@core/lib/services";
+import type { Service } from "@core/schemas";
+
+interface Props {
+  service: Service;
+  lang: Lang;
+  class?: string;
+}
+
+const { service, lang, class: className = "" } = Astro.props;
+
+const resolved = resolveLocalizedService(service, lang);
+const isExternal = Boolean(resolved.externalUrl);
+const href = isExternal
+  ? resolved.externalUrl!
+  : localizePath(`/service-details/${resolved.slug}`, lang);
+
+const badgeBase =
+  "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em]";
+const onlineBadgeClass = `${badgeBase} border-accent text-accent`;
+const partialBadgeClass = `${badgeBase} border-[var(--status-warn)] text-[var(--status-warn)]`;
+
+const showOffice = resolved.office.trim().length > 0;
+const showFee =
+  typeof resolved.fee === "string" && resolved.fee.trim().length > 0;
+const showTime =
+  typeof resolved.processingTime === "string" &&
+  resolved.processingTime.trim().length > 0;
+const hasMeta = showOffice || showFee || showTime;
+---
+
+<a
+  href={href}
+  {...(isExternal
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {})}
+  class:list={[
+    "group flex h-full flex-col rounded-[var(--radius-container)] border border-border bg-surface p-4 transition-colors duration-150 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <h3
+      class="font-display text-lg font-semibold leading-snug text-ink transition-colors duration-150 group-hover:text-accent"
+    >
+      {resolved.title}
+    </h3>
+    {
+      isExternal && (
+        <span class={onlineBadgeClass}>
+          {tChrome(lang, "service.online")}
+          <span aria-hidden="true" class="ml-1">
+            ↗
+          </span>
+        </span>
+      )
+    }
+    {
+      resolved.isPartial && !isExternal && (
+        <span class={partialBadgeClass}>
+          {tChrome(lang, "service.partialBadge")}
+        </span>
+      )
+    }
+  </div>
+
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+    {resolved.description}
+  </p>
+
+  {
+    hasMeta && (
+      <dl class="mt-3 space-y-1 border-t border-border pt-3 text-xs text-ink-muted">
+        {showOffice && (
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt>{tChrome(lang, "service.office")}:</dt>
+            <dd class="text-ink">{resolved.office}</dd>
+          </div>
+        )}
+        {showFee && (
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt>{tChrome(lang, "service.fee")}:</dt>
+            <dd class="tabular-nums text-ink">{resolved.fee}</dd>
+          </div>
+        )}
+        {showTime && (
+          <div class="flex flex-wrap gap-x-1.5">
+            <dt>{tChrome(lang, "service.processingTime")}:</dt>
+            <dd class="tabular-nums text-ink">{resolved.processingTime}</dd>
+          </div>
+        )}
+      </dl>
+    )
+  }
+
+  {
+    isExternal && (
+      <span
+        aria-hidden="true"
+        class="mt-3 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted transition-colors duration-150 group-hover:text-accent"
+      >
+        {tChrome(lang, "service.externalLink")}
+        <span>↗</span>
+      </span>
+    )
+  }
+  {
+    isExternal && (
+      <span class="sr-only">{tChrome(lang, "common.openInNewTab")}</span>
+    )
+  }
+</a>

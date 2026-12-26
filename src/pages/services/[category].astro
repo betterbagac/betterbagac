@@ -1,0 +1,36 @@
+---
+import ServiceCategoryPage from "@core/pages/ServiceCategoryPage.astro";
+import { getInternalServices } from "@core/lib/services";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const [categories, services] = await Promise.all([
+    getCollection("categories"),
+    getCollection("services"),
+  ]);
+  const internalCategoryIds = new Set(
+    getInternalServices(services.map((entry) => entry.data)).map(
+      (service) => service.categoryId,
+    ),
+  );
+
+  return categories
+    .filter((entry) =>
+      internalCategoryIds.has(
+        entry.data.id ?? entry.data.slug ?? entry.id,
+      ),
+    )
+    .map((entry) => ({
+      params: {
+        category: entry.data.slug ?? entry.data.id ?? entry.id,
+      },
+    }));
+}
+
+const category = Astro.params.category;
+if (!category) {
+  throw new Error("Missing category route parameter");
+}
+---
+
+<ServiceCategoryPage lang="en" categoryId={category} />

@@ -1,0 +1,504 @@
+---
+import CivicFact from "@core/components/CivicFact.astro";
+import HistoryTimeline from "@core/components/HistoryTimeline.astro";
+import TenDoorsGrid from "@core/components/TenDoorsGrid.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import LiveStatusBar from "@core/islands/LiveStatusBar";
+import SearchModal from "@core/islands/SearchModal";
+import PageShell from "@core/layouts/PageShell.astro";
+import type { CivicFactPayload } from "@core/lib/civic-fact";
+import { buildSearchIndex } from "@core/lib/search";
+import { resolveLocalizedText } from "@core/lib/services";
+import { siteConfig } from "@site/municipality.config";
+import { MotifDivider, OriginCard, SearchFrame } from "@site/motifs";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [
+  categoryEntries,
+  serviceEntries,
+  newsEntries,
+  financeEntries,
+  dpwhEntries,
+  statisticsEntries,
+  historyEntries,
+] = await Promise.all([
+  getCollection("categories"),
+  getCollection("services"),
+  getCollection("news"),
+  getCollection("finance"),
+  getCollection("dpwh"),
+  getCollection("statistics"),
+  getCollection("history"),
+]);
+
+const municipality = siteConfig.municipalityName;
+const province = siteConfig.province;
+
+const categories = categoryEntries.map((entry) => entry.data);
+const services = serviceEntries.map((entry) => entry.data);
+
+const searchEntries = buildSearchIndex(services, categories);
+const searchCategories = [...categoryEntries]
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .map((entry) => ({
+    id: entry.data.id ?? entry.data.slug ?? entry.id,
+    name: resolveLocalizedText(entry.data.name, lang),
+  }));
+
+const quickErrandSlugs = [
+  "birth-certificate",
+  "business-permit-new",
+  "real-property-tax",
+  "barangay-clearance",
+];
+const quickErrands = quickErrandSlugs
+  .map((slug) =>
+    services.find(
+      (service) => service.slug === slug && !service.externalUrl,
+    ),
+  )
+  .filter((service): service is NonNullable<typeof service> =>
+    Boolean(service),
+  );
+if (quickErrands.length < 4) {
+  for (const service of services) {
+    if (quickErrands.length >= 4) break;
+    if (
+      !service.externalUrl &&
+      !quickErrands.some((item) => item.slug === service.slug)
+    ) {
+      quickErrands.push(service);
+    }
+  }
+}
+const quickErrandItems = quickErrands.slice(0, 4);
+
+const statisticsEntry = statisticsEntries[0];
+const statistics = statisticsEntry?.data;
+const populationValue = statistics
+  ? statistics.population.toLocaleString("en-PH")
+  : "—";
+const populationFact: CivicFactPayload | null =
+  statistics && statisticsEntry
+    ? {
+        ...statistics.provenance,
+        ...(statisticsEntry.filePath
+          ? { filePath: statisticsEntry.filePath }
+          : {}),
+        recordId: "statistics.population",
+        label: tChrome(lang, "home.population"),
+        value: populationValue,
+      }
+    : null;
+
+const financeEntry = financeEntries[0];
+const finance = financeEntry?.data;
+const revenueValue =
+  finance !== undefined
+    ? `₱${(finance.receipts.total / 1_000_000).toFixed(1)}M`
+    : "—";
+const revenueLabel =
+  finance !== undefined
+    ? tChrome(lang, "home.fyRevenue", { year: String(finance.fiscalYear) })
+    : tChrome(lang, "home.fyRevenue", { year: "—" });
+const revenueFact: CivicFactPayload | null =
+  finance && financeEntry
+    ? {
+        ...finance.provenance,
+        ...(financeEntry.filePath
+          ? { filePath: financeEntry.filePath }
+          : {}),
+        recordId: `finance.fy${finance.fiscalYear}.receipts.total`,
+        label: revenueLabel,
+        value: revenueValue,
+      }
+    : null;
+
+const dpwhEntry = dpwhEntries[0];
+const dpwh = dpwhEntry?.data;
+const contractsValue = dpwh
+  ? dpwh.summary.totalProjects.toLocaleString("en-PH")
+  : "—";
+const contractsFact: CivicFactPayload | null =
+  dpwh && dpwhEntry
+    ? {
+        ...dpwh.provenance,
+        ...(dpwhEntry.filePath ? { filePath: dpwhEntry.filePath } : {}),
+        recordId: "dpwh.summary.totalProjects",
+        label: tChrome(lang, "home.dpwhContracts"),
+        value: contractsValue,
+      }
+    : null;
+
+const sortedNews = [...newsEntries].sort((a, b) => {
+  const dateA = a.data.date ?? a.data.publishedAt ?? "";
+  const dateB = b.data.date ?? b.data.publishedAt ?? "";
+  if (dateA === dateB) return a.data.title.en.localeCompare(b.data.title.en);
+  return dateB.localeCompare(dateA);
+});
+const latestUpdates = sortedNews.slice(0, 3).map((entry) => {
+  const summarySource = entry.data.summary ?? entry.data.description;
+  const date = entry.data.date ?? entry.data.publishedAt ?? "";
+  const fact: CivicFactPayload = {
+    ...entry.data.provenance,
+    ...(entry.filePath ? { filePath: entry.filePath } : {}),
+    recordId: `news/${entry.data.slug ?? entry.data.id ?? entry.id}`,
+  };
+  return {
+    slug: entry.data.slug ?? entry.data.id ?? entry.id,
+    title: resolveLocalizedText(entry.data.title, lang),
+    summary: summarySource
+      ? resolveLocalizedText(summarySource, lang)
+      : "",
+    category: entry.data.category
+      ? resolveLocalizedText(entry.data.category, lang)
+      : "",
+    date,
+    fact,
+  };
+});
+
+const historyData = historyEntries[0]?.data;
+
+const { latitude, longitude, label: geoLabel, mapBbox } = siteConfig.geo;
+const [west, south, east, north] = mapBbox;
+const osmEmbedUrl =
+  "https://www.openstreetmap.org/export/embed.html" +
+  `?bbox=${encodeURIComponent(`${west},${south},${east},${north}`)}` +
+  "&layer=mapnik" +
+  `&marker=${encodeURIComponent(`${latitude},${longitude}`)}`;
+const osmLink =
+  `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}` +
+  `#map=15/${latitude}/${longitude}`;
+
+const sourceFilePath =
+  lang === "fil" ? "src/pages/fil/index.astro" : "src/pages/index.astro";
+---
+
+<PageShell
+  lang={lang}
+  title={siteConfig.title}
+  description={siteConfig.description}
+  canonicalPath="/"
+  sourceFilePath={sourceFilePath}
+>
+  <section class="border-b border-border bg-band">
+    <div
+      class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:py-12"
+    >
+      <div class="min-w-0">
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {tChrome(lang, "home.eyebrow", { municipality, province })}
+        </p>
+        <h1
+          class="mt-2 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl"
+        >
+          {tChrome(lang, "home.heroTitle", { municipality })}
+        </h1>
+        <p class="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
+          {tChrome(lang, "home.heroSubtitle")}
+        </p>
+
+        <SearchFrame class="mt-6">
+          <div class="space-y-3">
+            <SearchModal
+              client:load
+              lang={lang}
+              entries={searchEntries}
+              categories={searchCategories}
+              triggerVariant="hero"
+            />
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                {tChrome(lang, "home.quickErrands")}
+              </p>
+              <ul class="mt-2 flex list-none flex-wrap gap-2">
+                {
+                  quickErrandItems.map((service) => (
+                    <li>
+                      <a
+                        href={localizePath(
+                          `/service-details/${service.slug ?? service.id ?? ""}`,
+                          lang,
+                        )}
+                        class="inline-flex items-center rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+                      >
+                        {resolveLocalizedText(service.title, lang)}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </SearchFrame>
+      </div>
+
+      <div class="min-w-0 space-y-4">
+        <section
+          aria-labelledby="civic-ledger-heading"
+          class="rounded-[var(--radius-container)] border border-border bg-surface p-5 sm:p-6"
+        >
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+            {tChrome(lang, "home.ledgerEyebrow")}
+          </p>
+          <h2
+            id="civic-ledger-heading"
+            class="mt-1 font-display text-2xl font-semibold text-ink"
+          >
+            {tChrome(lang, "home.ledgerTitle")}
+          </h2>
+          <dl class="mt-4 divide-y divide-border">
+            {
+              populationFact && (
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 first:pt-0">
+                  <dt class="text-sm text-ink-muted">
+                    {tChrome(lang, "home.population")}
+                  </dt>
+                  <dd class="text-right">
+                    <CivicFact payload={populationFact} lang={lang}>
+                      <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                        {populationValue}
+                      </span>
+                    </CivicFact>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              revenueFact && (
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <dt class="text-sm text-ink-muted">{revenueLabel}</dt>
+                  <dd class="text-right">
+                    <CivicFact payload={revenueFact} lang={lang}>
+                      <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                        {revenueValue}
+                      </span>
+                    </CivicFact>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              contractsFact && (
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 last:pb-0">
+                  <dt class="text-sm text-ink-muted">
+                    {tChrome(lang, "home.dpwhContracts")}
+                  </dt>
+                  <dd class="text-right">
+                    <CivicFact payload={contractsFact} lang={lang}>
+                      <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                        {contractsValue}
+                      </span>
+                    </CivicFact>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+        </section>
+
+        <LiveStatusBar
+          client:load
+          lang={lang}
+          latitude={siteConfig.geo.latitude}
+          longitude={siteConfig.geo.longitude}
+          locationLabel={siteConfig.geo.label}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="ten-doors-heading">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2
+          id="ten-doors-heading"
+          class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+        >
+          {tChrome(lang, "home.tenDoorsTitle")}
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "home.tenDoorsIntro")}
+        </p>
+      </div>
+      <a
+        href={localizePath("/services", lang)}
+        class="rounded-[var(--radius-control)] font-mono text-[11px] uppercase tracking-[0.08em] text-accent underline-offset-2 hover:underline"
+      >
+        {tChrome(lang, "services.title")}
+        <span aria-hidden="true" class="ml-1">→</span>
+      </a>
+    </div>
+    <TenDoorsGrid
+      categories={categories}
+      services={services}
+      lang={lang}
+      class="mt-5"
+      ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
+    />
+  </section>
+
+  <section
+    class="border-y border-border bg-band"
+    aria-labelledby="latest-updates-heading"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <div
+        class="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3"
+      >
+        <h2
+          id="latest-updates-heading"
+          class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+        >
+          {tChrome(lang, "home.latestUpdates")}
+        </h2>
+        <a
+          href={localizePath("/news", lang)}
+          class="rounded-[var(--radius-control)] font-mono text-[11px] uppercase tracking-[0.08em] text-accent underline-offset-2 hover:underline"
+        >
+          {tChrome(lang, "home.latestUpdatesLink")}
+          <span aria-hidden="true" class="ml-1">→</span>
+        </a>
+      </div>
+
+      {
+        latestUpdates.length === 0 ? (
+          <p class="mt-4 text-sm text-ink-muted">
+            {tChrome(lang, "home.noUpdates")}
+          </p>
+        ) : (
+          <ul class="mt-4 grid list-none gap-4 md:grid-cols-3">
+            {latestUpdates.map((update) => (
+              <li>
+                <article class="flex h-full flex-col rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    {update.category && (
+                      <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
+                        {update.category}
+                      </span>
+                    )}
+                    {update.date && (
+                      <time
+                        datetime={update.date}
+                        class="font-mono text-[11px] tabular-nums text-ink-muted"
+                      >
+                        {update.date}
+                      </time>
+                    )}
+                  </div>
+                  <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink">
+                    {update.title}
+                  </h3>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {update.summary}
+                  </p>
+                  <div class="mt-3 border-t border-border pt-3">
+                    <CivicFact payload={update.fact} lang={lang} />
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4">
+    <MotifDivider lang={lang} />
+  </div>
+
+  {
+    historyData && (
+      <section
+        class="border-y border-border bg-band"
+        aria-labelledby="history-heading"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-10">
+          <h2
+            id="history-heading"
+            class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+          >
+            {tChrome(lang, "home.historyTitle")}
+          </h2>
+          <div class="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
+            <div class="min-w-0">
+              <HistoryTimeline entries={historyData.timeline} lang={lang} />
+            </div>
+            <div class="min-w-0">
+              <OriginCard lang={lang} originCard={historyData.originCard} />
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    class="mx-auto max-w-6xl px-4 py-10"
+    aria-labelledby="location-heading"
+  >
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+      <div class="min-w-0">
+        <h2
+          id="location-heading"
+          class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+        >
+          {tChrome(lang, "home.locationTitle")}
+        </h2>
+        <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "home.locationIntro")}
+        </p>
+        <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {
+            tChrome(lang, "home.hallAttribution", {
+              municipality,
+              province,
+            })
+          }
+        </p>
+        <address class="mt-2 not-italic text-sm leading-relaxed text-ink">
+          {siteConfig.contact.hallAddress}
+        </address>
+        <p class="mt-1 text-sm text-ink-muted">
+          {tChrome(lang, "home.officeHoursLabel")}:
+          <span class="tabular-nums">{siteConfig.contact.hours}</span>
+        </p>
+        <p class="mt-3 max-w-prose text-xs leading-relaxed text-ink-muted">
+          {
+            tChrome(lang, "footer.municipalityAttribution", {
+              municipality,
+            })
+          }
+        </p>
+        <a
+          href={osmLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+        >
+          {tChrome(lang, "home.viewOnOsm")}
+          <span aria-hidden="true" class="ml-1">↗</span>
+          <span class="sr-only">{tChrome(lang, "common.openInNewTab")}</span>
+        </a>
+      </div>
+      <div class="overflow-hidden rounded-[var(--radius-container)] border border-border bg-surface">
+        <iframe
+          src={osmEmbedUrl}
+          title={tChrome(lang, "home.mapTitle", { place: geoLabel })}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="block h-80 w-full border-0"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</PageShell>

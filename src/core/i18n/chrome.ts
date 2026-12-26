@@ -153,6 +153,45 @@ const enMessages = {
   "live.offline":
     "Live data unavailable. Values are not shown when unavailable.",
 
+  "breadcrumb.label": "Breadcrumb",
+  "breadcrumb.home": "Home",
+
+  "home.eyebrow": "Independent civic guide · {municipality}, {province}",
+  "home.heroTitle": "The {municipality} errand counter",
+  "home.heroSubtitle":
+    "Search verified municipal services, steps, fees, and offices in plain language.",
+  "home.quickErrands": "Quick errands",
+  "home.ledgerEyebrow": "Verified public figures",
+  "home.ledgerTitle": "Civic Ledger",
+  "home.population": "Population",
+  "home.fyRevenue": "FY {year} Revenue",
+  "home.dpwhContracts": "DPWH Contracts",
+  "home.tenDoorsTitle": "Ten Doors Service Directory",
+  "home.tenDoorsIntro":
+    "Ten categories cover every municipal service and online payment window.",
+  "home.latestUpdates": "Latest Updates",
+  "home.latestUpdatesLink": "All updates",
+  "home.noUpdates": "No updates yet.",
+  "home.historyTitle": "History & Origin",
+  "home.locationTitle": "Visit the Municipal Hall",
+  "home.locationIntro":
+    "The Municipal Hall serves residents during official LGU office hours.",
+  "home.mapTitle": "Map of {place}",
+  "home.hallAttribution":
+    "Municipal Hall address · Municipality of {municipality}, {province}",
+  "home.viewOnOsm": "Open larger map",
+  "home.officeHoursLabel": "Office hours",
+
+  "services.eyebrow": "Municipal service directory",
+  "services.title": "Services",
+  "services.intro":
+    "Browse all ten categories or search for the errand you need.",
+  "services.categoryEyebrow": "Service category",
+  "services.count": "{count} services",
+  "services.onlineTitle": "Online / Filipizen",
+  "services.onlineIntro":
+    "Pay and file online through the Municipality's Filipizen partner pages. Each link opens an external website in a new tab.",
+
   "service.quickStats": "Quick facts",
   "service.steps": "Steps",
   "service.requirements": "Requirements",
@@ -169,6 +208,12 @@ const enMessages = {
   "service.backToServices": "Back to services",
   "service.browseCategory": "Browse category",
   "service.partialTitle": "Partial information",
+  "service.partialHeading": "Still documenting",
+  "service.partialFields": "Details on file",
+  "service.trunkline": "LGU trunkline",
+  "service.officeAttribution":
+    "Contact details belong to the Municipality of {municipality}, {province}.",
+  "service.finalStep": "Final step",
   "service.partialBadge": "Partial",
   "service.partialNotice":
     "This page shows only the verified details we hold so far. Missing steps, fees, or requirements are not invented — please confirm with the office.",
@@ -404,6 +449,45 @@ const filMessages = {
   "live.offline":
     "Hindi available ang live na datos. Hindi ipinapakita ang mga halaga kapag hindi available.",
 
+  "breadcrumb.label": "Breadcrumb",
+  "breadcrumb.home": "Tahanan",
+
+  "home.eyebrow": "Malayang gabay sibiko · {municipality}, {province}",
+  "home.heroTitle": "Ang counter ng serbisyo sa {municipality}",
+  "home.heroSubtitle":
+    "Hanapin ang mga na-verify na serbisyo, hakbang, bayad, at tanggapan ng munisipalidad sa simpleng wika.",
+  "home.quickErrands": "Mabilisang transaksyon",
+  "home.ledgerEyebrow": "Mga na-verify na pampublikong numero",
+  "home.ledgerTitle": "Talaang Sibiko",
+  "home.population": "Populasyon",
+  "home.fyRevenue": "Kita ng FY {year}",
+  "home.dpwhContracts": "Mga Kontrata ng DPWH",
+  "home.tenDoorsTitle": "Sampung Pinto na Direktoryo ng Serbisyo",
+  "home.tenDoorsIntro":
+    "Sampung kategorya ang sumasaklaw sa lahat ng serbisyo ng munisipalidad at online na bayaran.",
+  "home.latestUpdates": "Pinakabagong Balita",
+  "home.latestUpdatesLink": "Lahat ng balita",
+  "home.noUpdates": "Wala pang balita.",
+  "home.historyTitle": "Kasaysayan at Pinagmulan",
+  "home.locationTitle": "Bisitahin ang Munisipyo",
+  "home.locationIntro":
+    "Naglilingkod ang Munisipyo sa mga residente sa mga opisyal na oras ng tanggapan ng LGU.",
+  "home.mapTitle": "Mapa ng {place}",
+  "home.hallAttribution":
+    "Tirahan ng Munisipyo · Munisipalidad ng {municipality}, {province}",
+  "home.viewOnOsm": "Buksan ang mas malaking mapa",
+  "home.officeHoursLabel": "Oras ng opisina",
+
+  "services.eyebrow": "Direktoryo ng serbisyo ng munisipalidad",
+  "services.title": "Mga Serbisyo",
+  "services.intro":
+    "Tingnan ang lahat ng sampung kategorya o hanapin ang transaksyong kailangan mo.",
+  "services.categoryEyebrow": "Kategorya ng serbisyo",
+  "services.count": "{count} serbisyo",
+  "services.onlineTitle": "Online / Filipizen",
+  "services.onlineIntro":
+    "Magbayad at mag-file online sa pamamagitan ng mga pahina ng Filipizen ng Munisipalidad. Ang bawat link ay magbubukas ng panlabas na website sa bagong tab.",
+
   "service.quickStats": "Mabilisang detalye",
   "service.steps": "Mga Hakbang",
   "service.requirements": "Mga Kinakailangan",
@@ -420,6 +504,12 @@ const filMessages = {
   "service.backToServices": "Bumalik sa mga serbisyo",
   "service.browseCategory": "Tingnan ang kategorya",
   "service.partialTitle": "Bahagyang impormasyon",
+  "service.partialHeading": "Kasalukuyang idinodokumento",
+  "service.partialFields": "Mga detalye sa tala",
+  "service.trunkline": "Pangunahing linya ng LGU",
+  "service.officeAttribution":
+    "Ang mga detalye ng ugnayan ay pag-aari ng Munisipalidad ng {municipality}, {province}.",
+  "service.finalStep": "Huling hakbang",
   "service.partialBadge": "Bahagya",
   "service.partialNotice":
     "Ang pahinang ito ay mayroon lamang ng mga na-verify na detalye na hawak namin sa ngayon. Hindi ginagawa o hinuhulaan ang mga kulang na hakbang, bayad, o kinakailangan — pakikumpirma sa tanggapan.",
