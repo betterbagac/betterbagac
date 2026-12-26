@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://betterbagac.org/sitemap-index.xml

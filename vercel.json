@@ -1,0 +1,64 @@
+{
+  "redirects": [
+    {
+      "source": "/transparency",
+      "destination": "https://transparency.betterbagac.org/",
+      "statusCode": 308
+    },
+    {
+      "source": "/sitemap-page",
+      "destination": "/sitemap",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/certificates.html",
+      "destination": "/services/certificates",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/business.html",
+      "destination": "/services/business",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/tax-payments.html",
+      "destination": "/services/tax-payments",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/social-services.html",
+      "destination": "/services/social-services",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/health.html",
+      "destination": "/services/health",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/agriculture.html",
+      "destination": "/services/agriculture",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/infrastructure.html",
+      "destination": "/services/infrastructure",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/education.html",
+      "destination": "/services/education",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/public-safety.html",
+      "destination": "/services/public-safety",
+      "statusCode": 308
+    },
+    {
+      "source": "/services/environment.html",
+      "destination": "/services/environment",
+      "statusCode": 308
+    }
+  ]
+}
