@@ -1,0 +1,550 @@
+---
+import CivicFact from "@core/components/CivicFact.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import StatsCharts from "@core/islands/StatsCharts";
+import PageShell from "@core/layouts/PageShell.astro";
+import type { CivicFactPayload } from "@core/lib/civic-fact";
+import { resolveLocalizedText } from "@core/lib/services";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [financeEntries, statisticsEntries] = await Promise.all([
+  getCollection("finance"),
+  getCollection("statistics"),
+]);
+
+const financeEntry = financeEntries[0];
+const finance = financeEntry?.data;
+const statisticsEntry = statisticsEntries[0];
+const statistics = statisticsEntry?.data;
+const statisticsFilePath = statisticsEntry?.filePath;
+const cmci = statistics?.cmci;
+const years = cmci?.years ?? [];
+const cmciStart = years.length > 0 ? years[0] : "";
+const cmciEnd = years.length > 0 ? years[years.length - 1] : "";
+
+const sourceFilePath =
+  lang === "fil" ? "src/pages/fil/statistics.astro" : "src/pages/statistics.astro";
+
+function formatPeso(value: number): string {
+  return `₱${value.toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function formatNumber(value: number): string {
+  return value.toLocaleString("en-PH");
+}
+
+function financePayload(
+  recordId: string,
+  label: string,
+  value: string,
+): CivicFactPayload | null {
+  if (!finance) return null;
+  return {
+    ...finance.provenance,
+    ...(financeEntry?.filePath ? { filePath: financeEntry.filePath } : {}),
+    recordId: `finance/fy${finance.fiscalYear}#${recordId}`,
+    label,
+    value,
+  };
+}
+
+function statisticsPayload(
+  recordId: string,
+  label: string,
+  value: string,
+): CivicFactPayload | null {
+  if (!statistics) return null;
+  return {
+    ...statistics.provenance,
+    ...(statisticsFilePath ? { filePath: statisticsFilePath } : {}),
+    recordId: `statistics#${recordId}`,
+    label,
+    value,
+  };
+}
+
+const fiscalYear = finance?.fiscalYear ?? 2024;
+const financeMetrics = finance
+  ? [
+      {
+        label: tChrome(lang, "budget.metric.totalReceipts"),
+        value: formatPeso(finance.receipts.total),
+        payload: financePayload(
+          "receipts.total",
+          tChrome(lang, "budget.metric.totalReceipts"),
+          formatPeso(finance.receipts.total),
+        ),
+      },
+      {
+        label: tChrome(lang, "budget.metric.localReceipts"),
+        value: formatPeso(finance.receipts.local),
+        payload: financePayload(
+          "receipts.local",
+          tChrome(lang, "budget.metric.localReceipts"),
+          formatPeso(finance.receipts.local),
+        ),
+      },
+      {
+        label: tChrome(lang, "budget.metric.externalReceipts"),
+        value: formatPeso(finance.receipts.external),
+        payload: financePayload(
+          "receipts.external",
+          tChrome(lang, "budget.metric.externalReceipts"),
+          formatPeso(finance.receipts.external),
+        ),
+      },
+      {
+        label: tChrome(lang, "budget.metric.expenditure"),
+        value: formatPeso(finance.expenditure),
+        payload: financePayload(
+          "expenditure",
+          tChrome(lang, "budget.metric.expenditure"),
+          formatPeso(finance.expenditure),
+        ),
+      },
+      {
+        label: tChrome(lang, "budget.metric.netOperating"),
+        value: formatPeso(finance.netOperating),
+        payload: financePayload(
+          "netOperating",
+          tChrome(lang, "budget.metric.netOperating"),
+          formatPeso(finance.netOperating),
+        ),
+      },
+    ].filter(
+      (
+        metric,
+      ): metric is {
+        label: string;
+        value: string;
+        payload: CivicFactPayload;
+      } => metric.payload !== null,
+    )
+  : [];
+
+const populationValue = statistics ? formatNumber(statistics.population) : "—";
+const populationLabel = statistics?.populationCensusYear
+  ? tChrome(lang, "statistics.populationMetric", {
+      year: String(statistics.populationCensusYear),
+    })
+  : tChrome(lang, "statistics.populationMetricNoYear");
+const populationFact = statisticsPayload(
+  "population",
+  populationLabel,
+  populationValue,
+);
+
+const barangaysCountValue = statistics?.barangays
+  ? formatNumber(statistics.barangays.length)
+  : "—";
+const barangaysCountFact = statisticsPayload(
+  "barangays",
+  tChrome(lang, "statistics.barangaysCount"),
+  barangaysCountValue,
+);
+
+const areaValue =
+  statistics?.areaKm2 !== undefined
+    ? tChrome(lang, "statistics.economy.km2", {
+        value: statistics.areaKm2.toLocaleString("en-PH", {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 2,
+        }),
+      })
+    : "—";
+const areaFact = statisticsPayload(
+  "areaKm2",
+  tChrome(lang, "statistics.area"),
+  areaValue,
+);
+
+const incomeClassValue = statistics?.incomeClass ?? "—";
+const incomeClassFact = statisticsPayload(
+  "incomeClass",
+  tChrome(lang, "statistics.incomeClass"),
+  incomeClassValue,
+);
+
+const municipality = siteConfig.municipalityName;
+const description = tChrome(lang, "statistics.description", { municipality });
+const overallRank = cmci?.overall?.ranks?.[years.length - 1];
+const overallScore = cmci?.overall?.scores?.[years.length - 1];
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "statistics.title")}
+  description={description}
+  canonicalPath="/statistics"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.statistics")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.statistics")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "statistics.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+    </header>
+
+    {
+      finance && financeMetrics.length > 0 && (
+        <section class="mt-8" aria-labelledby="stats-finance-heading">
+          <h2
+            id="stats-finance-heading"
+            class="font-display text-2xl font-semibold text-ink"
+          >
+            {tChrome(lang, "statistics.financeTitle", {
+              year: String(fiscalYear),
+            })}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "statistics.financeIntro")}
+          </p>
+          <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {financeMetrics.map((metric) => (
+              <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {metric.label}
+                </dt>
+                <dd class="mt-2">
+                  <CivicFact payload={metric.payload} lang={lang}>
+                    <span class="font-body text-lg font-semibold tabular-nums text-ink">
+                      {metric.value}
+                    </span>
+                  </CivicFact>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      statistics && (
+        <section class="mt-10" aria-labelledby="population-heading">
+          <h2
+            id="population-heading"
+            class="font-display text-2xl font-semibold text-ink"
+          >
+            {tChrome(lang, "statistics.populationTitle")}
+          </h2>
+          <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {populationFact && (
+              <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {populationLabel}
+                </dt>
+                <dd class="mt-2">
+                  <CivicFact payload={populationFact} lang={lang}>
+                    <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                      {populationValue}
+                    </span>
+                  </CivicFact>
+                </dd>
+              </div>
+            )}
+            {barangaysCountFact && (
+              <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {tChrome(lang, "statistics.barangaysCount")}
+                </dt>
+                <dd class="mt-2">
+                  <CivicFact payload={barangaysCountFact} lang={lang}>
+                    <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                      {barangaysCountValue}
+                    </span>
+                  </CivicFact>
+                </dd>
+              </div>
+            )}
+            {areaFact && (
+              <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {tChrome(lang, "statistics.area")}
+                </dt>
+                <dd class="mt-2">
+                  <CivicFact payload={areaFact} lang={lang}>
+                    <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                      {areaValue}
+                    </span>
+                  </CivicFact>
+                </dd>
+              </div>
+            )}
+            {incomeClassFact && (
+              <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {tChrome(lang, "statistics.incomeClass")}
+                </dt>
+                <dd class="mt-2">
+                  <CivicFact payload={incomeClassFact} lang={lang}>
+                    <span class="font-body text-2xl font-semibold tabular-nums text-ink">
+                      {incomeClassValue}
+                    </span>
+                  </CivicFact>
+                </dd>
+              </div>
+            )}
+          </dl>
+
+          {statistics.poverty && statistics.poverty.length > 0 && (
+            <div class="mt-8" aria-labelledby="poverty-heading">
+              <h3
+                id="poverty-heading"
+                class="font-display text-xl font-semibold text-ink"
+              >
+                {tChrome(lang, "statistics.povertyTitle")}
+              </h3>
+              <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                {tChrome(lang, "statistics.povertyIntro")}
+              </p>
+              <div class="mt-3 overflow-x-auto rounded-[var(--radius-container)] border border-border bg-surface">
+                <table class="w-full border-collapse text-left text-sm">
+                  <thead class="border-b border-border bg-band/60">
+                    <tr>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.povertyYear")}
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.povertyRate")}
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.povertySource")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    {statistics.poverty.map((estimate) => (
+                      <tr>
+                        <td class="px-3 py-2 font-mono text-xs tabular-nums text-ink">
+                          {estimate.year}
+                        </td>
+                        <td class="px-3 py-2 font-mono text-xs tabular-nums text-ink">
+                          {estimate.rate}%
+                        </td>
+                        <td class="px-3 py-2 text-xs text-ink-muted">
+                          {estimate.source ?? "—"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {statistics.economy && (
+            <div class="mt-8" aria-labelledby="economy-heading">
+              <h3
+                id="economy-heading"
+                class="font-display text-xl font-semibold text-ink"
+              >
+                {tChrome(lang, "statistics.economyTitle")}
+              </h3>
+              <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                {tChrome(lang, "statistics.economyIntro")}
+              </p>
+              <dl class="mt-3 grid gap-4 sm:grid-cols-3">
+                {statistics.economy.agriculturalLandKm2 !== undefined && (
+                  <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                      {tChrome(lang, "statistics.economy.agriLand")}
+                    </dt>
+                    <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
+                      {tChrome(lang, "statistics.economy.km2", {
+                        value: statistics.economy.agriculturalLandKm2.toLocaleString(
+                          "en-PH",
+                        ),
+                      })}
+                    </dd>
+                  </div>
+                )}
+                {statistics.economy.riceProductionMt !== undefined && (
+                  <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                      {tChrome(lang, "statistics.economy.rice")}
+                    </dt>
+                    <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
+                      {tChrome(lang, "statistics.economy.mt", {
+                        value: statistics.economy.riceProductionMt.toLocaleString(
+                          "en-PH",
+                        ),
+                      })}
+                    </dd>
+                  </div>
+                )}
+                {statistics.economy.fishCatchMt !== undefined && (
+                  <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                      {tChrome(lang, "statistics.economy.fish")}
+                    </dt>
+                    <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
+                      {tChrome(lang, "statistics.economy.mt", {
+                        value: statistics.economy.fishCatchMt.toLocaleString(
+                          "en-PH",
+                        ),
+                      })}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          )}
+
+          {cmci && cmci.pillars.length > 0 && (
+            <div class="mt-8" aria-labelledby="cmci-heading">
+              <h3
+                id="cmci-heading"
+                class="font-display text-xl font-semibold text-ink"
+              >
+                {tChrome(lang, "statistics.cmciTitle", {
+                  start: String(cmciStart),
+                  end: String(cmciEnd),
+                })}
+              </h3>
+              <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                {tChrome(lang, "statistics.cmciIntro")}
+              </p>
+              <div class="mt-3 overflow-x-auto rounded-[var(--radius-container)] border border-border bg-surface">
+                <table class="w-full border-collapse text-left text-sm">
+                  <thead class="border-b border-border bg-band/60">
+                    <tr>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.cmciPillar")}
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 text-right font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.cmciScore")}
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-3 py-2 text-right font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                      >
+                        {tChrome(lang, "statistics.cmciRank")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    {cmci.pillars.map((pillar) => {
+                      const score = pillar.scores[years.length - 1];
+                      const rank =
+                        pillar.rank2024 ?? pillar.ranks?.[years.length - 1];
+                      return (
+                        <tr>
+                          <th scope="row" class="px-3 py-2 font-normal text-ink">
+                            {resolveLocalizedText(pillar.name, lang)}
+                          </th>
+                          <td class="px-3 py-2 text-right font-mono text-xs tabular-nums text-ink">
+                            {score ?? "—"}
+                          </td>
+                          <td class="px-3 py-2 text-right font-mono text-xs tabular-nums text-ink">
+                            {rank ?? "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {
+                (overallRank !== null ||
+                  overallScore !== null) && (
+                  <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+                    {tChrome(lang, "statistics.cmciOverall")}:
+                    <span class="font-mono tabular-nums text-ink">
+                      {" "}
+                      {overallScore ?? "—"} / {tChrome(lang, "statistics.cmciRank")}:{" "}
+                      {overallRank ?? "—"}
+                    </span>
+                  </p>
+                )
+              }
+              {
+                cmci.note && (
+                  <p class="mt-2 max-w-3xl text-xs leading-relaxed text-ink-muted">
+                    {tChrome(lang, "statistics.cmciNote")}: {cmci.note}
+                  </p>
+                )
+              }
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      statistics && (
+        <section class="mt-10" aria-labelledby="charts-heading">
+          <h2
+            id="charts-heading"
+            class="font-display text-2xl font-semibold text-ink"
+          >
+            {tChrome(lang, "statistics.chartsTitle")}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "statistics.chartsIntro")}
+          </p>
+          <div class="mt-4">
+            <StatsCharts
+              client:visible
+              chartPalette={siteConfig.chartPalette}
+              lang={lang}
+              statistics={statistics}
+            />
+          </div>
+        </section>
+      )
+    }
+  </div>
+</PageShell>

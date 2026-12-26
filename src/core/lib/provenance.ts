@@ -1,4 +1,48 @@
-import { type Provenance, SOURCE_TIERS, type SourceTier } from "@core/schemas";
+import {
+  type Category,
+  type DpwhDataset,
+  type Finance,
+  type Government,
+  type History,
+  type Legislative,
+  type News,
+  type Provenance,
+  type Service,
+  SOURCE_TIERS,
+  type SourceTier,
+  type Statistics,
+} from "@core/schemas";
+
+export const PROVENANCE_DATASET_IDS = [
+  "categories",
+  "services",
+  "finance",
+  "dpwh",
+  "statistics",
+  "legislative",
+  "news",
+  "government",
+  "history",
+] as const;
+export type ProvenanceDatasetId = (typeof PROVENANCE_DATASET_IDS)[number];
+export type ProvenanceDatasetLabels = Record<ProvenanceDatasetId, string>;
+
+export interface ProvenanceSourceEntry<T> {
+  data: T;
+  filePath?: string;
+}
+
+export interface ProvenanceCollections {
+  categories: ProvenanceSourceEntry<Category>[];
+  services: ProvenanceSourceEntry<Service>[];
+  finance: ProvenanceSourceEntry<Finance>[];
+  dpwh: ProvenanceSourceEntry<DpwhDataset>[];
+  statistics: ProvenanceSourceEntry<Statistics>[];
+  legislative: ProvenanceSourceEntry<Legislative>[];
+  news: ProvenanceSourceEntry<News>[];
+  government: ProvenanceSourceEntry<Government>[];
+  history: ProvenanceSourceEntry<History>[];
+}
 
 export interface DatasetProvenanceRecord {
   provenance?: Provenance | null;
@@ -119,4 +163,143 @@ export function buildProvenanceSummary(
     ...totals,
     datasets: rows,
   };
+}
+
+function firstEntryPath(
+  entries: Array<{ filePath?: string }>,
+): string | undefined {
+  return entries.find(
+    (entry) =>
+      typeof entry.filePath === "string" && entry.filePath.trim() !== "",
+  )?.filePath;
+}
+
+export function buildProvenanceDatasets(
+  collections: ProvenanceCollections,
+  labels: ProvenanceDatasetLabels,
+): DatasetProvenanceInput[] {
+  const categoryRecords: DatasetProvenanceRecord[] = collections.categories.map(
+    () => ({ isPartial: false }),
+  );
+
+  const serviceRecords: DatasetProvenanceRecord[] = collections.services.map(
+    (entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: entry.data.isPartial,
+    }),
+  );
+
+  const financeRecords: DatasetProvenanceRecord[] = collections.finance.map(
+    (entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: false,
+    }),
+  );
+
+  const dpwhRecords: DatasetProvenanceRecord[] = collections.dpwh.flatMap(
+    (entry) =>
+      entry.data.projects.map(() => ({
+        provenance: entry.data.provenance,
+        isPartial: false,
+      })),
+  );
+
+  const statisticsRecords: DatasetProvenanceRecord[] =
+    collections.statistics.map((entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: false,
+    }));
+
+  const legislativeRecords: DatasetProvenanceRecord[] =
+    collections.legislative.map((entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: false,
+    }));
+
+  const newsRecords: DatasetProvenanceRecord[] = collections.news.map(
+    (entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: false,
+    }),
+  );
+
+  const governmentRecords: DatasetProvenanceRecord[] =
+    collections.government.map((entry) => ({
+      provenance: entry.data.provenance,
+      isPartial: false,
+    }));
+
+  const historyRecords: DatasetProvenanceRecord[] = collections.history.flatMap(
+    (entry) => [
+      ...entry.data.timeline.map((item) => ({
+        provenance: item.provenance ?? entry.data.provenance,
+        isPartial: false,
+      })),
+      {
+        provenance: entry.data.originCard.provenance,
+        isPartial: false,
+      },
+    ],
+  );
+
+  return [
+    {
+      id: "categories",
+      label: labels.categories,
+      sourcePath: "src/site/content/categories",
+      records: categoryRecords,
+    },
+    {
+      id: "services",
+      label: labels.services,
+      sourcePath: "src/site/content/services",
+      records: serviceRecords,
+    },
+    {
+      id: "finance",
+      label: labels.finance,
+      sourcePath:
+        firstEntryPath(collections.finance) ?? "src/site/content/finance",
+      records: financeRecords,
+    },
+    {
+      id: "dpwh",
+      label: labels.dpwh,
+      sourcePath: firstEntryPath(collections.dpwh) ?? "src/site/content/dpwh",
+      records: dpwhRecords,
+    },
+    {
+      id: "statistics",
+      label: labels.statistics,
+      sourcePath:
+        firstEntryPath(collections.statistics) ?? "src/site/content/statistics",
+      records: statisticsRecords,
+    },
+    {
+      id: "legislative",
+      label: labels.legislative,
+      sourcePath: "src/site/content/legislative",
+      records: legislativeRecords,
+    },
+    {
+      id: "news",
+      label: labels.news,
+      sourcePath: "src/site/content/news",
+      records: newsRecords,
+    },
+    {
+      id: "government",
+      label: labels.government,
+      sourcePath:
+        firstEntryPath(collections.government) ?? "src/site/content/government",
+      records: governmentRecords,
+    },
+    {
+      id: "history",
+      label: labels.history,
+      sourcePath:
+        firstEntryPath(collections.history) ?? "src/site/content/history",
+      records: historyRecords,
+    },
+  ];
 }

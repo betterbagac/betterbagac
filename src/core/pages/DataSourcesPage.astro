@@ -1,0 +1,194 @@
+---
+import DataSourcesTable from "@core/components/DataSourcesTable.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import {
+  buildProvenanceDatasets,
+  buildProvenanceSummary,
+  type ProvenanceCollections,
+  type ProvenanceDatasetLabels,
+} from "@core/lib/provenance";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [
+  categories,
+  services,
+  finance,
+  dpwh,
+  statistics,
+  legislative,
+  news,
+  government,
+  history,
+] = await Promise.all([
+  getCollection("categories"),
+  getCollection("services"),
+  getCollection("finance"),
+  getCollection("dpwh"),
+  getCollection("statistics"),
+  getCollection("legislative"),
+  getCollection("news"),
+  getCollection("government"),
+  getCollection("history"),
+]);
+
+const collections: ProvenanceCollections = {
+  categories,
+  services,
+  finance,
+  dpwh,
+  statistics,
+  legislative,
+  news,
+  government,
+  history,
+};
+
+const labels: ProvenanceDatasetLabels = {
+  categories: tChrome(lang, "dataSources.dataset.categories"),
+  services: tChrome(lang, "dataSources.dataset.services"),
+  finance: tChrome(lang, "dataSources.dataset.finance"),
+  dpwh: tChrome(lang, "dataSources.dataset.dpwh"),
+  statistics: tChrome(lang, "dataSources.dataset.statistics"),
+  legislative: tChrome(lang, "dataSources.dataset.legislative"),
+  news: tChrome(lang, "dataSources.dataset.news"),
+  government: tChrome(lang, "dataSources.dataset.government"),
+  history: tChrome(lang, "dataSources.dataset.history"),
+};
+
+const summary = buildProvenanceSummary(
+  buildProvenanceDatasets(collections, labels),
+);
+
+const siteName = siteConfig.project.displayName;
+const description = tChrome(lang, "dataSources.description", { siteName });
+const sourceFilePath =
+  lang === "fil"
+    ? "src/pages/fil/data-sources.astro"
+    : "src/pages/data-sources.astro";
+
+const stages = [
+  {
+    number: "01",
+    title: tChrome(lang, "dataSources.stage.discover"),
+    description: tChrome(lang, "dataSources.stage.discoverDesc"),
+  },
+  {
+    number: "02",
+    title: tChrome(lang, "dataSources.stage.stage"),
+    description: tChrome(lang, "dataSources.stage.stageDesc"),
+  },
+  {
+    number: "03",
+    title: tChrome(lang, "dataSources.stage.review"),
+    description: tChrome(lang, "dataSources.stage.reviewDesc"),
+  },
+  {
+    number: "04",
+    title: tChrome(lang, "dataSources.stage.publish"),
+    description: tChrome(lang, "dataSources.stage.publishDesc"),
+  },
+];
+
+const repoUrl = `https://github.com/${siteConfig.repo.owner}/${siteConfig.repo.name}`;
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "dataSources.title")}
+  description={description}
+  canonicalPath="/data-sources"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.dataSources")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.dataSources")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "dataSources.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+      <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ink-muted">
+        {tChrome(lang, "dataSources.readOnly")}
+      </p>
+    </header>
+
+    <section class="mt-8" aria-labelledby="methodology-heading">
+      <h2
+        id="methodology-heading"
+        class="font-display text-2xl font-semibold text-ink"
+      >
+        {tChrome(lang, "dataSources.methodology")}
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "dataSources.methodologyIntro")}
+      </p>
+      <ol class="mt-4 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stages.map((stage) => (
+          <li class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+            <span class="font-mono text-[11px] font-medium tabular-nums text-accent">
+              {stage.number}
+            </span>
+            <h3 class="mt-1 font-display text-lg font-semibold text-ink">
+              {stage.title}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              {stage.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 max-w-3xl rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band/50 p-4 text-xs leading-relaxed text-ink-muted">
+        {tChrome(lang, "dataSources.methodologyNote")}
+      </p>
+    </section>
+
+    <div class="mt-10">
+      <DataSourcesTable summary={summary} lang={lang} repo={siteConfig.repo} />
+    </div>
+
+    <p class="mt-6">
+      <a
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+      >
+        {tChrome(lang, "dataSources.repoLink")}
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only">{tChrome(lang, "common.openInNewTab")}</span>
+      </a>
+    </p>
+  </div>
+</PageShell>

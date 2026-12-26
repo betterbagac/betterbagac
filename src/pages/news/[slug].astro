@@ -1,0 +1,20 @@
+---
+import NewsDetailPage from "@core/pages/NewsDetailPage.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const news = await getCollection("news");
+  return news
+    .filter((entry) => Boolean(entry.data.body?.en?.trim()))
+    .map((entry) => ({
+      params: { slug: entry.data.slug ?? entry.data.id ?? entry.id },
+    }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) {
+  throw new Error("Missing slug route parameter");
+}
+---
+
+<NewsDetailPage lang="en" slug={slug} />

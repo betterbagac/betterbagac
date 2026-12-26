@@ -1,0 +1,346 @@
+---
+import CivicFact from "@core/components/CivicFact.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import type { CivicFactPayload } from "@core/lib/civic-fact";
+import { resolveLocalizedText } from "@core/lib/services";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [governmentEntries, serviceEntries] = await Promise.all([
+  getCollection("government"),
+  getCollection("services"),
+]);
+
+const governmentEntry = governmentEntries[0];
+const government = governmentEntry?.data;
+
+const serviceTitles = new Map<string, string>();
+for (const entry of serviceEntries) {
+  const key = entry.data.slug ?? entry.data.id;
+  if (key) {
+    serviceTitles.set(key, resolveLocalizedText(entry.data.title, lang));
+  }
+}
+
+function governmentPayload(
+  recordId: string,
+  label: string,
+  value: string,
+): CivicFactPayload | null {
+  if (!government) return null;
+  return {
+    ...government.provenance,
+    ...(governmentEntry?.filePath ? { filePath: governmentEntry.filePath } : {}),
+    recordId: `government#${recordId}`,
+    label,
+    value,
+  };
+}
+
+const officials = government?.officials ?? [];
+const executiveOfficials = officials.filter(
+  (official) => official.branch === "executive",
+);
+const legislativeOfficials = officials.filter(
+  (official) => official.branch !== "executive",
+);
+const offices = government?.offices ?? [];
+const barangays = government?.barangays ?? [];
+
+const officialsCountValue = officials.length.toLocaleString("en-PH");
+const barangaysCountValue = barangays.length.toLocaleString("en-PH");
+const officialsFact = governmentPayload(
+  "officials",
+  tChrome(lang, "government.officialsTitle"),
+  officialsCountValue,
+);
+const barangaysFact = governmentPayload(
+  "barangays",
+  tChrome(lang, "government.barangaysTitle"),
+  barangaysCountValue,
+);
+
+const municipality = siteConfig.municipalityName;
+const province = siteConfig.province;
+const description = tChrome(lang, "government.description", {
+  count: barangays.length,
+  municipality,
+  province,
+});
+const sourceFilePath =
+  lang === "fil" ? "src/pages/fil/government.astro" : "src/pages/government.astro";
+
+function officialPosition(official: (typeof officials)[number]): string {
+  return resolveLocalizedText(
+    official.position ?? official.role ?? official.title,
+    lang,
+  );
+}
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "government.title")}
+  description={description}
+  canonicalPath="/government"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.government")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.government")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "government.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+      <dl class="mt-5 flex flex-wrap gap-3">
+        {officialsFact && (
+          <div class="rounded-[var(--radius-container)] border border-border bg-surface px-4 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "government.officialsTitle")}
+            </dt>
+            <dd class="mt-1">
+              <CivicFact payload={officialsFact} lang={lang}>
+                <span class="font-body text-lg font-semibold tabular-nums text-ink">
+                  {tChrome(lang, "government.officialsCount", {
+                    count: officials.length,
+                  })}
+                </span>
+              </CivicFact>
+            </dd>
+          </div>
+        )}
+        {barangaysFact && (
+          <div class="rounded-[var(--radius-container)] border border-border bg-surface px-4 py-2.5">
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "government.barangaysTitle")}
+            </dt>
+            <dd class="mt-1">
+              <CivicFact payload={barangaysFact} lang={lang}>
+                <span class="font-body text-lg font-semibold tabular-nums text-ink">
+                  {tChrome(lang, "government.barangaysCount", {
+                    count: barangays.length,
+                  })}
+                </span>
+              </CivicFact>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </header>
+
+    {
+      !government ? (
+        <p class="mt-8 rounded-[var(--radius-container)] border border-border bg-surface p-5 text-sm text-ink-muted">
+          {tChrome(lang, "dataSources.empty")}
+        </p>
+      ) : (
+        <div class="mt-8 space-y-10">
+          <section aria-labelledby="officials-heading">
+            <h2
+              id="officials-heading"
+              class="font-display text-2xl font-semibold text-ink"
+            >
+              {tChrome(lang, "government.officialsTitle")}
+            </h2>
+
+            {executiveOfficials.length > 0 && (
+              <div class="mt-4">
+                <h3 class="font-display text-xl font-semibold text-ink">
+                  {tChrome(lang, "government.executiveTitle")}
+                </h3>
+                <ul class="mt-3 grid list-none gap-4 sm:grid-cols-2">
+                  {executiveOfficials.map((official) => (
+                    <li class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
+                        {officialPosition(official)}
+                      </p>
+                      <h4 class="mt-1 font-display text-lg font-semibold leading-snug text-ink">
+                        {official.name}
+                      </h4>
+                      <dl class="mt-2 space-y-1 text-xs text-ink-muted">
+                        {official.email && (
+                          <div class="flex flex-wrap gap-x-1.5">
+                            <dt>{tChrome(lang, "government.email")}:</dt>
+                            <dd>
+                              <a
+                                href={`mailto:${official.email}`}
+                                class="break-all text-accent underline-offset-2 hover:underline"
+                              >
+                                {official.email}
+                              </a>
+                            </dd>
+                          </div>
+                        )}
+                        {official.phone && (
+                          <div class="flex flex-wrap gap-x-1.5">
+                            <dt>{tChrome(lang, "government.phone")}:</dt>
+                            <dd>
+                              <a
+                                href={`tel:${official.phone.replace(/[^\d+]/g, "")}`}
+                                class="tabular-nums text-accent underline-offset-2 hover:underline"
+                              >
+                                {official.phone}
+                              </a>
+                            </dd>
+                          </div>
+                        )}
+                        {official.hours && (
+                          <div class="flex flex-wrap gap-x-1.5">
+                            <dt>{tChrome(lang, "government.hours")}:</dt>
+                            <dd class="tabular-nums">{official.hours}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {legislativeOfficials.length > 0 && (
+              <div class="mt-8">
+                <h3 class="font-display text-xl font-semibold text-ink">
+                  {tChrome(lang, "government.legislativeTitle")}
+                </h3>
+                <ul class="mt-3 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {legislativeOfficials.map((official) => (
+                    <li class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
+                        {officialPosition(official)}
+                      </p>
+                      <h4 class="mt-1 font-display text-base font-semibold leading-snug text-ink">
+                        {official.name}
+                      </h4>
+                      {official.committee && (
+                        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                          <span class="font-medium text-ink">
+                            {tChrome(lang, "government.committee")}:
+                          </span>{" "}
+                          {resolveLocalizedText(official.committee, lang)}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          {offices.length > 0 && (
+            <section aria-labelledby="offices-heading">
+              <h2
+                id="offices-heading"
+                class="font-display text-2xl font-semibold text-ink"
+              >
+                {tChrome(lang, "government.officesTitle")}
+              </h2>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                {tChrome(lang, "government.officesIntro")}
+              </p>
+              <ul class="mt-4 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {offices.map((office) => (
+                  <li class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+                    <h3 class="font-display text-lg font-semibold leading-snug text-ink">
+                      {resolveLocalizedText(office.name, lang)}
+                    </h3>
+                    {office.description && (
+                      <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                        {resolveLocalizedText(office.description, lang)}
+                      </p>
+                    )}
+                    {office.serviceSlugs && office.serviceSlugs.length > 0 && (
+                      <ul class="mt-3 space-y-1.5 border-t border-border pt-3">
+                        {office.serviceSlugs.map((slug) => (
+                          <li>
+                            <a
+                              href={localizePath(
+                                `/service-details/${slug}`,
+                                lang,
+                              )}
+                              class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-xs font-medium text-accent underline-offset-2 hover:text-[var(--accent-hover)] hover:underline"
+                            >
+                              {serviceTitles.get(slug) ?? slug}
+                              <span aria-hidden="true">→</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section aria-labelledby="barangays-heading">
+            <h2
+              id="barangays-heading"
+              class="font-display text-2xl font-semibold text-ink"
+            >
+              {tChrome(lang, "government.barangaysTitle")}
+            </h2>
+            <ul class="mt-4 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {barangays.map((barangay) => (
+                <li class="rounded-[var(--radius-container)] border border-border bg-surface px-4 py-3">
+                  <h3 class="font-display text-base font-semibold text-ink">
+                    {barangay.name}
+                  </h3>
+                  {barangay.captain && (
+                    <p class="mt-1 text-xs text-ink-muted">
+                      <span class="font-medium text-ink">
+                        {tChrome(lang, "government.captain")}:
+                      </span>{" "}
+                      {barangay.captain}
+                    </p>
+                  )}
+                  {barangay.phone && (
+                    <p class="mt-1 text-xs text-ink-muted">
+                      <a
+                        href={`tel:${barangay.phone.replace(/[^\d+]/g, "")}`}
+                        class="tabular-nums text-accent underline-offset-2 hover:underline"
+                      >
+                        {barangay.phone}
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )
+    }
+  </div>
+</PageShell>

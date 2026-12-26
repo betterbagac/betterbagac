@@ -1,0 +1,164 @@
+---
+import LegislativeList from "@core/components/LegislativeList.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const legislativeEntries = await getCollection("legislative");
+const ordinances = legislativeEntries
+  .map((entry) => ({
+    record: entry.data,
+    ...(entry.filePath ? { filePath: entry.filePath } : {}),
+  }))
+  .filter((item) => item.record.kind === "ordinance")
+  .sort((a, b) => {
+    if (a.record.year !== b.record.year) return b.record.year - a.record.year;
+    return a.record.number.localeCompare(b.record.number);
+  });
+
+const municipality = siteConfig.municipalityName;
+const description = tChrome(lang, "legislative.ordinanceFrameworkDesc");
+const sourceFilePath =
+  lang === "fil"
+    ? "src/pages/fil/legislative/ordinance-framework.astro"
+    : "src/pages/legislative/ordinance-framework.astro";
+const openInNewTab = tChrome(lang, "common.openInNewTab");
+const linkButtonClass =
+  "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "legislative.ordinanceFrameworkTitle")}
+  description={description}
+  canonicalPath="/legislative/ordinance-framework"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li>
+          <a
+            href={localizePath("/legislative", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "nav.legislative")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "legislative.ordinanceFrameworkTitle")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.legislative")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "legislative.ordinanceFrameworkTitle")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+    </header>
+
+    <section class="mt-8 rounded-[var(--radius-container)] border border-border bg-surface p-5" aria-labelledby="ord-what-heading">
+      <h2 id="ord-what-heading" class="font-display text-xl font-semibold text-ink">
+        {tChrome(lang, "legislative.ordWhatTitle")}
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "legislative.ordWhatBody")}
+      </p>
+    </section>
+
+    <section class="mt-10" aria-labelledby="ord-records-heading">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2
+          id="ord-records-heading"
+          class="font-display text-2xl font-semibold text-ink"
+        >
+          {tChrome(lang, "legislative.ordinancesTitle")}
+        </h2>
+        <a
+          href={localizePath("/legislative", lang)}
+          class="rounded-[var(--radius-control)] font-mono text-[11px] uppercase tracking-[0.08em] text-accent underline-offset-2 hover:underline"
+        >
+          {tChrome(lang, "legislative.backToLegislative")}
+        </a>
+      </div>
+      <div class="mt-4">
+        <LegislativeList
+          lang={lang}
+          items={ordinances}
+          emptyBody={tChrome(lang, "legislative.emptyOrdinances")}
+        />
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-[var(--radius-container)] border border-border bg-band/50 p-5" aria-labelledby="ord-where-heading">
+      <h2 id="ord-where-heading" class="font-display text-xl font-semibold text-ink">
+        {tChrome(lang, "legislative.ordWhereTitle")}
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "legislative.ordWhereBody", { municipality })}
+      </p>
+      <p class="mt-2 max-w-3xl text-xs leading-relaxed text-ink-muted">
+        {tChrome(lang, "legislative.frameworkNote")}
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a
+          href={siteConfig.links.sangguniangBayan}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkButtonClass}
+        >
+          {tChrome(lang, "legislative.visitSb")}
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only">{openInNewTab}</span>
+        </a>
+        <a
+          href={siteConfig.links.transparencySeal}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkButtonClass}
+        >
+          {tChrome(lang, "legislative.transparencySeal")}
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only">{openInNewTab}</span>
+        </a>
+        <a
+          href={siteConfig.links.foi}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={linkButtonClass}
+        >
+          {tChrome(lang, "legislative.requestFoi")}
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only">{openInNewTab}</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</PageShell>

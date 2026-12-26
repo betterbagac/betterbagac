@@ -1,0 +1,163 @@
+---
+import LegislativeList from "@core/components/LegislativeList.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const legislativeEntries = await getCollection("legislative");
+const records = legislativeEntries.map((entry) => ({
+  record: entry.data,
+  ...(entry.filePath ? { filePath: entry.filePath } : {}),
+}));
+
+const sortRecords = (
+  items: typeof records,
+): typeof records =>
+  [...items].sort((a, b) => {
+    if (a.record.year !== b.record.year) return b.record.year - a.record.year;
+    return a.record.number.localeCompare(b.record.number);
+  });
+
+const ordinances = sortRecords(
+  records.filter((item) => item.record.kind === "ordinance"),
+);
+const resolutions = sortRecords(
+  records.filter((item) => item.record.kind === "resolution"),
+);
+
+const municipality = siteConfig.municipalityName;
+const description = tChrome(lang, "legislative.description", { municipality });
+const sourceFilePath =
+  lang === "fil"
+    ? "src/pages/fil/legislative/index.astro"
+    : "src/pages/legislative/index.astro";
+
+const cardClass =
+  "group flex h-full flex-col rounded-[var(--radius-container)] border border-border bg-surface p-5 transition-colors duration-150 hover:border-accent";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "legislative.title")}
+  description={description}
+  canonicalPath="/legislative"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.legislative")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.legislative")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "legislative.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+    </header>
+
+    <section class="mt-8" aria-labelledby="frameworks-heading">
+      <h2
+        id="frameworks-heading"
+        class="font-display text-2xl font-semibold text-ink"
+      >
+        {tChrome(lang, "legislative.frameworksTitle")}
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "legislative.frameworksIntro")}
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <a
+          href={localizePath("/legislative/ordinance-framework", lang)}
+          class={cardClass}
+        >
+          <h3 class="font-display text-xl font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+            {tChrome(lang, "legislative.ordinanceFrameworkTitle")}
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "legislative.ordinanceFrameworkDesc")}
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+            {tChrome(lang, "legislative.browseOrdinances")}
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+        <a
+          href={localizePath("/legislative/resolution-framework", lang)}
+          class={cardClass}
+        >
+          <h3 class="font-display text-xl font-semibold text-ink transition-colors duration-150 group-hover:text-accent">
+            {tChrome(lang, "legislative.resolutionFrameworkTitle")}
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "legislative.resolutionFrameworkDesc")}
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+            {tChrome(lang, "legislative.browseResolutions")}
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="ordinances-heading">
+      <h2
+        id="ordinances-heading"
+        class="font-display text-2xl font-semibold text-ink"
+      >
+        {tChrome(lang, "legislative.ordinancesTitle")}
+      </h2>
+      <div class="mt-4">
+        <LegislativeList
+          lang={lang}
+          items={ordinances}
+          emptyBody={tChrome(lang, "legislative.emptyOrdinances")}
+        />
+      </div>
+    </section>
+
+    <section class="mt-10" aria-labelledby="resolutions-heading">
+      <h2
+        id="resolutions-heading"
+        class="font-display text-2xl font-semibold text-ink"
+      >
+        {tChrome(lang, "legislative.resolutionsTitle")}
+      </h2>
+      <div class="mt-4">
+        <LegislativeList
+          lang={lang}
+          items={resolutions}
+          emptyBody={tChrome(lang, "legislative.emptyResolutions")}
+        />
+      </div>
+    </section>
+  </div>
+</PageShell>

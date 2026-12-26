@@ -1,0 +1,226 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const siteName = siteConfig.project.displayName;
+const municipality = siteConfig.municipalityName;
+const description = tChrome(lang, "terms.description", { siteName });
+const headingClass = "font-display text-xl font-semibold text-ink";
+const bodyClass = "mt-2 space-y-3 text-sm leading-relaxed text-ink-muted";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "terms.title")}
+  description={description}
+  canonicalPath="/terms"
+  sourceFilePath="src/core/pages/TermsPage.astro"
+  enableProvenancePopover={false}
+>
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "footer.terms")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "footer.legal")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "terms.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+    </header>
+
+    {
+      lang === "fil" && (
+        <aside
+          role="note"
+          class="mt-5 rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band/50 p-4 text-sm leading-relaxed text-ink"
+        >
+          {tChrome(lang, "legal.englishOnlyNotice")}
+        </aside>
+      )
+    }
+
+    <article class="mt-8 space-y-8">
+      <section id="volunteer-portal">
+        <h2 class={headingClass}>Independent volunteer-run portal</h2>
+        <div class={bodyClass}>
+          <p>
+            {siteName} is an independent, volunteer-run project for the
+            Municipality of {municipality}. It is not an official website of
+            the municipal government, the {siteConfig.lguName}, or any
+            government agency. Volunteers do not issue permits, certificates,
+            or approvals and cannot process municipal transactions.
+          </p>
+          <p>
+            For official records and transactions, contact the Municipality
+            through the channels published on the official portal at
+            <a
+              href={siteConfig.links.officialPortal}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              {siteConfig.links.officialPortal}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section id="licenses">
+        <h2 class={headingClass}>Licenses</h2>
+        <div class={bodyClass}>
+          <p>
+            <strong class="text-ink">Source code:</strong> MIT License. The
+            site's source code is free to use, copy, modify, and distribute
+            with the MIT notice preserved.
+          </p>
+          <p>
+            <strong class="text-ink">Civic content and compiled data:</strong>
+            Public Domain (CC0 1.0). Factual civic information and compiled
+            datasets published by this project are released under CC0 1.0 and
+            may be reused without attribution, though attribution to the
+            volunteer project is appreciated.
+          </p>
+          <p>
+            <strong class="text-ink">Third-party material:</strong> PDFs,
+            documents, logos, trademarks, and other materials owned by the
+            Municipality, national agencies, or other third parties retain
+            their original owners' rights. Linking to or citing a third-party
+            document does not transfer ownership or place it under this
+            project's licenses. Bookmark or download such material from its
+            original publisher and follow the publisher's terms.
+          </p>
+          <p>
+            License texts:
+            <a
+              href="https://opensource.org/license/mit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              MIT
+            </a>
+            {" · "}
+            <a
+              href="https://creativecommons.org/publicdomain/zero/1.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              CC0 1.0
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section id="accuracy">
+        <h2 class={headingClass}>Accuracy and verification</h2>
+        <div class={bodyClass}>
+          <p>
+            Records are published with provenance notes, retrieval dates, and
+            source links where available. Records that lack a primary source
+            are explicitly labelled unverified legacy and must not be treated
+            as confirmed. Information can change without notice.
+          </p>
+          <p>
+            Always verify fees, requirements, schedules, and legal matters with
+            the responsible municipal office or the original source before
+            relying on this site. See the
+            <a
+              href={localizePath("/data-sources", lang)}
+              class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              Data Sources &amp; Provenance
+            </a>
+            page for the ledger.
+          </p>
+        </div>
+      </section>
+
+      <section id="disclaimer">
+        <h2 class={headingClass}>As-is disclaimer</h2>
+        <div class={bodyClass}>
+          <p>
+            This website and its content are provided "as is" without warranty
+            of any kind, express or implied, including warranties of accuracy,
+            completeness, merchantability, or fitness for a particular
+            purpose. Volunteers make reasonable efforts to keep information
+            current but do not guarantee that the site will be error-free or
+            continuously available.
+          </p>
+        </div>
+      </section>
+
+      <section id="liability">
+        <h2 class={headingClass}>Limitation of liability</h2>
+        <div class={bodyClass}>
+          <p>
+            To the fullest extent permitted by law, the project's volunteers
+            and contributors are not liable for any direct, indirect,
+            incidental, or consequential loss arising from use of, or reliance
+            on, this website or its content.
+          </p>
+        </div>
+      </section>
+
+      <section id="external-links">
+        <h2 class={headingClass}>External links and third-party services</h2>
+        <div class={bodyClass}>
+          <p>
+            Links to official LGU pages, national agencies, Filipizen payment
+            pages, GitHub, maps, and other external sites are provided for
+            convenience. Those sites are controlled by their own operators and
+            have their own terms and privacy practices.
+          </p>
+        </div>
+      </section>
+
+      <section id="changes">
+        <h2 class={headingClass}>Changes and feedback</h2>
+        <div class={bodyClass}>
+          <p>
+            These terms may be updated as the project evolves. Corrections and
+            questions can be sent to the volunteer inbox at
+            <a
+              href={`mailto:${siteConfig.project.volunteerEmail}`}
+              class="break-all rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              {siteConfig.project.volunteerEmail}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+    </article>
+  </div>
+</PageShell>

@@ -1,0 +1,139 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const siteName = siteConfig.project.displayName;
+const email = siteConfig.project.volunteerEmail;
+const description = tChrome(lang, "accessibility.description", { siteName });
+const headingClass = "font-display text-xl font-semibold text-ink";
+const bodyClass = "mt-2 space-y-3 text-sm leading-relaxed text-ink-muted";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "accessibility.title")}
+  description={description}
+  canonicalPath="/accessibility"
+  sourceFilePath="src/core/pages/AccessibilityPage.astro"
+  enableProvenancePopover={false}
+>
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "footer.accessibility")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "site.volunteerRun")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "accessibility.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+      <p class="mt-3 inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-warn)] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--status-warn)]">
+        {tChrome(lang, "accessibility.status")}
+      </p>
+    </header>
+
+    <div class="mt-6 space-y-8">
+      <section
+        class="rounded-[var(--radius-container)] border border-border border-l-4 border-l-accent bg-band/50 p-5"
+        aria-labelledby="working-toward-heading"
+      >
+        <h2 id="working-toward-heading" class="font-display text-xl font-semibold text-ink">
+          {tChrome(lang, "accessibility.workingToward")}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "accessibility.intro")}
+        </p>
+      </section>
+
+      <section aria-labelledby="what-we-do-heading">
+        <h2 id="what-we-do-heading" class={headingClass}>
+          {tChrome(lang, "accessibility.whatWeDoTitle")}
+        </h2>
+        <div class={bodyClass}>
+          <p>{tChrome(lang, "accessibility.whatWeDoBody")}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading" class={headingClass}>
+          {tChrome(lang, "accessibility.limitationsTitle")}
+        </h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
+          <li>{tChrome(lang, "accessibility.limit.pdf")}</li>
+          <li>{tChrome(lang, "accessibility.limit.map")}</li>
+          <li>{tChrome(lang, "accessibility.limit.external")}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="alternative-heading">
+        <h2 id="alternative-heading" class={headingClass}>
+          {tChrome(lang, "accessibility.alternativeTitle")}
+        </h2>
+        <div class={bodyClass}>
+          <p>
+            {tChrome(lang, "accessibility.alternativeBody", { email })}
+          </p>
+          <p class="text-xs leading-relaxed text-ink-muted">
+            {tChrome(lang, "accessibility.feedback", { email })}
+          </p>
+          <p>
+            <a
+              href={`mailto:${email}`}
+              class="break-all rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+            >
+              {email}
+            </a>
+          </p>
+          <p class="text-xs leading-relaxed text-ink-muted">
+            {tChrome(lang, "accessibility.officialNote")}
+          </p>
+        </div>
+      </section>
+
+      <p class="border-t border-border pt-4 text-xs leading-relaxed text-ink-muted">
+        <a
+          href={localizePath("/contact", lang)}
+          class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+        >
+          {tChrome(lang, "nav.contact")}
+        </a>
+        {" · "}
+        <a
+          href={localizePath("/data-sources", lang)}
+          class="rounded-[var(--radius-control)] text-accent underline underline-offset-2"
+        >
+          {tChrome(lang, "common.dataSources")}
+        </a>
+      </p>
+    </div>
+  </div>
+</PageShell>

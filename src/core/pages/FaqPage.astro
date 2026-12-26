@@ -1,0 +1,114 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import ServiceFaqAccordion from "@core/islands/ServiceFaqAccordion";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const siteName = siteConfig.project.displayName;
+const params = {
+  municipality: siteConfig.municipalityName,
+  siteName,
+  email: siteConfig.project.volunteerEmail,
+  hours: siteConfig.contact.hours,
+  lunch: siteConfig.contact.lunchBreak,
+};
+
+const faqCount = 15;
+const faqItems = Array.from({ length: faqCount }, (_, index) => {
+  const number = index + 1;
+  return {
+    question: tChrome(lang, `faq.q${number}`, params),
+    answer: tChrome(lang, `faq.a${number}`, params),
+  };
+});
+
+const description = tChrome(lang, "faq.description");
+const sourceFilePath =
+  lang === "fil" ? "src/pages/fil/faq.astro" : "src/pages/faq.astro";
+const linkCardClass =
+  "inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "faq.title")}
+  description={description}
+  canonicalPath="/faq"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.faq")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.faq")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "faq.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {tChrome(lang, "faq.intro")}
+      </p>
+    </header>
+
+    <section class="mt-8" aria-label={tChrome(lang, "faq.title")}>
+      <div class="rounded-[var(--radius-container)] border border-border bg-surface px-4 sm:px-5">
+        <ServiceFaqAccordion client:visible items={faqItems} />
+      </div>
+    </section>
+
+    <section
+      class="mt-8 rounded-[var(--radius-container)] border border-border bg-band/50 p-5"
+      aria-labelledby="faq-more-heading"
+    >
+      <h2
+        id="faq-more-heading"
+        class="font-display text-xl font-semibold text-ink"
+      >
+        {tChrome(lang, "faq.stillQuestions")}
+      </h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <a href={localizePath("/services", lang)} class={linkCardClass}>
+          {tChrome(lang, "faq.browseServices")}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href={localizePath("/government", lang)} class={linkCardClass}>
+          {tChrome(lang, "faq.governmentLink")}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href={localizePath("/contact", lang)} class={linkCardClass}>
+          {tChrome(lang, "faq.contactLink")}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</PageShell>

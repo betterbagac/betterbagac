@@ -1,0 +1,229 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { buildHistoryUrl, type RepoRef } from "@core/lib/github";
+import type { ProvenanceSummary } from "@core/lib/provenance";
+import { SOURCE_TIERS, type SourceTier } from "@core/schemas";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  summary: ProvenanceSummary;
+  lang: Lang;
+  repo?: RepoRef;
+}
+
+const { summary, lang, repo = siteConfig.repo } = Astro.props;
+
+const statCardClass =
+  "rounded-[var(--radius-container)] border border-border bg-surface p-4";
+const statLabelClass =
+  "font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted";
+const thClass =
+  "px-3 py-2 text-left font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted";
+const tdClass = "px-3 py-3 align-top text-sm text-ink";
+
+function tierLabel(tier: SourceTier): string {
+  return tChrome(lang, `civicFact.tier.${tier}`);
+}
+
+function nonZeroTiers(tiers: Record<SourceTier, number>): Array<{
+  tier: SourceTier;
+  count: number;
+}> {
+  return SOURCE_TIERS.map((tier) => ({ tier, count: tiers[tier] })).filter(
+    (entry) => entry.count > 0,
+  );
+}
+---
+
+<section aria-labelledby="ledger-summary-heading" class="space-y-6">
+  <div>
+    <p class={statLabelClass}>{tChrome(lang, "dataSources.ledger")}</p>
+    <h2
+      id="ledger-summary-heading"
+      class="mt-1 font-display text-2xl font-semibold text-ink"
+    >
+      {tChrome(lang, "dataSources.summaryTitle")}
+    </h2>
+  </div>
+
+  <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    <div class={statCardClass}>
+      <dt class={statLabelClass}>{tChrome(lang, "dataSources.total")}</dt>
+      <dd class="mt-1 font-body text-2xl font-semibold tabular-nums text-ink">
+        {summary.total.toLocaleString("en-PH")}
+      </dd>
+    </div>
+    <div class={statCardClass}>
+      <dt class={statLabelClass}>{tChrome(lang, "dataSources.verified")}</dt>
+      <dd class="mt-1 font-body text-2xl font-semibold tabular-nums text-[var(--status-ok)]">
+        {summary.verified.toLocaleString("en-PH")}
+      </dd>
+    </div>
+    <div class={statCardClass}>
+      <dt class={statLabelClass}>{tChrome(lang, "dataSources.unverified")}</dt>
+      <dd class="mt-1 font-body text-2xl font-semibold tabular-nums text-[var(--status-warn)]">
+        {summary.unverifiedLegacy.toLocaleString("en-PH")}
+      </dd>
+    </div>
+    <div class={statCardClass}>
+      <dt class={statLabelClass}>{tChrome(lang, "dataSources.partial")}</dt>
+      <dd class="mt-1 font-body text-2xl font-semibold tabular-nums text-ink">
+        {summary.partial.toLocaleString("en-PH")}
+      </dd>
+    </div>
+    <div class={statCardClass}>
+      <dt class={statLabelClass}>
+        {tChrome(lang, "dataSources.latestRetrieval")}
+      </dt>
+      <dd class="mt-1 font-mono text-lg font-medium tabular-nums text-ink">
+        {summary.latestRetrievedAt ?? tChrome(lang, "dataSources.unknownDate")}
+      </dd>
+    </div>
+  </dl>
+
+  <div class="rounded-[var(--radius-container)] border border-border bg-band/40 p-4">
+    <h3 class="font-display text-lg font-semibold text-ink">
+      {tChrome(lang, "dataSources.tiers")}
+    </h3>
+    <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+      {tChrome(lang, "dataSources.tierHint")}
+    </p>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {
+        SOURCE_TIERS.map((tier) => (
+          <li class="inline-flex items-center gap-1.5 rounded-[var(--radius-stamp)] border border-border bg-surface px-2 py-1 font-mono text-[11px] text-ink">
+            <span>{tierLabel(tier)}</span>
+            <span class="tabular-nums text-ink-muted">
+              {summary.tiers[tier].toLocaleString("en-PH")}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  {
+    summary.datasets.length === 0 ? (
+      <p class="rounded-[var(--radius-container)] border border-border bg-surface p-5 text-sm text-ink-muted">
+        {tChrome(lang, "dataSources.empty")}
+      </p>
+    ) : (
+      <div class="overflow-x-auto rounded-[var(--radius-container)] border border-border bg-surface">
+        <table class="w-full min-w-[52rem] border-collapse text-left">
+          <caption class="sr-only">
+            {tChrome(lang, "dataSources.ledger")}
+          </caption>
+          <thead class="border-b border-border bg-band/60">
+            <tr>
+              <th scope="col" class={thClass}>
+                {tChrome(lang, "dataSources.dataset")}
+              </th>
+              <th scope="col" class={thClass}>
+                {tChrome(lang, "dataSources.records")}
+              </th>
+              <th scope="col" class={thClass}>
+                {tChrome(lang, "dataSources.tiers")}
+              </th>
+              <th scope="col" class={thClass}>
+                {tChrome(lang, "dataSources.lastUpdated")}
+              </th>
+              <th scope="col" class={thClass}>
+                {tChrome(lang, "dataSources.history")}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {summary.datasets.map((dataset) => {
+              const tiers = nonZeroTiers(dataset.tiers);
+              const historyUrl = dataset.sourcePath
+                ? buildHistoryUrl(repo, dataset.sourcePath)
+                : null;
+              return (
+                <tr class="transition-colors duration-150 hover:bg-band/30">
+                  <th scope="row" class={`${tdClass} font-normal`}>
+                    <span class="block font-medium text-ink">
+                      {dataset.label}
+                    </span>
+                    {dataset.sourcePath && (
+                      <span class="mt-1 block break-all font-mono text-[11px] text-ink-muted">
+                        {dataset.sourcePath}
+                      </span>
+                    )}
+                  </th>
+                  <td class={tdClass}>
+                    <span class="block font-mono text-base font-semibold tabular-nums text-ink">
+                      {dataset.total.toLocaleString("en-PH")}
+                    </span>
+                    <span class="mt-1 block text-xs text-ink-muted">
+                      {tChrome(lang, "dataSources.verified")}:
+                      <span class="tabular-nums">
+                        {" "}
+                        {dataset.verified.toLocaleString("en-PH")}
+                      </span>
+                      {" · "}
+                      {tChrome(lang, "dataSources.unverified")}:
+                      <span class="tabular-nums">
+                        {" "}
+                        {dataset.unverifiedLegacy.toLocaleString("en-PH")}
+                      </span>
+                      {" · "}
+                      {tChrome(lang, "dataSources.partial")}:
+                      <span class="tabular-nums">
+                        {" "}
+                        {dataset.partial.toLocaleString("en-PH")}
+                      </span>
+                    </span>
+                  </td>
+                  <td class={tdClass}>
+                    {tiers.length === 0 ? (
+                      <span class="text-ink-muted">
+                        {tChrome(lang, "dataSources.unknownDate")}
+                      </span>
+                    ) : (
+                      <ul class="space-y-1 text-xs">
+                        {tiers.map(({ tier, count }) => (
+                          <li class="flex flex-wrap items-baseline gap-1.5">
+                            <span class="text-ink-muted">
+                              {tierLabel(tier)}:
+                            </span>
+                            <span class="font-mono tabular-nums text-ink">
+                              {count.toLocaleString("en-PH")}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </td>
+                  <td class={`${tdClass} whitespace-nowrap font-mono text-[12px] tabular-nums`}>
+                    {dataset.latestRetrievedAt ??
+                      tChrome(lang, "dataSources.unknownDate")}
+                  </td>
+                  <td class={tdClass}>
+                    {historyUrl ? (
+                      <a
+                        href={historyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-xs font-medium text-accent underline-offset-2 transition-colors duration-150 hover:text-[var(--accent-hover)] hover:underline"
+                      >
+                        {tChrome(lang, "dataSources.history")}
+                        <span aria-hidden="true">↗</span>
+                        <span class="sr-only">
+                          {tChrome(lang, "common.openInNewTab")}
+                        </span>
+                      </a>
+                    ) : (
+                      <span class="text-ink-muted">
+                        {tChrome(lang, "dataSources.unknownDate")}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</section>

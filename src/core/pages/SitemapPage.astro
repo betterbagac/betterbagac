@@ -1,0 +1,174 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import {
+  getInternalServices,
+  resolveLocalizedText,
+} from "@core/lib/services";
+import { siteConfig } from "@site/municipality.config";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const [categoryEntries, serviceEntries] = await Promise.all([
+  getCollection("categories"),
+  getCollection("services"),
+]);
+
+const categories = [...categoryEntries].sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+
+const internalServices = getInternalServices(
+  serviceEntries.map((entry) => entry.data),
+)
+  .filter((service) => Boolean(service.slug ?? service.id))
+  .sort((a, b) => a.title.en.localeCompare(b.title.en));
+
+const siteName = siteConfig.project.displayName;
+const description = tChrome(lang, "sitemap.description", { siteName });
+
+const mainPages = [
+  { href: "/", label: tChrome(lang, "nav.home") },
+  { href: "/services", label: tChrome(lang, "nav.services") },
+  { href: "/government", label: tChrome(lang, "nav.government") },
+  { href: "/budget", label: tChrome(lang, "nav.budget") },
+  { href: "/statistics", label: tChrome(lang, "nav.statistics") },
+  { href: "/legislative", label: tChrome(lang, "nav.legislative") },
+  {
+    href: "/legislative/ordinance-framework",
+    label: tChrome(lang, "legislative.ordinanceFrameworkTitle"),
+  },
+  {
+    href: "/legislative/resolution-framework",
+    label: tChrome(lang, "legislative.resolutionFrameworkTitle"),
+  },
+  { href: "/news", label: tChrome(lang, "nav.news") },
+  { href: "/data-sources", label: tChrome(lang, "nav.dataSources") },
+  { href: "/faq", label: tChrome(lang, "nav.faq") },
+  { href: "/contact", label: tChrome(lang, "nav.contact") },
+  { href: "/accessibility", label: tChrome(lang, "footer.accessibility") },
+  { href: "/privacy", label: tChrome(lang, "footer.privacy") },
+  { href: "/terms", label: tChrome(lang, "footer.terms") },
+  { href: "/sitemap", label: tChrome(lang, "nav.sitemap") },
+];
+
+const sectionHeadingClass = "font-display text-2xl font-semibold text-ink";
+const linkClass =
+  "rounded-[var(--radius-control)] text-sm text-ink-muted underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "nav.sitemap")}
+  description={description}
+  canonicalPath="/sitemap"
+  sourceFilePath="src/core/pages/SitemapPage.astro"
+  enableProvenancePopover={false}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.sitemap")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.sitemap")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "nav.sitemap")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+    </header>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <section aria-labelledby="sitemap-main-heading">
+        <h2 id="sitemap-main-heading" class={sectionHeadingClass}>
+          {tChrome(lang, "sitemap.mainTitle")}
+        </h2>
+        <ul class="mt-3 grid list-none gap-2 sm:grid-cols-2">
+          {mainPages.map((page) => (
+            <li>
+              <a href={localizePath(page.href, lang)} class={linkClass}>
+                {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="sitemap-categories-heading">
+        <h2 id="sitemap-categories-heading" class={sectionHeadingClass}>
+          {tChrome(lang, "sitemap.categoriesTitle")}
+        </h2>
+        <ul class="mt-3 grid list-none gap-2 sm:grid-cols-2">
+          {categories.map((entry) => {
+            const category = entry.data;
+            const key = category.slug ?? category.id ?? entry.id;
+            return (
+              <li>
+                <a
+                  href={localizePath(`/services/${key}`, lang)}
+                  class={linkClass}
+                >
+                  {resolveLocalizedText(category.name, lang)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+
+    <section class="mt-8" aria-labelledby="sitemap-services-heading">
+      <details class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
+        <summary class="cursor-pointer font-display text-xl font-semibold text-ink">
+          {tChrome(lang, "sitemap.servicesTitle")}
+          <span class="ml-1 font-mono text-xs font-normal tabular-nums text-ink-muted">
+            ({tChrome(lang, "sitemap.serviceCount", {
+              count: internalServices.length,
+            })})
+          </span>
+        </summary>
+        <ul class="mt-4 grid list-none gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {internalServices.map((service) => {
+            const slug = service.slug ?? service.id ?? "";
+            return (
+              <li>
+                <a
+                  href={localizePath(`/service-details/${slug}`, lang)}
+                  class={linkClass}
+                >
+                  {resolveLocalizedText(service.title, lang)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    </section>
+  </div>
+</PageShell>

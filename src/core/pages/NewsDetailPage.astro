@@ -1,0 +1,155 @@
+---
+import CivicFact from "@core/components/CivicFact.astro";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import type { CivicFactPayload } from "@core/lib/civic-fact";
+import { resolveLocalizedText } from "@core/lib/services";
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+
+const newsEntries = await getCollection("news");
+const entry = newsEntries.find(
+  (item) => (item.data.slug ?? item.data.id ?? item.id) === slug,
+);
+
+if (!entry) {
+  throw new Error(`News detail route not found for slug: ${slug}`);
+}
+
+const data = entry.data;
+const title = resolveLocalizedText(data.title, lang);
+const summarySource = data.summary ?? data.description;
+const summary = summarySource ? resolveLocalizedText(summarySource, lang) : "";
+const category = data.category ? resolveLocalizedText(data.category, lang) : "";
+const date = data.date ?? data.publishedAt ?? "";
+const bodyText = data.body ? resolveLocalizedText(data.body, lang).trim() : "";
+const paragraphs = bodyText
+  ? bodyText.split(/\n\s*\n/).filter((paragraph) => paragraph.trim() !== "")
+  : [];
+
+const fact: CivicFactPayload = {
+  ...data.provenance,
+  ...(entry.filePath ? { filePath: entry.filePath } : {}),
+  recordId: `news/${slug}`,
+  label: title,
+  ...(date ? { value: date } : {}),
+};
+
+const sourceFilePath =
+  entry.filePath ??
+  (lang === "fil"
+    ? "src/pages/fil/news/[slug].astro"
+    : "src/pages/news/[slug].astro");
+---
+
+<PageShell
+  lang={lang}
+  title={title}
+  description={summary}
+  canonicalPath={`/news/${slug}`}
+  sourceFilePath={sourceFilePath}
+>
+  <article class="mx-auto max-w-3xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li>
+          <a
+            href={localizePath("/news", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "nav.news")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">{title}</li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        {category && (
+          <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
+            {category}
+          </span>
+        )}
+        {date && (
+          <time
+            datetime={date}
+            class="font-mono text-[11px] tabular-nums text-ink-muted"
+          >
+            {date}
+          </time>
+        )}
+      </div>
+      <h1 class="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {title}
+      </h1>
+      {summary && (
+        <p class="mt-3 text-base leading-relaxed text-ink-muted">{summary}</p>
+      )}
+      <div class="mt-4">
+        <CivicFact payload={fact} lang={lang} />
+      </div>
+    </header>
+
+    {
+      paragraphs.length > 0 ? (
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-ink">
+          {paragraphs.map((paragraph) => (
+            <p class="whitespace-pre-line">{paragraph}</p>
+          ))}
+        </div>
+      ) : (
+        <p class="mt-6 rounded-[var(--radius-container)] border border-border bg-band/40 p-4 text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "news.summaryOnly")}
+        </p>
+      )
+    }
+
+    {
+      data.externalUrl && (
+        <p class="mt-6">
+          <a
+            href={data.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-sm font-medium text-accent underline-offset-2 hover:text-[var(--accent-hover)] hover:underline"
+          >
+            {tChrome(lang, "news.externalSource")}
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only">{tChrome(lang, "common.openInNewTab")}</span>
+          </a>
+        </p>
+      )
+    }
+
+    <p class="mt-8 border-t border-border pt-4">
+      <a
+        href={localizePath("/news", lang)}
+        class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-sm font-medium text-accent underline-offset-2 hover:text-[var(--accent-hover)] hover:underline"
+      >
+        <span aria-hidden="true">←</span>
+        {tChrome(lang, "news.backToList")}
+      </a>
+    </p>
+  </article>
+</PageShell>

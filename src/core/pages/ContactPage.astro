@@ -1,0 +1,319 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import PageShell from "@core/layouts/PageShell.astro";
+import { buildIssueUrl } from "@core/lib/github";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const municipality = siteConfig.municipalityName;
+const province = siteConfig.province;
+const siteName = siteConfig.project.displayName;
+const pageUrl = new URL(
+  localizePath("/contact", lang),
+  siteConfig.url,
+).toString();
+
+const dataIssueUrl = buildIssueUrl(siteConfig.repo, {
+  template: "data-correction.yml",
+  recordId: "contact",
+  pageUrl,
+});
+const missingServiceIssueUrl = buildIssueUrl(siteConfig.repo, {
+  template: "missing-service-info.yml",
+  recordId: "services",
+  pageUrl,
+});
+const translationIssueUrl = buildIssueUrl(siteConfig.repo, {
+  template: "filipino-translation.yml",
+  pageUrl,
+});
+const issuesUrl = `https://github.com/${siteConfig.repo.owner}/${siteConfig.repo.name}/issues`;
+
+const description = tChrome(lang, "contact.description", { siteName });
+const sourceFilePath =
+  lang === "fil" ? "src/pages/fil/contact.astro" : "src/pages/contact.astro";
+const openInNewTab = tChrome(lang, "common.openInNewTab");
+const cardClass = "rounded-[var(--radius-container)] border border-border bg-surface p-5";
+const linkClass =
+  "inline-flex items-center gap-1 rounded-[var(--radius-control)] text-sm font-medium text-accent underline-offset-2 hover:text-[var(--accent-hover)] hover:underline";
+---
+
+<PageShell
+  lang={lang}
+  title={tChrome(lang, "contact.title")}
+  description={description}
+  canonicalPath="/contact"
+  sourceFilePath={sourceFilePath}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <nav
+      aria-label={tChrome(lang, "breadcrumb.label")}
+      class="text-xs text-ink-muted"
+    >
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            href={localizePath("/", lang)}
+            class="rounded-[var(--radius-control)] hover:text-accent"
+          >
+            {tChrome(lang, "breadcrumb.home")}
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-border">/</li>
+        <li aria-current="page" class="text-ink">
+          {tChrome(lang, "nav.contact")}
+        </li>
+      </ol>
+    </nav>
+
+    <header class="mt-4 border-b border-border pb-6">
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {tChrome(lang, "nav.contact")}
+      </p>
+      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        {tChrome(lang, "contact.title")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {description}
+      </p>
+      <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ink-muted">
+        {tChrome(lang, "site.independentNotice", { municipality, province })}
+      </p>
+    </header>
+
+    <section class="mt-8" aria-labelledby="lgu-channels-heading">
+      <div class="rounded-[var(--radius-container)] border border-border border-l-4 border-l-accent bg-band/50 p-5">
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {tChrome(lang, "footer.municipalityChannels")}
+        </p>
+        <h2
+          id="lgu-channels-heading"
+          class="mt-1 font-display text-2xl font-semibold text-ink"
+        >
+          {tChrome(lang, "contact.lguTitle")}
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "contact.lguIntro", { municipality, province })}
+        </p>
+        <p class="mt-2 max-w-3xl text-xs leading-relaxed text-ink-muted">
+          {tChrome(lang, "contact.transactionsNote")}
+        </p>
+
+        <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class={cardClass}>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "contact.lguPhone")}
+            </dt>
+            <dd class="mt-1">
+              <a
+                href={`tel:${siteConfig.contact.phone}`}
+                class="font-medium tabular-nums text-accent underline-offset-2 hover:underline"
+              >
+                {siteConfig.contact.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div class={cardClass}>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "contact.lguMobile")}
+            </dt>
+            <dd class="mt-1">
+              <a
+                href={`tel:${siteConfig.contact.mobile}`}
+                class="font-medium tabular-nums text-accent underline-offset-2 hover:underline"
+              >
+                {siteConfig.contact.mobileDisplay}
+              </a>
+            </dd>
+          </div>
+          <div class={cardClass}>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "contact.lguEmail")}
+            </dt>
+            <dd class="mt-1">
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                class="break-all text-sm font-medium text-accent underline-offset-2 hover:underline"
+              >
+                {siteConfig.contact.email}
+              </a>
+            </dd>
+          </div>
+          <div class={cardClass}>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+              {tChrome(lang, "contact.lguHours")}
+            </dt>
+            <dd class="mt-1 text-sm tabular-nums text-ink">
+              {siteConfig.contact.hours}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+            {tChrome(lang, "contact.lguAddress")}
+          </p>
+          <address class="mt-1 text-sm not-italic leading-relaxed text-ink">
+            {siteConfig.contact.hallAddress}
+          </address>
+        </div>
+
+        <div class="mt-5 border-t border-border pt-4">
+          <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+            {tChrome(lang, "contact.lguLinks")}
+          </p>
+          <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+            <li>
+              <a
+                href={siteConfig.links.officialPortal}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={linkClass}
+              >
+                {tChrome(lang, "contact.officialPortal")}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">{openInNewTab}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.links.contactUs}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={linkClass}
+              >
+                {tChrome(lang, "contact.contactUs")}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">{openInNewTab}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.links.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={linkClass}
+              >
+                {tChrome(lang, "contact.facebook")}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">{openInNewTab}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <p class="mt-4 text-xs leading-relaxed text-ink-muted">
+          {tChrome(lang, "footer.municipalityAttribution", { municipality })}
+        </p>
+      </div>
+    </section>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <section
+        class="rounded-[var(--radius-container)] border border-border bg-surface p-5"
+        aria-labelledby="project-inbox-heading"
+      >
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {tChrome(lang, "site.volunteerRun")}
+        </p>
+        <h2
+          id="project-inbox-heading"
+          class="mt-1 font-display text-2xl font-semibold text-ink"
+        >
+          {tChrome(lang, "contact.projectTitle")}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "contact.projectIntro")}
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+          {tChrome(lang, "contact.projectEmail")}
+        </p>
+        <p class="mt-1">
+          <a
+            href={`mailto:${siteConfig.project.volunteerEmail}`}
+            class="break-all text-base font-medium text-accent underline-offset-2 hover:underline"
+          >
+            {siteConfig.project.volunteerEmail}
+          </a>
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+          {tChrome(lang, "contact.projectEmailNote")}
+        </p>
+      </section>
+
+      <section
+        class="rounded-[var(--radius-container)] border border-border bg-surface p-5"
+        aria-labelledby="github-heading"
+      >
+        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+          {tChrome(lang, "common.github")}
+        </p>
+        <h2
+          id="github-heading"
+          class="mt-1 font-display text-2xl font-semibold text-ink"
+        >
+          {tChrome(lang, "contact.githubTitle")}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+          {tChrome(lang, "contact.githubIntro")}
+        </p>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a
+              href={dataIssueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              {tChrome(lang, "contact.issueDataCorrection")}
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">{openInNewTab}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={missingServiceIssueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              {tChrome(lang, "contact.issueMissingService")}
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">{openInNewTab}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={translationIssueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              {tChrome(lang, "contact.issueTranslation")}
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">{openInNewTab}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={issuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={linkClass}
+            >
+              {tChrome(lang, "contact.githubIssues")}
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only">{openInNewTab}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</PageShell>
