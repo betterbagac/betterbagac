@@ -1,0 +1,48 @@
+name: Filipino translation
+description: Contribute a verified Filipino translation for content that still displays English.
+title: "[Filipino translation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please only submit Filipino copy you can verify or that comes from an official Filipino-language source. Do not guess legal or civic wording.
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: Record identifier or content file path that needs a Filipino translation.
+      placeholder: services/birth-certificate#description
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: URL of the page displaying the untranslated text.
+      placeholder: https://example.org/fil/service-details/birth-certificate
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current English text
+      description: The English text currently shown on the page.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed Filipino translation
+      description: The verified Filipino translation to display.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Translation source or reviewer
+      description: Link to an official Filipino-language source or note who reviewed the translation.
+      placeholder: "https://"
+    validations:
+      required: false
