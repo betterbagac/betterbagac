@@ -18,7 +18,13 @@ import {
   buildProvenanceSummary,
   type DatasetProvenanceInput,
 } from "@core/lib/provenance";
-import { buildSearchIndex, searchServices } from "@core/lib/search";
+import {
+  buildSearchIndex,
+  getSearchSuggestions,
+  highlightMatch,
+  isFastService,
+  searchServices,
+} from "@core/lib/search";
 import {
   getInternalServices,
   resolveLocalizedService,
@@ -232,6 +238,8 @@ describe("dual-language service search index", () => {
     },
     office: { en: "Local Civil Registrar" },
     keywords: ["psa", "birth", "kapanganakan"],
+    fee: { en: "₱150", fil: "₱150" },
+    processingTime: { en: "Same day", fil: "Parehong araw" },
   };
 
   const businessPermit: Service = {
@@ -340,6 +348,88 @@ describe("dual-language service search index", () => {
     const fallback = index.find((entry) => entry.slug === "barangay-clearance");
     expect(fallback?.titleFil).toBe("Barangay Clearance");
     expect(fallback?.descFil).toBe("Request a barangay clearance");
+
+    expect(birth?.feeEn).toBe("₱150");
+    expect(birth?.feeFil).toBe("₱150");
+    expect(birth?.processingTimeEn).toBe("Same day");
+    expect(birth?.processingTimeFil).toBe("Parehong araw");
+    expect(rpt?.feeEn).toBeUndefined();
+    expect(rpt?.processingTimeEn).toBeUndefined();
+  });
+
+  it("matches fuzzy typo queries while rejecting unrelated terms", () => {
+    expect(
+      searchServices(index, "certifcate").map((entry) => entry.slug),
+    ).toContain("birth-certificate");
+    expect(
+      searchServices(index, "buisness").map((entry) => entry.slug),
+    ).toContain("business-permit-new");
+    expect(
+      searchServices(index, "sertipiko").map((entry) => entry.slug),
+    ).not.toContain("business-permit-new");
+    expect(searchServices(index, "nonexistent-term-xyz")).toEqual([]);
+  });
+
+  it("highlights matched segments, detects fast services, and suggests fuzzy matches", () => {
+    const birth = index.find((entry) => entry.slug === "birth-certificate");
+    expect(birth).toBeDefined();
+    if (!birth) return;
+
+    expect(highlightMatch("Birth Certificate", "cert")).toEqual([
+      { text: "Birth ", match: false, start: 0 },
+      { text: "Cert", match: true, start: 6 },
+      { text: "ificate", match: false, start: 10 },
+    ]);
+    expect(highlightMatch("Birth Certificate", "")).toEqual([
+      { text: "Birth Certificate", match: false, start: 0 },
+    ]);
+    expect(highlightMatch("Sertipiko ng Kapanganakan", "sertipiko")).toEqual([
+      { text: "Sertipiko", match: true, start: 0 },
+      { text: " ng Kapanganakan", match: false, start: 9 },
+    ]);
+
+    expect(isFastService(birth)).toBe(true);
+    expect(
+      isFastService({
+        ...birth,
+        processingTimeEn: undefined,
+        processingTimeFil: "Same day release",
+      }),
+    ).toBe(true);
+    expect(
+      isFastService({
+        ...birth,
+        processingTimeEn: "3 working days",
+        processingTimeFil: undefined,
+      }),
+    ).toBe(false);
+
+    const popularSearches = [
+      "senior citizen id",
+      "birth certificate",
+      "business permit",
+    ];
+    const suggestions = getSearchSuggestions(
+      index,
+      "senior",
+      popularSearches,
+      "en",
+    );
+    expect(suggestions).toContain("senior citizen id");
+    expect(suggestions.length).toBeLessThanOrEqual(5);
+    expect(new Set(suggestions.map((item) => item.toLowerCase())).size).toBe(
+      suggestions.length,
+    );
+    expect(
+      getSearchSuggestions(index, "certifcate", popularSearches, "en"),
+    ).toContain("Birth Certificate");
+    expect(
+      getSearchSuggestions(index, "sertip", popularSearches, "fil"),
+    ).toContain("Sertipiko ng Kapanganakan");
+    expect(getSearchSuggestions(index, "", popularSearches, "en")).toEqual([]);
+    expect(
+      getSearchSuggestions(index, "zzzzqqqq", popularSearches, "en"),
+    ).toEqual([]);
   });
 
   it("matches Filipino queries like sertipiko, amilyar, and negosyo", () => {

@@ -133,6 +133,7 @@ export const MunicipalityConfigSchema = z.object({
   description: z.string().trim().min(1),
   tagline: z.string().trim().min(1),
   keywords: z.array(z.string().trim().min(1)),
+  popularSearches: z.array(z.string().trim().min(1)).default([]),
   themeColor: HexColorSchema,
   assets: AssetsSchema,
   chartPalette: z.array(HexColorSchema).min(1),

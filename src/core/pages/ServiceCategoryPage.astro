@@ -6,6 +6,7 @@ import SearchModal from "@core/islands/SearchModal";
 import PageShell from "@core/layouts/PageShell.astro";
 import { buildSearchIndex } from "@core/lib/search";
 import { resolveLocalizedText } from "@core/lib/services";
+import { siteConfig } from "@site/municipality.config";
 import { getCollection } from "astro:content";
 
 interface Props {
@@ -112,6 +113,7 @@ const filePath =
           lang={lang}
           entries={searchEntries}
           categories={searchCategories}
+          popularSearches={siteConfig.popularSearches}
         />
       </div>
     </header>

@@ -60,6 +60,23 @@ export const siteConfig = MunicipalityConfigSchema.parse({
     municipality.lguName,
     "municipal services",
   ],
+  popularSearches: [
+    "birth certificate",
+    "business permit",
+    "cedula",
+    "real property tax",
+    "senior citizen id",
+    "pwd id",
+    "barangay clearance",
+    "building permit",
+    "marriage certificate",
+    "death certificate",
+    "tricycle franchise",
+    "property declaration",
+    "online payment",
+    "mswdo",
+    "slaughterhouse",
+  ],
 
   themeColor: "#9A3D24",
 

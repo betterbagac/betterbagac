@@ -13,6 +13,27 @@ import {
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
+const memoryStorage = (() => {
+  const store = new Map<string, string>();
+  return {
+    getItem: (key: string) =>
+      store.has(key) ? (store.get(key) ?? null) : null,
+    setItem: (key: string, value: string) => {
+      store.set(key, String(value));
+    },
+    removeItem: (key: string) => {
+      store.delete(key);
+    },
+    clear: () => {
+      store.clear();
+    },
+    key: (index: number) => Array.from(store.keys())[index] ?? null,
+    get length() {
+      return store.size;
+    },
+  };
+})();
+
 beforeAll(() => {
   if (typeof globalThis.ResizeObserver === "undefined") {
     class ResizeObserverStub {
@@ -23,10 +44,15 @@ beforeAll(() => {
     globalThis.ResizeObserver =
       ResizeObserverStub as unknown as typeof ResizeObserver;
   }
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: memoryStorage,
+  });
 });
 
 afterEach(() => {
   cleanup();
+  window.localStorage.clear();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -47,6 +73,10 @@ const searchEntries: SearchEntry[] = [
     keywords: ["psa", "birth", "sertipiko", "kapanganakan"],
     categoryNameEn: "Certificates & Vital Records",
     categoryNameFil: "Mga Sertipiko at Vital Records",
+    feeEn: "₱150",
+    feeFil: "₱150",
+    processingTimeEn: "Same day",
+    processingTimeFil: "Parehong araw",
   },
   {
     slug: "online-rpt-billing",
@@ -65,6 +95,9 @@ const searchEntries: SearchEntry[] = [
     keywords: ["rpt", "amilyar", "filipizen"],
     categoryNameEn: "Tax & Payments",
     categoryNameFil: "Buwis at Pagbabayad",
+    feeEn: "Based on assessed value",
+    processingTimeEn: "Same day",
+    processingTimeFil: "Parehong araw",
   },
 ];
 
@@ -407,6 +440,168 @@ describe("SearchModal", () => {
         name: /Birth Certificate/i,
       }),
     ).toBeNull();
+  });
+
+  it("shows popular and recent searches in the modal empty state and clears recent history", async () => {
+    window.localStorage.setItem(
+      "portal-recent-searches",
+      JSON.stringify(["cedula", "birth certificate", "permit", "extra"]),
+    );
+    const user = userEvent.setup();
+    render(
+      <SearchModal
+        lang="en"
+        entries={searchEntries}
+        categories={categories}
+        popularSearches={[
+          "birth certificate",
+          "business permit",
+          "cedula",
+          "real property tax",
+          "senior citizen id",
+        ]}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: /Search/i }));
+    const dialog = await screen.findByRole("dialog");
+
+    const recentRegion = within(dialog).getByRole("region", {
+      name: "Recent searches",
+    });
+    const popularRegion = within(dialog).getByRole("region", {
+      name: "Popular searches",
+    });
+    expect(
+      within(recentRegion).getByRole("button", { name: "cedula" }),
+    ).toBeTruthy();
+    expect(
+      within(recentRegion).getByRole("button", { name: "birth certificate" }),
+    ).toBeTruthy();
+    expect(
+      within(recentRegion).getByRole("button", { name: "permit" }),
+    ).toBeTruthy();
+    expect(within(recentRegion).queryByText("extra")).toBeNull();
+    expect(within(popularRegion).getByText("real property tax")).toBeTruthy();
+    expect(within(popularRegion).queryByText("senior citizen id")).toBeNull();
+
+    await user.click(within(dialog).getByRole("button", { name: "Clear" }));
+    expect(within(dialog).queryByText("Recent searches")).toBeNull();
+    expect(window.localStorage.getItem("portal-recent-searches")).toBe("[]");
+  });
+
+  it("populates the input and renders results when clicking a popular search", async () => {
+    const user = userEvent.setup();
+    render(
+      <SearchModal
+        lang="en"
+        entries={searchEntries}
+        categories={categories}
+        popularSearches={["birth certificate", "real property tax"]}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: /Search/i }));
+    const dialog = await screen.findByRole("dialog");
+    await user.click(
+      within(dialog).getByRole("button", { name: "birth certificate" }),
+    );
+
+    const input = within(dialog).getByRole("textbox") as HTMLInputElement;
+    expect(input.value).toBe("birth certificate");
+    expect(
+      await within(dialog).findByRole("link", { name: /Birth Certificate/i }),
+    ).toBeTruthy();
+  });
+
+  it("highlights matched terms and renders fast badge, fee, and processing time metadata", async () => {
+    const user = userEvent.setup();
+    render(
+      <SearchModal lang="en" entries={searchEntries} categories={categories} />,
+    );
+
+    await user.click(screen.getByRole("button", { name: /Search/i }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByRole("textbox"), "birth");
+
+    const link = await within(dialog).findByRole("link", {
+      name: /Birth Certificate/i,
+    });
+    const mark = within(link).getByText("Birth");
+    expect(mark.tagName).toBe("MARK");
+    expect(within(link).getByText("Fast")).toBeTruthy();
+    expect(within(link).getByText("₱150")).toBeTruthy();
+    expect(within(link).getByText("Same day")).toBeTruthy();
+    expect(within(link).getByText("Local Civil Registrar")).toBeTruthy();
+    expect(within(link).getByText("Certificates & Vital Records")).toBeTruthy();
+  });
+
+  it("matches fuzzy typo queries and offers Did you mean? suggestions when empty", async () => {
+    const user = userEvent.setup();
+    render(
+      <SearchModal
+        lang="en"
+        entries={searchEntries}
+        categories={categories}
+        popularSearches={["senior citizen id", "birth certificate"]}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: /Search/i }));
+    const dialog = await screen.findByRole("dialog");
+    const input = within(dialog).getByRole("textbox");
+    await user.type(input, "certifcate");
+    expect(
+      await within(dialog).findByRole("link", {
+        name: /Birth Certificate/i,
+      }),
+    ).toBeTruthy();
+
+    await user.clear(input);
+    await user.type(input, "senor");
+    expect(await within(dialog).findByText("Did you mean?")).toBeTruthy();
+    const suggestion = within(dialog).getByRole("button", {
+      name: "senior citizen id",
+    });
+    await user.click(suggestion);
+    expect((input as HTMLInputElement).value).toBe("senior citizen id");
+  });
+
+  it("opens the full-screen search modal from the hero trigger on mobile", async () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        matches: query === "(max-width: 639px)",
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
+    const user = userEvent.setup();
+    render(
+      <SearchModal
+        lang="en"
+        entries={searchEntries}
+        categories={categories}
+        triggerVariant="hero"
+        popularSearches={["birth certificate"]}
+      />,
+    );
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.click(
+      screen.getByRole("combobox", { name: /Search services/i }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.className).toContain("h-[100dvh]");
+    expect(
+      within(dialog).getByRole("button", { name: /Close search/i }),
+    ).toBeTruthy();
+    expect(within(dialog).getByText("Popular searches")).toBeTruthy();
   });
 
   it("returns the localized Filipino service route for sertipiko when lang is fil", async () => {
