@@ -1,0 +1,30 @@
+id: medical-assistance
+slug: medical-assistance
+categoryId: health
+title:
+  en: Medical Assistance
+  fil: Tulong Medikal
+description:
+  en: Financial aid for medical expenses and hospitalization
+  fil: Tulong para sa pagpapaospital at gastos medikal
+office:
+  en: Municipal Health Office / MSWDO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-3 days
+keywords:
+  - medical
+  - assistance
+  - hospital
+  - medicine
+  - health
+  - sick
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

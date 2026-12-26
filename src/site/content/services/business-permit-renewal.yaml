@@ -1,0 +1,31 @@
+id: business-permit-renewal
+slug: business-permit-renewal
+categoryId: business
+title:
+  en: Business Permit Renewal
+  fil: Pag-renew ng Permit sa Negosyo
+description:
+  en: Renew your annual business permit
+  fil: Taunang pag-renew ng umiiral na permit sa negosyo
+office:
+  en: Business Permits & Licensing Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - business
+  - permit
+  - renewal
+  - renew
+  - annual
+  - negosyo
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

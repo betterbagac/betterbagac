@@ -1,0 +1,27 @@
+id: barangay-id
+slug: barangay-id
+categoryId: certificates
+title:
+  en: Barangay ID
+description:
+  en: Official barangay identification card
+  fil: Opisyal na identification card ng barangay
+office:
+  en: Barangay Hall
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-2 days
+keywords:
+  - barangay
+  - id
+  - identification
+  - brgy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,24 @@
+id: library
+slug: library
+categoryId: education
+title:
+  en: Public Library
+  fil: Pampublikong Aklatan
+description:
+  en: Access to books and learning resources
+  fil: Access sa mga aklat at kagamitan sa pag-aaral
+office:
+  en: Mayor's Office - Scholarship
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Operating hours
+  fil: Oras ng operasyon
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

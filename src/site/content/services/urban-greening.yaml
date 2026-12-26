@@ -1,0 +1,24 @@
+id: urban-greening
+slug: urban-greening
+categoryId: environment
+title:
+  en: Urban Greening
+  fil: Urban Greening
+description:
+  en: Tree planting and urban greening programs
+  fil: Mga programa sa pagtatanim ng puno at pagpapaganda ng lugar
+office:
+  en: Municipal Environment & Natural Resources
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Scheduled
+  fil: Naka-iskedyul
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

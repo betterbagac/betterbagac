@@ -1,0 +1,30 @@
+id: online-payment-order
+slug: online-payment-order
+categoryId: tax-payments
+title:
+  en: Online Payment Order
+description:
+  en: Process payment orders for various municipal fees online via Filipizen
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Instant
+keywords:
+  - online
+  - payment order
+  - fees
+  - filipizen
+  - e-payment
+  - municipal fees
+externalUrl: https://www.filipizen.com/partners/bataan_bagac/po/billing
+isOnline: true
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

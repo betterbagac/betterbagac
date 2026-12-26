@@ -1,0 +1,13 @@
+id: education
+slug: education
+name:
+  en: Education & Scholarship
+  fil: Edukasyon at Iskolarship
+description:
+  en: Scholarship programs, student assistance, and educational grants
+  fil: Mga programa sa iskolarship, tulong sa estudyante, at grant sa edukasyon
+badgeText:
+  en: Education
+  fil: Edukasyon
+icon: bi-mortarboard-fill
+order: 8

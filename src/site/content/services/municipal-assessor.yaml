@@ -1,0 +1,121 @@
+id: municipal-assessor
+slug: municipal-assessor
+categoryId: tax-payments
+title:
+  en: Municipal Assessor's Office
+  fil: Tanggapan ng Municipal Assessor
+description:
+  en: Property assessment, tax declaration, and land records
+  fil: Assessment ng ari-arian, tax declarations, at mga talaan ng lupa
+fullTitle:
+  en: Municipal Assessor's Office
+  fil: Tanggapan ng Municipal Assessor
+office:
+  en: Municipal Assessor's Office
+officeLocation:
+  en: Municipal Hall, Ground Floor
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+keywords:
+  - assessor
+  - property
+  - assessment
+  - tax declaration
+  - land
+  - appraisal
+isPartial: false
+steps:
+  - title:
+      en: Identify Transaction
+      fil: Tukuyin ang Transaksyon
+    description:
+      en: Determine if you need transfer, update, or new declaration.
+      fil: Alamin kung kailangan mo ng transfer, update, o bagong deklarasyon.
+  - title:
+      en: Submit Documents
+      fil: Isumite ang mga Dokumento
+    description:
+      en: Submit deed of sale, title, or other supporting documents.
+      fil: Isumite ang deed of sale, titulo, o iba pang sumusuportang dokumento.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay transfer tax and processing fees.
+      fil: Magbayad ng transfer tax at processing fee.
+  - title:
+      en: Wait for Processing
+      fil: Hintayin ang Pagproseso
+    description:
+      en: Allow 1-5 days for assessment and approval.
+      fil: Maghintay ng 1-5 araw para sa assessment at pag-apruba.
+  - title:
+      en: Claim Declaration
+      fil: Kunin ang Deklarasyon
+    description:
+      en: Return to claim new tax declaration.
+      fil: Bumalik upang kunin ang bagong tax declaration.
+    isFinal: true
+requirements:
+  - title:
+      en: For Transfer
+      fil: Para sa Transfer
+    items:
+      - en: Deed of Absolute Sale
+      - en: Transfer Certificate of Title
+      - en: Tax Clearance
+      - en: Previous Tax Declaration
+        fil: Naunang Tax Declaration
+      - en: Valid IDs
+        fil: Mga valid ID
+    icon: bi-arrow-left-right
+faqs:
+  - question:
+      en: How long is a tax declaration valid?
+      fil: Gaano katagal ang bisa ng tax declaration?
+    answer:
+      en: >-
+        Until the property is transferred or there are changes requiring
+        reassessment.
+      fil: >-
+        Hanggang maipalipat ang ari-arian o may mga pagbabagong nangangailangan
+        ng reassessment.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 1-5 Days
+      fil: 1-5 Araw
+    icon: bi-clock
+  - label:
+      en: Records
+      fil: Mga Talaan
+    value:
+      en: Property Info
+      fil: Impormasyon ng Ari-arian
+    icon: bi-file-text
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Ground Floor
+      fil: Unang Palapag
+    icon: bi-geo-alt
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - municipal-treasurer
+  - property-declaration
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

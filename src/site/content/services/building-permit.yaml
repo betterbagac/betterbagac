@@ -1,0 +1,29 @@
+id: building-permit
+slug: building-permit
+categoryId: infrastructure
+title:
+  en: Building Permit
+description:
+  en: Permit for new construction or renovation
+  fil: Permit para sa konstruksyon o renovasyon ng gusali
+office:
+  en: Municipal Engineering Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 5-10 days
+keywords:
+  - building
+  - permit
+  - construction
+  - house
+  - renovation
+  - build
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,29 @@
+id: burial-assistance
+slug: burial-assistance
+categoryId: social-services
+title:
+  en: Burial Assistance
+  fil: Tulong sa Paglibing
+description:
+  en: Financial assistance for burial expenses
+  fil: Tulong pinansyal para sa gastos sa paglibing
+office:
+  en: MSWDO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-3 days
+keywords:
+  - burial
+  - funeral
+  - death
+  - assistance
+  - aid
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

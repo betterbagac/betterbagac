@@ -1,0 +1,116 @@
+id: municipal-accounting
+slug: municipal-accounting
+categoryId: tax-payments
+title:
+  en: Municipal Accounting Office
+  fil: Tanggapan ng Accounting
+description:
+  en: Pre-audit of disbursements, payroll, check issuance, and financial reporting
+  fil: Mga transaksyong pinansyal, payroll, at talaan ng accounting
+fullTitle:
+  en: Municipal Accounting Office
+  fil: Tanggapan ng Accounting ng Munisipalidad
+office:
+  en: Municipal Accounting Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - accounting
+  - MACCO
+  - audit
+  - payroll
+  - check
+  - disbursement
+  - voucher
+isPartial: false
+steps:
+  - title:
+      en: Identify Transaction
+      fil: Tukuyin ang Transaksyon
+    description:
+      en: Determine what accounting service you need.
+      fil: Alamin kung anong serbisyo sa accounting ang kailangan mo.
+  - title:
+      en: Submit Documents
+      fil: Isumite ang mga Dokumento
+    description:
+      en: Submit required documents for processing.
+      fil: Isumite ang kinakailangang dokumento para sa pagproseso.
+  - title:
+      en: Verification
+      fil: Beripikasyon
+    description:
+      en: Accounting staff verifies and processes documents.
+      fil: Sinusuri at pinoproseso ng kawani ng accounting ang mga dokumento.
+  - title:
+      en: Completion
+      fil: Pagkumpleto
+    description:
+      en: Receive processed documents or certificates.
+      fil: Tanggapin ang naprosesong dokumento o sertipiko.
+    isFinal: true
+requirements:
+  - title:
+      en: General Requirements
+      fil: Mga Pangkalahatang Kinakailangan
+    items:
+      - en: Official request letter
+        fil: Opisyal na liham ng kahilingan
+      - en: Supporting documents
+        fil: Mga sumusuportang dokumento
+      - en: Valid ID
+    icon: bi-file-text
+faqs:
+  - question:
+      en: What services are offered?
+      fil: Anong mga serbisyo ang inaalok?
+    answer:
+      en: >-
+        Financial statement verification, supplier payment processing, payroll
+        services for LGU employees.
+      fil: >-
+        Beripikasyon ng financial statement, pagproseso ng bayad sa supplier, at
+        payroll para sa mga kawani ng LGU.
+quickStats:
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Records
+      fil: Mga Talaan
+    value:
+      en: Financial
+      fil: Pinansyal
+    icon: bi-file-text
+relatedSlugs:
+  - municipal-budget
+  - municipal-treasurer
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

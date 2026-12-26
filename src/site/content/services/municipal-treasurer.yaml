@@ -1,0 +1,127 @@
+id: municipal-treasurer
+slug: municipal-treasurer
+categoryId: tax-payments
+title:
+  en: Municipal Treasurer's Office
+  fil: Tanggapan ng Municipal Treasurer
+description:
+  en: Tax collection, cedula, clearances, and payment services
+  fil: Pagbabayad ng buwis, pagkolekta ng kita, at tax clearances
+fullTitle:
+  en: Municipal Treasurer's Office
+  fil: Tanggapan ng Municipal Treasurer
+office:
+  en: Municipal Treasurer's Office
+officeLocation:
+  en: Municipal Hall, Ground Floor
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - treasurer
+  - MTO
+  - tax
+  - payment
+  - cedula
+  - clearance
+  - collection
+isPartial: false
+steps:
+  - title:
+      en: Get Tax Bill
+      fil: Kunin ang Tax Bill
+    description:
+      en: Request your tax bill or assessment from the office.
+      fil: Humiling ng tax bill o assessment mula sa opisina.
+  - title:
+      en: Verify Amount
+      fil: Tiyakin ang Halaga
+    description:
+      en: Check the details and amount due.
+      fil: Tingnan ang mga detalye at halagang babayaran.
+  - title:
+      en: Make Payment
+      fil: Magbayad
+    description:
+      en: Pay at the cashier window.
+      fil: Magbayad sa cashier window.
+  - title:
+      en: Claim Receipt
+      fil: Kunin ang Resibo
+    description:
+      en: Keep official receipt for your records.
+      fil: Itago ang opisyal na resibo para sa iyong talaan.
+    isFinal: true
+requirements:
+  - title:
+      en: For Real Property Tax
+      fil: Para sa Real Property Tax
+    items:
+      - en: Tax Declaration Number
+      - en: Previous Official Receipt
+        fil: Naunang Opisyal na Resibo
+      - en: Valid ID
+    icon: bi-house
+  - title:
+      en: For Business Tax
+      fil: Para sa Business Tax
+    items:
+      - en: Business Permit
+      - en: Assessment from BPLO
+        fil: Assessment mula sa BPLO
+      - en: Valid ID
+    icon: bi-shop
+faqs:
+  - question:
+      en: Is there a discount for early payment?
+      fil: May diskwento ba sa maagang pagbabayad?
+    answer:
+      en: Yes, 10% discount for RPT paid in full before January 31.
+      fil: Oo, 10% diskwento sa RPT na buong babayaran bago ang Enero 31.
+  - question:
+      en: Can I pay quarterly?
+      fil: Maaari bang magbayad kada quarter?
+    answer:
+      en: Yes, RPT can be paid quarterly without discount.
+      fil: Oo, maaaring bayaran kada quarter ang RPT nang walang diskwento.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 15-30 Minutes
+      fil: 15-30 Minuto
+    icon: bi-clock
+  - label:
+      en: Payment Methods
+      fil: Paraan ng Pagbabayad
+    value:
+      en: Cash/Check
+      fil: Cash/Cheke
+    icon: bi-cash
+  - label:
+      en: Deadline
+      fil: Palugit
+    value:
+      en: Jan 31 (RPT)
+      fil: Ene 31 (RPT)
+    icon: bi-calendar
+  - label:
+      en: Discount
+      fil: Diskwento
+    value:
+      en: 10% if paid early
+      fil: 10% kung maagang magbabayad
+    icon: bi-percent
+relatedSlugs:
+  - property-declaration
+  - municipal-assessor
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

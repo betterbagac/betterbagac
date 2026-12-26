@@ -1,0 +1,27 @@
+id: tax-clearance
+slug: tax-clearance
+categoryId: tax-payments
+title:
+  en: Tax Clearance
+description:
+  en: Certificate of no tax liability
+  fil: Sertipiko na walang utang sa buwis
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: ₱50-100
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - tax
+  - clearance
+  - certificate
+  - liability
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

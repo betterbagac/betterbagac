@@ -1,0 +1,201 @@
+id: birth-certificate
+slug: birth-certificate
+categoryId: certificates
+title:
+  en: Birth Certificate
+  fil: Sertipiko ng Kapanganakan
+description:
+  en: Get a certified copy of birth certificate registered in Bagac
+  fil: >-
+    Kumuha ng sertipikadong kopya ng sertipiko ng kapanganakan na nakarehistro
+    sa Bagac
+fullTitle:
+  en: Birth Certificate (Local Copy)
+  fil: Sertipiko ng Kapanganakan (Lokal na Kopya)
+office:
+  en: Local Civil Registrar
+officeLocation:
+  en: Municipal Hall, Governor J.J. Linao Road, Bagac, Bataan
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: ₱150
+processingTime:
+  en: 15-30 minutes
+keywords:
+  - birth
+  - certificate
+  - born
+  - baby
+  - civil registry
+  - lcr
+  - vital records
+isPartial: false
+steps:
+  - title:
+      en: Check Eligibility
+      fil: Tingnan ang Pagiging Kwalipikado
+    description:
+      en: >-
+        You can request if you are the owner, parent/guardian, or authorized
+        representative with proper authorization letter.
+      fil: >-
+        Maaari kang humiling kung ikaw ang may-ari, magulang o tagapag-alaga, o
+        awtorisadong kinatawan na may wastong liham ng pahintulot.
+  - title:
+      en: Prepare Documents
+      fil: Ihanda ang mga Dokumento
+    description:
+      en: >-
+        Bring valid government-issued ID. If representative: authorization
+        letter and IDs of both owner and representative.
+      fil: >-
+        Magdala ng valid na ID na inisyu ng pamahalaan. Kung kinatawan: liham ng
+        pahintulot at mga ID ng may-ari at ng kinatawan.
+  - title:
+      en: Visit Civil Registrar
+      fil: Pumunta sa Civil Registrar
+    description:
+      en: >-
+        Go to the Local Civil Registrar Office at 2nd Floor, Municipal Hall.
+        Office hours: Mon-Fri, 8AM-5PM.
+      fil: >-
+        Pumunta sa Tanggapan ng Local Civil Registrar sa Ikalawang Palapag ng
+        Munisipyo. Oras ng opisina: Lun-Biy, 8AM-5PM.
+  - title:
+      en: Fill Out Request Form
+      fil: Sagutan ang Form ng Kahilingan
+    description:
+      en: >-
+        Complete the request form with full name, date of birth, place of birth,
+        parents' names, and purpose.
+      fil: >-
+        Kumpletuhin ang form ng kahilingan gamit ang buong pangalan, petsa ng
+        kapanganakan, lugar ng kapanganakan, pangalan ng mga magulang, at
+        layunin.
+  - title:
+      en: Pay the Fee
+      fil: Magbayad ng Bayad
+    description:
+      en: >-
+        Pay ₱150 per certified copy at the Municipal Treasurer's Office (same
+        building).
+      fil: >-
+        Magbayad ng ₱150 bawat sertipikadong kopya sa Tanggapan ng Municipal
+        Treasurer (parehong gusali).
+  - title:
+      en: Claim Certificate
+      fil: Kunin ang Sertipiko
+    description:
+      en: >-
+        Return to Civil Registrar with official receipt. Certificate released
+        within 15-30 minutes if record is available.
+      fil: >-
+        Bumalik sa Civil Registrar dala ang opisyal na resibo. Ilalabas ang
+        sertipiko sa loob ng 15-30 minuto kung may talaan.
+    isFinal: true
+requirements:
+  - title:
+      en: If You Are the Owner
+      fil: Kung Ikaw ang May-ari
+    items:
+      - en: Valid government-issued ID (original + photocopy)
+        fil: Valid na ID na inisyu ng pamahalaan (orihinal at photocopy)
+      - en: "Payment: ₱150 cash per copy"
+        fil: "Bayad: ₱150 cash bawat kopya"
+    icon: bi-person
+  - title:
+      en: If You Are a Representative
+      fil: Kung Ikaw ay Kinatawan
+    items:
+      - en: Authorization letter signed by the owner
+        fil: Liham ng pahintulot na nilagdaan ng may-ari
+      - en: Valid ID of the owner (photocopy)
+        fil: Photocopy ng valid ID ng may-ari
+      - en: Valid ID of the representative (original + photocopy)
+        fil: Orihinal at photocopy ng valid ID ng kinatawan
+      - en: "Payment: ₱150 cash per copy"
+        fil: "Bayad: ₱150 cash bawat kopya"
+    icon: bi-people
+faqs:
+  - question:
+      en: Can I get a birth certificate registered in another municipality?
+      fil: >-
+        Maaari ba akong kumuha ng sertipiko ng kapanganakan na nairehistro sa
+        ibang munisipalidad?
+    answer:
+      en: >-
+        No. The Bagac Civil Registrar only has records for births registered in
+        Bagac. For other municipalities, request from that municipality's Civil
+        Registrar or from PSA.
+      fil: >-
+        Hindi. Ang Civil Registrar ng Bagac ay may talaan lamang ng mga
+        kapanganakang nairehistro sa Bagac. Para sa ibang munisipalidad,
+        humiling sa Civil Registrar ng munisipalidad na iyon o sa PSA.
+  - question:
+      en: What if I don't know the exact date of birth?
+      fil: Paano kung hindi ko alam ang eksaktong petsa ng kapanganakan?
+    answer:
+      en: >-
+        Provide an approximate year and month. The staff will help search the
+        records, but this may take longer.
+      fil: >-
+        Magbigay ng tinatayang taon at buwan. Tutulungan ka ng kawani sa
+        paghahanap ng talaan, ngunit maaaring tumagal ito nang bahagya.
+  - question:
+      en: Can I request through email or online?
+      fil: Maaari bang humiling sa pamamagitan ng email o online?
+    answer:
+      en: >-
+        Currently, requests must be made in person. Online services are being
+        planned for the future.
+      fil: >-
+        Sa ngayon, kailangang personal na humiling. May mga planong online na
+        serbisyo sa hinaharap.
+  - question:
+      en: What's the difference between local copy and PSA copy?
+      fil: Ano ang pagkakaiba ng lokal na kopya at kopya mula sa PSA?
+    answer:
+      en: >-
+        Both are certified true copies. PSA copies are nationally-recognized and
+        required for passport/visa applications. Local copies are accepted for
+        most local transactions and school enrollment.
+      fil: >-
+        Parehong certified true copy. Ang kopya mula sa PSA ay kinikilala sa
+        buong bansa at kailangan sa pasaporte o visa. Ang lokal na kopya ay
+        tinatanggap sa karamihan ng lokal na transaksyon at pagpapatala sa
+        paaralan.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 15-30 Minutes
+      fil: 15-30 Minuto
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: ₱150/copy
+      fil: ₱150/kopya
+    icon: bi-cash
+  - label:
+      en: Who Can Apply
+      fil: Sino ang Maaaring Mag-apply
+    value:
+      en: Owner/Representative
+      fil: May-ari/Kinatawan
+    icon: bi-person-check
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - marriage-certificate
+  - death-certificate
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

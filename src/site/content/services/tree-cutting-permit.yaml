@@ -1,0 +1,29 @@
+id: tree-cutting-permit
+slug: tree-cutting-permit
+categoryId: environment
+title:
+  en: Tree Cutting Permit
+  fil: Permit sa Pagputol ng Puno
+description:
+  en: Permit to cut or trim trees
+  fil: Permit para sa pagputol ng puno sa loob ng munisipalidad
+office:
+  en: Municipal Environment Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+keywords:
+  - tree
+  - cutting
+  - permit
+  - trim
+  - remove
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

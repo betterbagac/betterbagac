@@ -1,0 +1,28 @@
+id: barangay-clearance
+slug: barangay-clearance
+categoryId: certificates
+title:
+  en: Barangay Clearance
+description:
+  en: Certificate of residence from your barangay
+  fil: Sertipiko ng paninirahan mula sa inyong barangay
+office:
+  en: Barangay Hall
+fee:
+  en: ₱50-100
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - barangay
+  - clearance
+  - residence
+  - residency
+  - brgy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

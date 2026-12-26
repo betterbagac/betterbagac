@@ -1,0 +1,31 @@
+id: online-business-renewal
+slug: online-business-renewal
+categoryId: business
+title:
+  en: Business Permit Renewal Online
+description:
+  en: Renew your existing business permit online via Filipizen
+office:
+  en: BPLS Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - online
+  - renewal
+  - business permit
+  - filipizen
+  - e-services
+  - renew
+externalUrl: https://www.filipizen.com/partners/bataan_bagac/bpls/renewbusiness
+isOnline: true
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,15 @@
+id: public-safety
+slug: public-safety
+name:
+  en: Public Safety
+  fil: Kaligtasan ng Publiko
+description:
+  en: Emergency services, disaster preparedness, and community safety programs
+  fil: >-
+    Mga serbisyong pang-emerhensiya, paghahanda sa sakuna, at mga programa sa
+    kaligtasan ng komunidad
+badgeText:
+  en: Public Safety
+  fil: Kaligtasan ng Publiko
+icon: bi-shield-fill-check
+order: 9

@@ -1,0 +1,23 @@
+id: fence-permit
+slug: fence-permit
+categoryId: infrastructure
+title:
+  en: Fencing Permit
+  fil: Permit sa Bakod
+description:
+  en: Permit for fence construction
+  fil: Permit para sa paggawa ng bakod
+office:
+  en: Municipal Engineering Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

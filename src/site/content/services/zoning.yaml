@@ -1,0 +1,22 @@
+id: zoning
+slug: zoning
+categoryId: infrastructure
+title:
+  en: Zoning Clearance
+  fil: Zoning Clearance
+description:
+  en: Land use and zoning compliance certificate
+  fil: Sertipiko ng pagsunod sa gamit ng lupa at zoning
+office:
+  en: Municipal Planning Office
+fee:
+  en: ₱100-500
+processingTime:
+  en: 3-5 days
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

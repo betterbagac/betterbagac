@@ -1,0 +1,259 @@
+officials:
+  - name: Hon. Ron Michael Alexis R. Del Rosario
+    position:
+      en: Municipal Mayor
+      fil: Punong Bayan
+    branch: executive
+    email: ronmichaelalexisdelrosario@gmail.com
+    phone: 0960 884 8515
+    hours: "Mon-Fri: 8:00 AM - 5:00 PM"
+  - name: Hon. Rommel V. Del Rosario
+    position:
+      en: Municipal Vice Mayor
+      fil: Bise Punong Bayan
+    branch: executive
+    phone: (047) 612-0424
+    hours: "Mon-Fri: 8:00 AM - 5:00 PM"
+  - name: Hon. Alex J. Bantugan
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: Women and Family
+      fil: Kababaihan at Pamilya
+  - name: Hon. John Harry R. Carreon
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: >-
+        Finance, Budget, Appropriation, and Ways and Means; Tourism; Community
+        Development
+      fil: >-
+        Pananalapi, Badyet, Aprubasyon, at Paraan ng Pagkuha ng Pondo; Turismo;
+        Pagpapaunlad ng Komunidad
+  - name: Hon. Larry G. Bantugan
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: Rules and Ethics; Agriculture, Food and Fisheries; Local Enterprise
+      fil: >-
+        Mga Tuntunin at Etika; Agrikultura, Pagkain at Pangisdaan; Lokal na
+        Negosyo
+  - name: Hon. Neil Patrick R. Dela Rosa
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: >-
+        Education and Culture; Social Welfare and Development; Senior Citizens
+        and Veterans Affairs
+      fil: >-
+        Edukasyon at Kultura; Kagalingang Panlipunan at Pagpapaunlad; Kapakanan
+        ng mga Senior Citizen at Beterano
+  - name: Hon. Ricardo R. Canta
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: >-
+        Environmental Protection and Natural Resources; Public Utilities;
+        Cooperatives; Games and Amusement
+      fil: >-
+        Pangangalaga sa Kalikasan at Likas na Yaman; Pampublikong Utilidad;
+        Kooperatiba; Mga Palaro at Libangan
+  - name: Hon. Guillermo C. Mendoza Jr.
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: >-
+        Human Rights, Justice and Legal Matters; Peace and Order and Public
+        Safety; Housing and Land Use
+      fil: >-
+        Karapatang Pantao, Katarungan at mga Usaping Legal; Kapayapaan at
+        Kaayusan at Kaligtasan ng Publiko; Pabahay at Paggamit ng Lupa
+  - name: Hon. Felix R. Tutol Jr.
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: >-
+        Good Government, Public Ethics and Accountability; Labor, Manpower,
+        Employment, and Government
+      fil: >-
+        Magandang Pamamahala, Pampublikong Etika at Pananagutan; Paggawa,
+        Lakas-Tao, Trabaho, at Pamahalaan
+  - name: Hon. Jorge Xy-Ril R. Teopengco
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: Trade, Commerce, and Industry; Infrastructure
+      fil: Kalakalan, Komersyo, at Industriya; Imprastraktura
+  - name: Hon. Jason M. Narazeno
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: Barangay Affairs
+      fil: Mga Usapin ng Barangay
+  - name: Hon. Anthony B. Sy
+    position:
+      en: SB Member
+      fil: Miyembro ng SB
+    branch: legislative
+    committee:
+      en: Indigenous Cultural Communities
+      fil: Mga Katutubong Pamayanang Kultural
+  - name: Hon. Erwin P. Sales
+    position:
+      en: SK Federation President
+      fil: Pangulo ng SK Federation
+    branch: legislative
+    committee:
+      en: Youth and Sports Development
+      fil: Pagpapaunlad ng Kabataan at Palakasan
+barangays:
+  - name: Atilano L. Ricardo
+    captain: Eliver M. Seramines
+  - name: Bagumbayan
+    captain: Ronal R. Llait
+    phone: 0910 617 6627
+  - name: Banawang
+    captain: Menandro R. Trinidad
+    phone: 0919 388 1929
+  - name: Binuangan
+    captain: Ruben P. Ilao
+  - name: Binukawan
+    captain: Jessie B. Belanio
+  - name: Ibaba
+    captain: Allan F. Villanueva
+  - name: Ibis
+    captain: Adrian Sunga
+  - name: Pag-asa
+    captain: Ahris M. Sunga
+  - name: Parang
+    captain: Leovigildo Dela Rosa
+  - name: Paysawan
+    captain: German L. Pega Sr.
+  - name: Quinawan
+    captain: Raymond C. Laguna
+    phone: 0950 848 1839
+  - name: San Antonio
+    captain: Reynold Umandap
+  - name: Saysain
+    captain: Rolando P. Tabale
+  - name: Tabing-Ilog
+    captain: Renan M. Torres
+    phone: 0977 754 9134
+offices:
+  - name:
+      en: Municipal Civil Registrar
+    description:
+      en: Birth, death, marriage registration, corrections, and certified copies
+      fil: >-
+        Pagrerehistro ng kapanganakan, kamatayan, at kasal, pagwawasto, at
+        sertipikadong kopya
+    serviceSlugs:
+      - civil-registrar
+  - name:
+      en: Human Resource Management
+    description:
+      en: >-
+        Service records, employment certificates, leave credits for LGU
+        employees
+      fil: >-
+        Service records, sertipiko ng trabaho, at leave credits para sa mga
+        kawani ng LGU
+    serviceSlugs:
+      - human-resource-management
+  - name:
+      en: Business Permits & Licensing
+    description:
+      en: Business permits, Mayor's clearance, and licensing services
+      fil: Mga permit sa negosyo, clearance ng Alkalde, at serbisyo sa lisensya
+    serviceSlugs:
+      - business-permits-licensing
+  - name:
+      en: Municipal Treasurer's Office
+    description:
+      en: Tax payments, revenue collection, and tax clearances
+      fil: Pagbabayad ng buwis, pagkolekta ng kita, at tax clearances
+    serviceSlugs:
+      - municipal-treasurer
+  - name:
+      en: Municipal Assessor's Office
+    description:
+      en: Property assessment, tax declarations, and land records
+      fil: Assessment ng ari-arian, tax declarations, at mga talaan ng lupa
+    serviceSlugs:
+      - municipal-assessor
+  - name:
+      en: MSWDO
+    description:
+      en: Social welfare programs, IDs, and financial assistance
+      fil: Mga programa sa kapakanang panlipunan, ID, at tulong pinansyal
+    serviceSlugs:
+      - mswdo-services
+  - name:
+      en: Municipal Health Office
+    description:
+      en: Health programs, vaccination, and medical services
+      fil: Mga programa sa kalusugan, bakuna, at serbisyong medikal
+  - name:
+      en: Municipal Agriculture Office
+    description:
+      en: Agricultural programs, assistance, and registration
+      fil: Mga programa, tulong, at pagpaparehistro sa agrikultura
+    serviceSlugs:
+      - municipal-agriculture
+  - name:
+      en: Municipal Engineering Office
+    description:
+      en: Building permits, construction, and infrastructure
+      fil: Mga building permit, konstruksyon, at imprastraktura
+    serviceSlugs:
+      - municipal-engineering
+  - name:
+      en: Municipal Planning & Development
+    description:
+      en: Zoning, land use, and development planning
+      fil: Zoning, gamit ng lupa, at pagpaplano ng pagpapaunlad
+    serviceSlugs:
+      - municipal-planning
+  - name:
+      en: Mayor's Office - Scholarship
+    description:
+      en: Municipal scholarship programs
+      fil: Mga programa ng iskolarship ng munisipalidad
+  - name:
+      en: MDRRMO
+    description:
+      en: Disaster risk reduction and emergency response
+      fil: Pagbawas ng panganib sa sakuna at pagtugon sa emerhensiya
+  - name:
+      en: Municipal Environment & Natural Resources
+    description:
+      en: Environmental programs and permits
+      fil: Mga programa at permit sa kapaligiran
+  - name:
+      en: General Services Office
+    description:
+      en: Property management, vehicle maintenance, and general municipal services
+      fil: Pag-upa ng kagamitan, paggamit ng sasakyan, at pangkalahatang serbisyo
+    serviceSlugs:
+      - general-services
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

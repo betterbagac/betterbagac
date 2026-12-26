@@ -1,0 +1,31 @@
+id: online-rpt-billing
+slug: online-rpt-billing
+categoryId: tax-payments
+title:
+  en: Real Property Tax Online Billing & Payment
+description:
+  en: View and pay your real property tax (amilyar) online via Filipizen
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Instant
+keywords:
+  - online
+  - property tax
+  - amilyar
+  - billing
+  - payment
+  - filipizen
+  - RPT
+externalUrl: https://www.filipizen.com/partners/bataan_bagac/rptis/billing
+isOnline: true
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

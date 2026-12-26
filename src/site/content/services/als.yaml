@@ -1,0 +1,24 @@
+id: als
+slug: als
+categoryId: education
+title:
+  en: ALS Program
+  fil: Programang ALS
+description:
+  en: Alternative Learning System for out-of-school youth
+  fil: Alternative Learning System para sa mga kabataang hindi nag-aaral
+office:
+  en: Mayor's Office - Scholarship
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Ongoing
+  fil: Tuloy-tuloy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,110 @@
+id: seedo-public-market
+slug: seedo-public-market
+categoryId: business
+title:
+  en: SEEDO Public Market
+description:
+  en: Market clearance, entrance fees, vendor services, and CTC issuance
+  fil: Pag-upa ng puwesto sa palengke at mga serbisyo ng pampublikong palengke
+fullTitle:
+  en: SEEDO Public Market Services
+  fil: Mga Serbisyo ng SEEDO Public Market
+office:
+  en: SEEDO Public Market
+officeLocation:
+  en: Bagac Public Market
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: ₱5-50
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - public market
+  - market
+  - vendor
+  - stall
+  - clearance
+  - entrance
+  - SEEDO
+  - palengke
+isPartial: false
+steps:
+  - title:
+      en: Inquire Availability
+      fil: Magtanong ng Availability
+    description:
+      en: Check available market stalls at SEEDO office.
+      fil: Tingnan ang mga available na puwesto sa palengke sa opisina ng SEEDO.
+  - title:
+      en: Submit Application
+      fil: Isumite ang Aplikasyon
+    description:
+      en: File stall rental application.
+      fil: Maghain ng aplikasyon para sa upa ng puwesto.
+  - title:
+      en: Pay Rental
+      fil: Magbayad ng Upa
+    description:
+      en: Pay rental fees at Treasurer's Office.
+      fil: Magbayad ng upa sa Tanggapan ng Treasurer.
+  - title:
+      en: Claim Contract
+      fil: Kunin ang Kontrata
+    description:
+      en: Receive stall assignment and contract.
+      fil: Tanggapin ang itinalagang puwesto at kontrata.
+    isFinal: true
+requirements:
+  - title:
+      en: Stall Application
+      fil: Aplikasyon sa Puwesto
+    items:
+      - en: Valid ID
+      - en: Barangay clearance
+      - en: Business name (if applicable)
+        fil: Pangalan ng negosyo (kung applicable)
+      - en: Payment of rental fees
+        fil: Pagbabayad ng upa
+    icon: bi-file-text
+faqs:
+  - question:
+      en: How are stalls assigned?
+      fil: Paano itinatalaga ang mga puwesto?
+    answer:
+      en: Based on availability and first-come-first-served basis.
+      fil: Batay sa availability at sa unang dumating, unang pagsisilbihan.
+quickStats:
+  - label:
+      en: Market Hours
+      fil: Oras ng Palengke
+    value:
+      en: 5AM-6PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Bagac Public Market
+      fil: Pampublikong Palengke ng Bagac
+    icon: bi-geo-alt
+  - label:
+      en: Stall Rental
+      fil: Upa ng Puwesto
+    value:
+      en: Varies
+      fil: Nag-iiba
+    icon: bi-cash
+relatedSlugs:
+  - business-permits-licensing
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,183 @@
+id: mswdo-services
+slug: mswdo-services
+categoryId: social-services
+title:
+  en: MSWDO Services
+  fil: Mga Serbisyo ng MSWDO
+description:
+  en: >-
+    Social case studies, indigency certificates, AICS, PWD and senior citizen
+    assistance
+  fil: Mga programa sa kapakanang panlipunan, ID, at tulong pinansyal
+fullTitle:
+  en: Municipal Social Welfare & Development Office
+office:
+  en: MSWDO
+officeLocation:
+  en: Municipal Hall, Ground Floor
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 28 min - 1.5 hrs
+keywords:
+  - MSWDO
+  - social welfare
+  - indigency
+  - certificate
+  - AICS
+  - PWD
+  - senior citizen
+  - assistance
+  - social worker
+  - welfare
+isPartial: false
+steps:
+  - title:
+      en: Identify Program
+      fil: Tukuyin ang Programa
+    description:
+      en: Determine which social welfare program you need.
+      fil: Alamin kung aling programang pangkagalingan ang kailangan mo.
+  - title:
+      en: Prepare Documents
+      fil: Ihanda ang mga Dokumento
+    description:
+      en: Gather required documents for the specific program.
+      fil: Tipunin ang kinakailangang dokumento para sa partikular na programa.
+  - title:
+      en: Visit MSWDO
+      fil: Pumunta sa MSWDO
+    description:
+      en: Go to MSWDO office at the Municipal Hall.
+      fil: Pumunta sa opisina ng MSWDO sa Munisipyo.
+  - title:
+      en: Submit Application
+      fil: Isumite ang Aplikasyon
+    description:
+      en: Submit application and documents for assessment.
+      fil: Isumite ang aplikasyon at mga dokumento para sa assessment.
+  - title:
+      en: Receive Assistance
+      fil: Tanggapin ang Tulong
+    description:
+      en: If approved, receive the corresponding benefit or service.
+      fil: Kung aprubado, tanggapin ang kaukulang benepisyo o serbisyo.
+    isFinal: true
+requirements:
+  - title:
+      en: For Senior Citizen ID
+      fil: Para sa Senior Citizen ID
+    items:
+      - en: Proof of age (birth certificate or valid ID)
+        fil: Patunay ng edad (sertipiko ng kapanganakan o valid ID)
+      - en: Barangay certification
+      - en: 1x1 ID picture
+        fil: 1x1 na larawan
+    icon: bi-person-vcard
+  - title:
+      en: For PWD ID
+      fil: Para sa PWD ID
+    items:
+      - en: Medical certificate of disability
+        fil: Medical certificate ng kapansanan
+      - en: Barangay certification
+      - en: 1x1 ID picture
+        fil: 1x1 na larawan
+    icon: bi-universal-access
+  - title:
+      en: For Financial Assistance
+      fil: Para sa Tulong Pinansyal
+    items:
+      - en: Barangay certification of indigency
+        fil: Barangay certification ng kahirapan
+      - en: Valid ID
+      - en: Case study/assessment by MSWDO
+        fil: Case study/assessment ng MSWDO
+    icon: bi-wallet2
+  - title:
+      en: General Requirements
+      fil: Mga Pangkalahatang Kinakailangan
+    items:
+      - en: Valid ID
+      - en: Barangay certification
+      - en: Supporting documents based on program
+        fil: Mga sumusuportang dokumento batay sa programa
+    icon: bi-file-text
+faqs:
+  - question:
+      en: What assistance programs are available?
+      fil: Anong mga programang tulong ang available?
+    answer:
+      en: >-
+        Senior Citizen ID, PWD ID, Solo Parent ID, financial assistance, burial
+        assistance, medical assistance, educational assistance, and various
+        social welfare programs.
+      fil: >-
+        Senior Citizen ID, PWD ID, Solo Parent ID, tulong pinansyal, tulong sa
+        paglibing, medikal na tulong, tulong sa edukasyon, at iba't ibang
+        programang pangkagalingan.
+  - question:
+      en: Who can apply for financial assistance?
+      fil: Sino ang maaaring humingi ng tulong pinansyal?
+    answer:
+      en: Indigent families and individuals in crisis situations.
+      fil: Mga mahihirap na pamilya at indibidwal na nasa krisis.
+  - question:
+      en: What are the office hours?
+      fil: Ano ang oras ng opisina?
+    answer:
+      en: Monday to Friday, 8:00 AM to 5:00 PM.
+      fil: Lunes hanggang Biyernes, 8:00 AM hanggang 5:00 PM.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: Varies
+      fil: Nag-iiba
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Free
+      fil: Libre
+    icon: bi-cash
+  - label:
+      en: Hotline
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Ground Floor
+      fil: Unang Palapag
+    icon: bi-geo-alt
+  - label:
+      en: Services
+      fil: Mga Serbisyo
+    value:
+      en: Free
+      fil: Libre
+    icon: bi-cash
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

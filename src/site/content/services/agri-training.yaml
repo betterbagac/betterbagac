@@ -1,0 +1,24 @@
+id: agri-training
+slug: agri-training
+categoryId: agriculture
+title:
+  en: Agricultural Training
+  fil: Pagsasanay sa Agrikultura
+description:
+  en: Farming techniques and livelihood training
+  fil: Mga teknik sa pagsasaka at pagsasanay sa kabuhayan
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Scheduled
+  fil: Naka-iskedyul
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,15 @@
+id: certificates
+slug: certificates
+name:
+  en: Certificates & Vital Records
+  fil: Mga Sertipiko at Vital Records
+description:
+  en: Official documents for birth, death, marriage, and other vital records
+  fil: >-
+    Mga opisyal na dokumento para sa kapanganakan, kamatayan, kasal, at iba pang
+    vital records
+badgeText:
+  en: Certificates
+  fil: Mga Sertipiko
+icon: bi-file-earmark-text-fill
+order: 1

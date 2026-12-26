@@ -1,0 +1,32 @@
+id: financial-assistance
+slug: financial-assistance
+categoryId: social-services
+title:
+  en: Financial Assistance
+  fil: Tulong Pinansyal
+description:
+  en: Emergency financial aid for qualified residents
+  fil: Pang-emerhensiyang tulong pinansyal para sa mahihirap na pamilya
+office:
+  en: MSWDO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - financial
+  - assistance
+  - aid
+  - help
+  - money
+  - emergency
+  - aics
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

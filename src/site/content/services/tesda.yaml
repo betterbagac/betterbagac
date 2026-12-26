@@ -1,0 +1,24 @@
+id: tesda
+slug: tesda
+categoryId: education
+title:
+  en: TESDA Programs
+  fil: Mga Programang TESDA
+description:
+  en: Technical-vocational education and training
+  fil: Technical-vocational na edukasyon at pagsasanay
+office:
+  en: Mayor's Office - Scholarship
+fee:
+  en: Free/Subsidized
+  fil: Libre/May subsidiya
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

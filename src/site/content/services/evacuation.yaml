@@ -1,0 +1,24 @@
+id: evacuation
+slug: evacuation
+categoryId: public-safety
+title:
+  en: Evacuation Assistance
+  fil: Tulong sa Paglikas
+description:
+  en: Evacuation support during disasters
+  fil: Suporta sa paglikas tuwing may sakuna
+office:
+  en: MDRRMO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: As needed
+  fil: Kung kailangan
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

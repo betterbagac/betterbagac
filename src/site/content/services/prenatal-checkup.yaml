@@ -1,0 +1,29 @@
+id: prenatal-checkup
+slug: prenatal-checkup
+categoryId: health
+title:
+  en: Prenatal Checkup
+description:
+  en: Free prenatal care for pregnant women
+office:
+  en: Municipal Health Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - prenatal
+  - pregnant
+  - pregnancy
+  - baby
+  - maternal
+  - checkup
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,114 @@
+id: seedo-slaughterhouse
+slug: seedo-slaughterhouse
+categoryId: business
+title:
+  en: SEEDO Slaughterhouse
+description:
+  en: Hog, cattle, goat, and carabao slaughter with meat inspection services
+  fil: Mga serbisyo sa pagkatay ng alagang hayop at inspeksyon ng karne
+fullTitle:
+  en: SEEDO Slaughterhouse Services
+  fil: Mga Serbisyo ng SEEDO Slaughterhouse
+office:
+  en: SEEDO Slaughterhouse
+officeLocation:
+  en: Bagac Slaughterhouse
+officeHours:
+  en: 4AM - 8AM
+fee:
+  en: ₱40-350
+processingTime:
+  en: 37 min - 1.5 hrs
+keywords:
+  - slaughterhouse
+  - slaughter
+  - hog
+  - cattle
+  - goat
+  - carabao
+  - meat
+  - inspection
+  - butcher
+  - SEEDO
+isPartial: false
+steps:
+  - title:
+      en: Bring Livestock
+      fil: Magdala ng Alagang Hayop
+    description:
+      en: Transport livestock to the slaughterhouse.
+      fil: Ihatid ang alagang hayop sa katayan.
+  - title:
+      en: Ante-mortem Inspection
+    description:
+      en: Veterinarian inspects animals before slaughter.
+      fil: Sinusuri ng beterinaryo ang mga hayop bago katayin.
+  - title:
+      en: Slaughter Process
+      fil: Proseso ng Pagkatay
+    description:
+      en: Animals are slaughtered following proper procedures.
+      fil: Kinakatay ang mga hayop ayon sa tamang pamamaraan.
+  - title:
+      en: Post-mortem Inspection
+    description:
+      en: Meat is inspected and stamped for safety.
+      fil: Sinusuri at tinatakan ang karne para sa kaligtasan.
+  - title:
+      en: Claim Meat
+      fil: Kunin ang Karne
+    description:
+      en: Collect inspected and stamped meat products.
+      fil: Kunin ang naispeksyon at natatakan na karne.
+    isFinal: true
+requirements:
+  - title:
+      en: For Slaughter
+      fil: Para sa Pagkatay
+    items:
+      - en: Certificate of ownership
+        fil: Sertipiko ng pagmamay-ari
+      - en: Transport permit (if from other municipality)
+        fil: Transport permit (kung galing sa ibang munisipalidad)
+      - en: Payment of slaughter fee
+        fil: Pagbabayad ng slaughter fee
+    icon: bi-file-text
+faqs:
+  - question:
+      en: What time should I bring livestock?
+      fil: Anong oras dapat dalhin ang alagang hayop?
+    answer:
+      en: Animals should arrive between 4AM-6AM for morning slaughter.
+      fil: >-
+        Dapat dumating ang mga hayop mula 4AM hanggang 6AM para sa pagkatay sa
+        umaga.
+quickStats:
+  - label:
+      en: Hours
+      fil: Oras
+    value:
+      en: 4AM-8AM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Bagac Slaughterhouse
+      fil: Katayan ng Bagac
+    icon: bi-geo-alt
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Per head
+      fil: Bawat ulo
+    icon: bi-cash
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,22 @@
+id: dental
+slug: dental
+categoryId: health
+title:
+  en: Dental Services
+  fil: Serbisyong Dental
+description:
+  en: Dental checkup, extraction, and treatment
+  fil: Dental checkup, pagbunot ng ngipin, at paggamot
+office:
+  en: Municipal Health Office
+fee:
+  en: ₱50-200
+processingTime:
+  en: 30-60 mins
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

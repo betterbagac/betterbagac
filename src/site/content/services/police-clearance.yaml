@@ -1,0 +1,30 @@
+id: police-clearance
+slug: police-clearance
+categoryId: certificates
+title:
+  en: Police Clearance
+description:
+  en: Police clearance coordination through municipal office
+  fil: >-
+    Koordinasyon sa police clearance sa pamamagitan ng tanggapan ng
+    munisipalidad
+office:
+  en: PNP Bagac
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+keywords:
+  - police
+  - clearance
+  - nbi
+  - criminal
+  - record
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

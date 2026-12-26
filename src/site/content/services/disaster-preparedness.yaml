@@ -1,0 +1,30 @@
+id: disaster-preparedness
+slug: disaster-preparedness
+categoryId: public-safety
+title:
+  en: Disaster Preparedness
+  fil: Paghahanda sa Sakuna
+description:
+  en: Training and resources for disaster readiness
+  fil: Pagsasanay at impormasyon sa paghahanda sa emerhensiya
+office:
+  en: MDRRMO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - disaster
+  - preparedness
+  - training
+  - evacuation
+  - calamity
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

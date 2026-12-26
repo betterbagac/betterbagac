@@ -1,0 +1,137 @@
+id: death-certificate
+slug: death-certificate
+categoryId: certificates
+title:
+  en: Death Certificate
+  fil: Sertipiko ng Kamatayan
+description:
+  en: Register death certificate and obtain burial or transfer permit
+  fil: >-
+    Irehistro ang sertipiko ng kamatayan at kumuha ng permit sa paglibing o
+    paglilipat
+fullTitle:
+  en: Death Certificate Registration & Burial Permit
+  fil: Pagpaparehistro ng Sertipiko ng Kamatayan at Permit sa Paglibing
+office:
+  en: Local Civil Registrar
+officeLocation:
+  en: Municipal Hall, Governor J.J. Linao Road, Bagac, Bataan
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: ₱50-150
+processingTime:
+  en: 1 hour 35 minutes
+keywords:
+  - death
+  - died
+  - deceased
+  - obituary
+  - civil registry
+  - burial permit
+  - transfer permit
+isPartial: false
+steps:
+  - title:
+      en: Obtain Medical Certificate
+      fil: Kumuha ng Medical Certificate
+    description:
+      en: Get certificate of death from attending physician or hospital.
+      fil: Kumuha ng sertipiko ng kamatayan mula sa dumadalaw na doktor o ospital.
+  - title:
+      en: Visit Civil Registrar
+      fil: Pumunta sa Civil Registrar
+    description:
+      en: Go to Civil Registrar with death certificate within 48 hours.
+      fil: >-
+        Pumunta sa Civil Registrar dala ang sertipiko ng kamatayan sa loob ng 48
+        oras.
+  - title:
+      en: Complete Registry
+      fil: Kumpletuhin ang Rehistro
+    description:
+      en: Staff registers death in civil registry.
+      fil: Inirehistro ng kawani ang kamatayan sa civil registry.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay registration and burial permit fees at Treasurer's Office.
+      fil: >-
+        Magbayad ng bayad sa pagpaparehistro at permit sa paglibing sa Tanggapan
+        ng Treasurer.
+  - title:
+      en: Claim Permits
+      fil: Kunin ang mga Permit
+    description:
+      en: Receive burial permit and certified death certificate.
+      fil: >-
+        Tanggapin ang permit sa paglibing at sertipikadong sertipiko ng
+        kamatayan.
+    isFinal: true
+requirements:
+  - title:
+      en: Required Documents
+      fil: Mga Kinakailangang Dokumento
+    items:
+      - en: Certificate of death from physician
+        fil: Sertipiko ng kamatayan mula sa doktor
+      - en: Valid ID of informant
+        fil: Valid ID ng nagpapaalam
+      - en: Valid ID of deceased (if available)
+        fil: Valid ID ng namatay (kung available)
+      - en: Payment for burial permit
+        fil: Bayad para sa permit sa paglibing
+    icon: bi-file-text
+faqs:
+  - question:
+      en: How soon must death be registered?
+      fil: Gaano kalapit dapat mairehistro ang kamatayan?
+    answer:
+      en: >-
+        Within 48 hours of death. Late registration requires additional
+        documents and fees.
+      fil: >-
+        Sa loob ng 48 oras mula sa kamatayan. Ang late registration ay
+        nangangailangan ng karagdagang dokumento at bayad.
+  - question:
+      en: Do I need a burial permit?
+      fil: Kailangan ko ba ng permit sa paglibing?
+    answer:
+      en: Yes, burial permit is required before interment in any cemetery.
+      fil: >-
+        Oo, kailangan ang permit sa paglibing bago ilibing sa anumang
+        sementeryo.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: ~1.5 Hours
+      fil: ~1.5 Oras
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: ₱50-150
+    icon: bi-cash
+  - label:
+      en: Who Can Apply
+      fil: Sino ang Maaaring Mag-apply
+    value:
+      en: Immediate Family
+      fil: Malapit na Pamilya
+    icon: bi-person-check
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - birth-certificate
+  - mswdo-services
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

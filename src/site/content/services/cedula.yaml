@@ -1,0 +1,27 @@
+id: cedula
+slug: cedula
+categoryId: business
+title:
+  en: Community Tax Certificate (Cedula)
+description:
+  en: Obtain cedula for individuals and businesses
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: ₱5+
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - cedula
+  - community
+  - tax
+  - certificate
+  - ctc
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

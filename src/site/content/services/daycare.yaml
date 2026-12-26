@@ -1,0 +1,24 @@
+id: daycare
+slug: daycare
+categoryId: education
+title:
+  en: Day Care Services
+  fil: Serbisyo sa Day Care
+description:
+  en: Early childhood care and development program
+  fil: Programa sa pangangalaga at pagpapaunlad ng maagang pagkabata
+office:
+  en: Mayor's Office - Scholarship
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: School year
+  fil: Taon ng pasukan
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,28 @@
+id: pwd-id
+slug: pwd-id
+categoryId: social-services
+title:
+  en: PWD ID & Services
+description:
+  en: ID and benefits for persons with disabilities
+office:
+  en: MSWDO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-2 weeks
+keywords:
+  - pwd
+  - disability
+  - disabled
+  - handicap
+  - special
+  - discount
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

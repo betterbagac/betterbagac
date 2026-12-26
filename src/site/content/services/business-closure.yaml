@@ -1,0 +1,27 @@
+id: business-closure
+slug: business-closure
+categoryId: business
+title:
+  en: Business Closure
+description:
+  en: File for business closure/termination
+office:
+  en: Business Permits & Licensing Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-2 days
+keywords:
+  - business
+  - closure
+  - close
+  - terminate
+  - end
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

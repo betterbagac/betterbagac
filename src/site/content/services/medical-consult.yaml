@@ -1,0 +1,22 @@
+id: medical-consult
+slug: medical-consult
+categoryId: health
+title:
+  en: Medical Consultation
+  fil: Konsultasyong Medikal
+description:
+  en: General medical consultation and treatment
+  fil: Pangkalahatang konsultasyong medikal at paggamot
+office:
+  en: Municipal Health Office
+fee:
+  en: ₱50-100
+processingTime:
+  en: 30-60 mins
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

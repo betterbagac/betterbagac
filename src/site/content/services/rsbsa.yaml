@@ -1,0 +1,23 @@
+id: rsbsa
+slug: rsbsa
+categoryId: agriculture
+title:
+  en: RSBSA Registration
+  fil: Pagpaparehistro sa RSBSA
+description:
+  en: Registry System for Basic Sectors in Agriculture
+  fil: Registry System for Basic Sectors in Agriculture
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-2 weeks
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,29 @@
+id: sanitary-permit
+slug: sanitary-permit
+categoryId: business
+title:
+  en: Sanitary Permit
+description:
+  en: Health and sanitation permit for businesses
+  fil: Permit sa kalinisan at kalusugan para sa mga establisyimentong pagkain
+office:
+  en: Municipal Health Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 1-3 days
+keywords:
+  - sanitary
+  - permit
+  - health
+  - sanitation
+  - food
+  - restaurant
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

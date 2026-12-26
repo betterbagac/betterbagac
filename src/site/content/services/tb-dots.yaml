@@ -1,0 +1,24 @@
+id: tb-dots
+slug: tb-dots
+categoryId: health
+title:
+  en: TB-DOTS Program
+  fil: Programang TB-DOTS
+description:
+  en: Tuberculosis screening, treatment, and monitoring
+  fil: Screening, paggamot, at pagmamanman sa tuberculosis
+office:
+  en: Municipal Health Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Ongoing
+  fil: Tuloy-tuloy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

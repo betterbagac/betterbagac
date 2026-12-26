@@ -1,0 +1,116 @@
+timeline:
+  - year: 1578
+    title:
+      en: Franciscan Founding
+      fil: Pagtatatag ng mga Prayleng Pransiskano
+    description:
+      en: >-
+        Bagac was founded by the Franciscan Fathers and formed part of the
+        Corregimiento de Mariveles before Bataan became a province.
+      fil: >-
+        Itinatag ng mga Prayleng Pransiskano ang Bagac at naging bahagi ito ng
+        Corregimiento de Mariveles bago naging lalawigan ang Bataan.
+  - year: 1754
+    title:
+      en: Bataan Province Established
+      fil: Itinatag ang Lalawigan ng Bataan
+    description:
+      en: >-
+        Bataan was created as a province, and Bagac was placed under its
+        jurisdiction.
+      fil: >-
+        Itinatag ang Bataan bilang lalawigan, at inilagay ang Bagac sa ilalim ng
+        hurisdiksyon nito.
+  - year: 1896
+    title:
+      en: Bagac Insurrectos Rise
+      fil: Paghihimagsik ng mga Insurrecto sa Bagac
+    description:
+      en: >-
+        Local insurrectos led by Jose Noriega rose against Spanish rule, joined
+        by Juan Bantay, Ildefonso Lucas Gonzales, and other Bagac natives.
+      fil: >-
+        Nag-alsa laban sa pamahalaang Kastila ang mga lokal na insurrecto na
+        pinamunuan ni Jose Noriega, kasama sina Juan Bantay, Ildefonso Lucas
+        Gonzales, at iba pang tubong Bagac.
+  - year: 1900
+    title:
+      en: Manuel L. Quezon in Bagac
+      fil: Si Manuel L. Quezon sa Bagac
+    description:
+      en: >-
+        Manuel L. Quezon, then a major, married a Bagac maiden under Katipunan
+        rites at the home of Florentina Banzon Gutierrez.
+      fil: >-
+        Si Manuel L. Quezon, noon ay isang major, ay nagpakasal sa isang
+        dalagang taga-Bagac sa ilalim ng ritwal ng Katipunan sa tahanan ni
+        Florentina Banzon Gutierrez.
+  - year: 1942
+    title:
+      en: Bagac–Pilar Defense Line
+      fil: Linya ng Depensa ng Bagac–Pilar
+    description:
+      en: >-
+        The 25-kilometer Bagac–Pilar defense line held until the fall of Bataan.
+        Bagac then became one of the starting points of the Bataan Death March.
+      fil: >-
+        Ang 25-kilometrong linya ng depensa ng Bagac–Pilar ay nanindigan
+        hanggang sa pagbagsak ng Bataan. Naging isa ang Bagac sa mga panimulang
+        punto ng Bataan Death March.
+  - year: 1975
+    title:
+      en: Bagac Friendship Tower
+      fil: Bagac Friendship Tower
+    description:
+      en: >-
+        The Bagac Friendship Tower was inaugurated on April 8, 1975, near the
+        point where the Death March began.
+      fil: >-
+        Pinasinayaan ang Bagac Friendship Tower noong Abril 8, 1975, malapit sa
+        lugal kung saan nagsimula ang Death March.
+  - year: 2023
+    title:
+      en: National SGLGIF Recognition
+      fil: Pambansang Pagkilala sa SGLGIF
+    description:
+      en: >-
+        Bagac placed first nationwide in the FY 2023 Seal of Good Local
+        Governance Incentive Fund (SGLGIF).
+      fil: >-
+        Nagawa ng Bagac na mauna sa buong bansa sa FY 2023 Seal of Good Local
+        Governance Incentive Fund (SGLGIF).
+originCard:
+  title:
+    en: Why It's Called Bagac
+    fil: Bakit Tinawag na Bagac
+  eyebrow:
+    en: Oral History & Etymology
+    fil: Oral na Kasaysayan at Etimolohiya
+  body:
+    en: >-
+      Local oral tradition offers more than one account of the name Bagac. One
+      legend links it to the Lumbak, the twin coastal hills curving around Bagac
+      Bay, and the Tagak, the white herons that fly above the shore. Another
+      folk etymology connects the name to the Bakaw, the mangrove that grows
+      along the town's coast, whose name sounds close to “Bagac.” These are
+      stories passed down in the community—local folklore and oral history, not
+      official records.
+    fil: >-
+      May higit sa isang kuwento ang lokal na oral na tradisyon tungkol sa
+      pangalang Bagac. Ayon sa isang alamat, nauugnay ito sa Lumbak—ang dalawang
+      burol sa baybayin na nakapalibot sa Look ng Bagac—at sa Tagak, ang mga
+      puting tagak na lumilipad sa dalampasigan. May isa pang paliwanag na
+      nag-uugnay sa pangalan sa Bakaw, ang bakawang tumutubo sa baybayin ng
+      bayan, na malapit ang bigkas sa “Bagac.” Mga kuwentong ipinasa-pasa sa
+      komunidad ang mga ito—lokal na kuwentong-bayan at oral na kasaysayan,
+      hindi opisyal na tala.
+  stamp:
+    en: Local Folklore · Oral History
+    fil: Lokal na Kuwentong-Bayan · Oral na Kasaysayan
+  provenance:
+    sourceName: Bagac local oral history (Lumbak + Tagak legend; Bakaw mangrove etymology)
+    sourceTier: folklore-historical
+    retrievedAt: "2026-12-27"
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

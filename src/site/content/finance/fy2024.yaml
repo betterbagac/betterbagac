@@ -1,0 +1,14 @@
+fiscalYear: 2024
+receipts:
+  local: 56629050.08
+  external: 181146233.21
+  total: 237775283.29
+expenditure: 184362276.65
+netOperating: 53413006.64
+provenance:
+  sourceName: >-
+    Bureau of Local Government Finance (BLGF) — Statement of Receipts and
+    Expenditures, by LGU — FY 2024 (Final)
+  sourceUrl: https://blgf.gov.ph/wp-content/uploads/2026/01/By-LGU-SRE-2024.xlsx
+  sourceTier: primary-official
+  retrievedAt: "2026-11-09"

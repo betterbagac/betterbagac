@@ -1,0 +1,31 @@
+id: road-maintenance
+slug: road-maintenance
+categoryId: infrastructure
+title:
+  en: Road Maintenance Request
+  fil: Kahilingan sa Pagpapanatili ng Kalsada
+description:
+  en: Report road damage or request repairs
+  fil: Kahilingan para sa pagkukumpuni at pagpapanatili ng kalsada
+office:
+  en: Municipal Engineering Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - road
+  - maintenance
+  - repair
+  - pothole
+  - damage
+  - street
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

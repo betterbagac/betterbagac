@@ -1,0 +1,24 @@
+id: coastal
+slug: coastal
+categoryId: environment
+title:
+  en: Coastal Resource Management
+  fil: Pamamahala ng Yaman sa Baybayin
+description:
+  en: Protection of coastal and marine resources
+  fil: Pangangalaga sa mga yaman ng baybayin at dagat
+office:
+  en: Municipal Environment & Natural Resources
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Ongoing
+  fil: Tuloy-tuloy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

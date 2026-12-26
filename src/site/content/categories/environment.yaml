@@ -1,0 +1,15 @@
+id: environment
+slug: environment
+name:
+  en: Environment
+  fil: Kapaligiran
+description:
+  en: Environmental permits, waste management, and conservation programs
+  fil: >-
+    Mga permit sa kapaligiran, pamamahala ng basura, at mga programa sa
+    konserbasyon
+badgeText:
+  en: Environment
+  fil: Kapaligiran
+icon: bi-globe-americas
+order: 10

@@ -1,0 +1,29 @@
+id: vaccination
+slug: vaccination
+categoryId: health
+title:
+  en: Vaccination Programs
+description:
+  en: Free immunization for children and adults
+office:
+  en: Municipal Health Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - vaccine
+  - vaccination
+  - immunization
+  - shot
+  - covid
+  - flu
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,24 @@
+id: seeds
+slug: seeds
+categoryId: agriculture
+title:
+  en: Seeds Distribution
+  fil: Pamamahagi ng Binhi
+description:
+  en: Free or subsidized seeds for registered farmers
+  fil: Libre o subsidiya na binhi para sa mga rehistradong magsasaka
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Free/Subsidized
+  fil: Libre/May subsidiya
+processingTime:
+  en: Seasonal
+  fil: Pana-panahon
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,24 @@
+id: relief
+slug: relief
+categoryId: public-safety
+title:
+  en: Relief Operations
+  fil: Operasyon ng Relief
+description:
+  en: Distribution of relief goods during calamities
+  fil: Pamamahagi ng relief goods tuwing may kalamidad
+office:
+  en: MDRRMO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: As needed
+  fil: Kung kailangan
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

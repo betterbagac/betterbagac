@@ -1,0 +1,23 @@
+id: mayors-clearance
+slug: mayors-clearance
+categoryId: business
+title:
+  en: Mayor's Clearance
+  fil: Clearance ng Alkalde
+description:
+  en: Clearance from the Mayor's Office for business operations
+  fil: Clearance mula sa Opisina ng Alkalde para sa operasyon ng negosyo
+office:
+  en: Business Permits & Licensing
+fee:
+  en: ₱100
+processingTime:
+  en: Same day
+  fil: Parehong araw
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

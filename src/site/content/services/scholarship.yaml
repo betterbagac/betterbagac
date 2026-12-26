@@ -1,0 +1,29 @@
+id: scholarship
+slug: scholarship
+categoryId: education
+title:
+  en: Scholarship Programs
+description:
+  en: Financial assistance for students
+office:
+  en: Municipal Mayor's Office
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - scholarship
+  - student
+  - education
+  - school
+  - college
+  - tuition
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,121 @@
+id: municipal-planning
+slug: municipal-planning
+categoryId: infrastructure
+title:
+  en: Municipal Planning & Development Office
+  fil: Pagpaplano at Pagpapaunlad
+description:
+  en: Zoning, land use, development permits, and planning services
+  fil: Zoning, gamit ng lupa, at pagpaplano ng pagpapaunlad
+fullTitle:
+  en: Municipal Planning & Development Office
+  fil: Tanggapan ng Pagpaplano at Pagpapaunlad ng Munisipalidad
+office:
+  en: Municipal Planning Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-7 days
+keywords:
+  - planning
+  - MPDO
+  - zoning
+  - land use
+  - development
+  - locational clearance
+isPartial: false
+steps:
+  - title:
+      en: Submit Request
+      fil: Isumite ang Kahilingan
+    description:
+      en: File zoning clearance request with location details.
+      fil: >-
+        Maghain ng kahilingan para sa zoning clearance kasama ang detalye ng
+        lokasyon.
+  - title:
+      en: Document Review
+      fil: Pagsusuri ng Dokumento
+    description:
+      en: Planning office reviews land use compatibility.
+      fil: Sinusuri ng tanggapan ng pagpaplano ang pagiging tugma ng gamit ng lupa.
+  - title:
+      en: Site Verification
+      fil: Beripikasyon sa Lugar
+    description:
+      en: Staff may conduct site visit if needed.
+      fil: Maaaring magsagawa ng pagbisita sa lugar ang kawani kung kailangan.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay at Treasurer's Office.
+      fil: Magbayad sa Tanggapan ng Treasurer.
+  - title:
+      en: Claim Clearance
+      fil: Kunin ang Clearance
+    description:
+      en: Return to claim zoning clearance.
+      fil: Bumalik upang kunin ang zoning clearance.
+    isFinal: true
+requirements:
+  - title:
+      en: Zoning Clearance
+    items:
+      - en: Tax declaration of property
+        fil: Tax declaration ng ari-arian
+      - en: Lot plan or sketch of location
+        fil: Lot plan o sketch ng lokasyon
+      - en: Valid ID of applicant
+        fil: Valid ID ng nag-aaplay
+      - en: Purpose of application
+        fil: Layunin ng aplikasyon
+    icon: bi-map
+faqs:
+  - question:
+      en: What is zoning clearance?
+      fil: Ano ang zoning clearance?
+    answer:
+      en: >-
+        A document certifying that your proposed use of the property is
+        compatible with the zonal classification.
+      fil: >-
+        Dokumentong nagpapatunay na ang nais mong gamit sa ari-arian ay tugma sa
+        klasipikasyon ng sona.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 3-5 Days
+      fil: 3-5 Araw
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: ₱100-500
+    icon: bi-cash
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - municipal-engineering
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

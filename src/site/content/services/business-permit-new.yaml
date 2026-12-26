@@ -1,0 +1,30 @@
+id: business-permit-new
+slug: business-permit-new
+categoryId: business
+title:
+  en: Business Permit (New)
+description:
+  en: Apply for a new mayor's permit to operate a business
+office:
+  en: Business Permits & Licensing Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+keywords:
+  - business
+  - permit
+  - new
+  - mayor
+  - license
+  - negosyo
+  - store
+  - shop
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

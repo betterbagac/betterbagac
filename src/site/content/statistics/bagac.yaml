@@ -1,0 +1,230 @@
+population: 32799
+populationCensusYear: 2024
+areaKm2: 231.2
+incomeClass: 2nd Class
+barangays:
+  - name: Pag-asa
+    population: 3729
+  - name: Parang
+    population: 3480
+  - name: Saysain
+    population: 3468
+  - name: Banawang
+    population: 3460
+  - name: Atilano L. Ricardo
+    population: 3319
+  - name: Binukawan
+    population: 2814
+  - name: Bagumbayan
+    population: 2135
+  - name: Ibaba
+    population: 1920
+  - name: Ibis
+    population: 1884
+  - name: San Antonio
+    population: 1511
+  - name: Tabing-Ilog
+    population: 1321
+  - name: Paysawan
+    population: 862
+  - name: Binuangan
+    population: 752
+  - name: Quinawan
+    population: 710
+populationTrend:
+  - year: 1990
+    population: 18241
+  - year: 1995
+    population: 20906
+  - year: 2000
+    population: 22353
+  - year: 2007
+    population: 24202
+  - year: 2010
+    population: 25568
+  - year: 2015
+    population: 26936
+  - year: 2020
+    population: 31365
+  - year: 2024
+    population: 32799
+poverty:
+  - year: 2021
+    rate: 12.46
+    source: PSA small area estimate
+  - year: 2023
+    rate: 10.79
+    source: PSA small area estimate
+cmci:
+  years:
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2020
+    - 2021
+    - 2022
+    - 2023
+    - 2024
+  overall:
+    ranks:
+      - 172
+      - 655
+      - 246
+      - 166
+      - 200
+      - 218
+      - 116
+      - 359
+      - 44
+    scores:
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - null
+      - 35.08
+  pillars:
+    - id: economic-dynamism
+      name:
+        en: Economic Dynamism
+        fil: Dynamismong Pang-ekonomiya
+      scores:
+        - 7.7927
+        - 2.9825
+        - null
+        - 6.5178
+        - 5.8978
+        - 4.8484
+        - 5.0069
+        - 3.4251
+        - 4.4403
+      ranks:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 351
+        - 247
+      rank2024: 247
+      icon: bi-graph-up-arrow
+    - id: government-efficiency
+      name:
+        en: Government Efficiency
+        fil: Kahusayan ng Pamahalaan
+      scores:
+        - 11.0795
+        - 5.4594
+        - null
+        - 10.9738
+        - 10.632
+        - 9.4709
+        - 10.8794
+        - 8.2384
+        - 8.5939
+      ranks:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 155
+        - 23
+      rank2024: 23
+      icon: bi-building-check
+    - id: infrastructure
+      name:
+        en: Infrastructure
+        fil: Imprastraktura
+      scores:
+        - 7.1863
+        - 6.5953
+        - null
+        - 5.6495
+        - 5.4788
+        - 5.3197
+        - 3.0484
+        - 2.9511
+        - 3.3508
+      ranks:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 168
+        - 71
+      rank2024: 71
+      icon: bi-building-gear
+    - id: resiliency
+      name:
+        en: Resiliency
+        fil: Katatagan
+      scores:
+        - null
+        - 12.19
+        - null
+        - 15.0487
+        - 16.3804
+        - 13.3661
+        - 10.3004
+        - 10.2982
+        - 11.2791
+      ranks:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 529
+        - 285
+      rank2024: 285
+      icon: bi-shield-check
+    - id: innovation
+      name:
+        en: Innovation
+        fil: Inobasyon
+      scores:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 3.6167
+        - 2.7567
+        - 7.4175
+      ranks:
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+        - 435
+        - 34
+      rank2024: 34
+      icon: bi-lightbulb
+  note: >-
+    Scores are not directly comparable across years because pillar weights
+    changed. No comparable 2018 score was reported.
+economy:
+  agriculturalLandKm2: 12.26
+  riceProductionMt: 10692
+  fishCatchMt: 1851.77
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

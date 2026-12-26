@@ -1,0 +1,149 @@
+id: marriage-certificate
+slug: marriage-certificate
+categoryId: certificates
+title:
+  en: Marriage Certificate
+  fil: Sertipiko ng Kasal
+description:
+  en: Register or request certified true copy of marriage certificate
+  fil: Irehistro o humiling ng certified true copy ng sertipiko ng kasal
+fullTitle:
+  en: Marriage Certificate Registration & Copy
+  fil: Pagpaparehistro at Kopya ng Sertipiko ng Kasal
+office:
+  en: Local Civil Registrar
+officeLocation:
+  en: Municipal Hall, Governor J.J. Linao Road, Bagac, Bataan
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free (Registration)
+processingTime:
+  en: 5 minutes
+keywords:
+  - marriage
+  - wedding
+  - married
+  - spouse
+  - civil registry
+  - kasal
+  - COM
+  - certificate of marriage
+isPartial: false
+steps:
+  - title:
+      en: Gather Documents
+      fil: Ihanda ang mga Dokumento
+    description:
+      en: Prepare marriage certificate from solemnizing officer and valid IDs.
+      fil: Ihanda ang sertipiko ng kasal mula sa nagkasal at mga valid ID.
+  - title:
+      en: Visit Civil Registrar
+      fil: Pumunta sa Civil Registrar
+    description:
+      en: Go to the Civil Registrar Office, 2nd Floor, Municipal Hall.
+      fil: Pumunta sa Tanggapan ng Civil Registrar, Ikalawang Palapag, Munisipyo.
+  - title:
+      en: Submit Documents
+      fil: Isumite ang mga Dokumento
+    description:
+      en: Submit marriage certificate and supporting documents for registration.
+      fil: >-
+        Isumite ang sertipiko ng kasal at mga sumusuportang dokumento para sa
+        pagpaparehistro.
+  - title:
+      en: Verification
+      fil: Beripikasyon
+    description:
+      en: Staff verifies document authenticity and completeness.
+      fil: Sinusuri ng kawani ang pagiging tunay at pagkakumpleto ng dokumento.
+  - title:
+      en: Registration
+      fil: Pagpaparehistro
+    description:
+      en: Marriage is officially registered in the civil registry.
+      fil: Opisyal nang nairehistro ang kasal sa civil registry.
+  - title:
+      en: Claim Certificate
+      fil: Kunin ang Sertipiko
+    description:
+      en: Receive certified copy of registered marriage certificate.
+      fil: Tanggapin ang sertipikadong kopya ng nairehistrong sertipiko ng kasal.
+    isFinal: true
+requirements:
+  - title:
+      en: For Registration
+      fil: Para sa Pagpaparehistro
+    items:
+      - en: Original marriage certificate from solemnizing officer
+        fil: Orihinal na sertipiko ng kasal mula sa nagkasal
+      - en: Valid IDs of both spouses
+        fil: Mga valid ID ng dalawang mag-asawa
+      - en: Marriage license (if applicable)
+        fil: Marriage license (kung applicable)
+    icon: bi-file-text
+  - title:
+      en: For Copy Request
+      fil: Para sa Paghingi ng Kopya
+    items:
+      - en: Valid ID of spouse or authorized representative
+        fil: Valid ID ng mag-asawa o awtorisadong kinatawan
+      - en: Authorization letter (if representative)
+        fil: Liham ng pahintulot (kung kinatawan)
+      - en: "Payment: ₱150 per copy"
+        fil: "Bayad: ₱150 bawat kopya"
+    icon: bi-files
+faqs:
+  - question:
+      en: How soon after the wedding should I register?
+      fil: Gaano kalapit pagkatapos ng kasal dapat akong magpaparehistro?
+    answer:
+      en: >-
+        Within 30 days of the marriage ceremony. Late registration may require
+        additional documents.
+      fil: >-
+        Sa loob ng 30 araw mula sa seremonya ng kasal. Ang late registration ay
+        maaaring mangailangan ng karagdagang dokumento.
+  - question:
+      en: Can I get a copy if I was married elsewhere?
+      fil: Makakakuha ba ako ng kopya kung sa ibang lugar ako ikinasal?
+    answer:
+      en: >-
+        Only marriages registered in Bagac are available. Request from the
+        municipality where you were married or from PSA.
+      fil: >-
+        Ang mga kasal na nairehistro lamang sa Bagac ang available. Humiling sa
+        munisipalidad kung saan ka ikinasal o sa PSA.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 5-10 Minutes
+      fil: 5-10 Minuto
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Free (Registration)
+      fil: Libre (Pagpaparehistro)
+    icon: bi-cash
+  - label:
+      en: Who Can Apply
+      fil: Sino ang Maaaring Mag-apply
+    value:
+      en: Spouses/Representative
+      fil: Mag-asawa/Kinatawan
+    icon: bi-person-check
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - birth-certificate
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

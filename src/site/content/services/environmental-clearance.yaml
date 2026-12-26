@@ -1,0 +1,28 @@
+id: environmental-clearance
+slug: environmental-clearance
+categoryId: environment
+title:
+  en: Environmental Clearance
+description:
+  en: Environmental compliance certificate for projects
+  fil: Sertipiko ng pagsunod sa kapaligiran
+office:
+  en: Municipal Environment Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 5-10 days
+keywords:
+  - environmental
+  - clearance
+  - ecc
+  - compliance
+  - permit
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

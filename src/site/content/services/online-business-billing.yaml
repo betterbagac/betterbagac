@@ -1,0 +1,31 @@
+id: online-business-billing
+slug: online-business-billing
+categoryId: business
+title:
+  en: Business Online Billing & Payment
+description:
+  en: View and pay your business tax bills online via Filipizen
+office:
+  en: BPLS Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Instant
+keywords:
+  - online
+  - billing
+  - payment
+  - business tax
+  - filipizen
+  - e-payment
+  - digital
+externalUrl: https://www.filipizen.com/partners/bataan_bagac/bpls/billing
+isOnline: true
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

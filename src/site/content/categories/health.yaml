@@ -1,0 +1,13 @@
+id: health
+slug: health
+name:
+  en: Health & Wellness
+  fil: Kalusugan at Kagalingan
+description:
+  en: Vaccination programs, health certificates, and medical assistance
+  fil: Mga programa sa bakuna, health certificates, at tulong medikal
+badgeText:
+  en: Health
+  fil: Kalusugan
+icon: bi-heart-pulse-fill
+order: 5

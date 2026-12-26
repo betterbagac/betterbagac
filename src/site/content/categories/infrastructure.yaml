@@ -1,0 +1,15 @@
+id: infrastructure
+slug: infrastructure
+name:
+  en: Infrastructure
+  fil: Imprastraktura
+description:
+  en: Construction permits, road maintenance requests, and public facilities
+  fil: >-
+    Mga permit sa konstruksyon, kahilingan sa pagpapanatili ng kalsada, at
+    pampublikong pasilidad
+badgeText:
+  en: Infrastructure
+  fil: Imprastraktura
+icon: bi-building-fill-gear
+order: 7

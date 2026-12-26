@@ -1,0 +1,30 @@
+id: crop-insurance
+slug: crop-insurance
+categoryId: agriculture
+title:
+  en: Crop Insurance
+  fil: Insurance sa Pananim
+description:
+  en: Insurance coverage for crop damage
+  fil: Mga programa ng Philippine Crop Insurance Corporation
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Subsidized
+  fil: May subsidiya
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - crop
+  - insurance
+  - damage
+  - calamity
+  - pcic
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,28 @@
+id: business-tax
+slug: business-tax
+categoryId: tax-payments
+title:
+  en: Business Tax Payment
+description:
+  en: Pay quarterly or annual business taxes
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - business
+  - tax
+  - payment
+  - quarterly
+  - annual
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

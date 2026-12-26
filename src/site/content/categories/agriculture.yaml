@@ -1,0 +1,15 @@
+id: agriculture
+slug: agriculture
+name:
+  en: Agriculture
+  fil: Agrikultura
+description:
+  en: Agricultural loans, crop insurance, fertilizer assistance, and training
+  fil: >-
+    Mga pautang sa agrikultura, insurance sa pananim, tulong sa pataba, at
+    pagsasanay
+badgeText:
+  en: Agriculture
+  fil: Agrikultura
+icon: bi-tree-fill
+order: 6

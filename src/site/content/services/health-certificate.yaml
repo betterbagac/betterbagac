@@ -1,0 +1,28 @@
+id: health-certificate
+slug: health-certificate
+categoryId: health
+title:
+  en: Health Certificate
+description:
+  en: Medical certificate for employment or business
+  fil: Sertipiko medikal para sa trabaho at paghawak ng pagkain
+office:
+  en: Municipal Health Office
+fee:
+  en: ₱100-200
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - health
+  - certificate
+  - medical
+  - employment
+  - work
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

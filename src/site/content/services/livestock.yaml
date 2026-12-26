@@ -1,0 +1,24 @@
+id: livestock
+slug: livestock
+categoryId: agriculture
+title:
+  en: Livestock Program
+  fil: Programa sa Alagang Hayop
+description:
+  en: Livestock dispersal and veterinary services
+  fil: Pamamahagi ng alagang hayop at serbisyong beterinaryo
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Ongoing
+  fil: Tuloy-tuloy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

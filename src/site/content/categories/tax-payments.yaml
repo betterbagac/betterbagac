@@ -1,0 +1,13 @@
+id: tax-payments
+slug: tax-payments
+name:
+  en: Taxation & Payments
+  fil: Pagbubuwis at Pagbabayad
+description:
+  en: Property tax, business tax, payments, and tax clearance
+  fil: Buwis sa ari-arian, buwis sa negosyo, pagbabayad, at tax clearance
+badgeText:
+  en: Taxation
+  fil: Pagbubuwis
+icon: bi-cash-coin
+order: 3

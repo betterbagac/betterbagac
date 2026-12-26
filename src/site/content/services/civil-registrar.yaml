@@ -1,0 +1,124 @@
+id: civil-registrar
+slug: civil-registrar
+categoryId: certificates
+title:
+  en: Local Civil Registrar
+  fil: Municipal Civil Registrar
+description:
+  en: Birth, marriage, death certificates and civil registry services
+  fil: >-
+    Pagrerehistro ng kapanganakan, kamatayan, at kasal, pagwawasto, at
+    sertipikadong kopya
+fullTitle:
+  en: Municipal Civil Registrar Office
+  fil: Tanggapan ng Municipal Civil Registrar
+office:
+  en: Local Civil Registrar
+officeLocation:
+  en: Municipal Hall, Governor J.J. Linao Road, Bagac, Bataan
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: ₱150+
+processingTime:
+  en: 15-30 minutes
+keywords:
+  - civil registrar
+  - LCR
+  - birth
+  - marriage
+  - death
+  - certificate
+  - vital records
+  - CENOMAR
+isPartial: false
+steps:
+  - title:
+      en: Identify Service
+      fil: Tukuyin ang Serbisyo
+    description:
+      en: Determine what civil registry service you need.
+      fil: Alamin kung anong serbisyo sa civil registry ang kailangan mo.
+  - title:
+      en: Prepare Documents
+      fil: Ihanda ang mga Dokumento
+    description:
+      en: Gather all required documents for your transaction.
+      fil: Tipunin ang lahat ng kinakailangang dokumento para sa iyong transaksyon.
+  - title:
+      en: Visit Office
+      fil: Pumunta sa Opisina
+    description:
+      en: Go to Civil Registrar, 2nd Floor of Municipal Hall.
+      fil: Pumunta sa Civil Registrar, Ikalawang Palapag ng Munisipyo.
+  - title:
+      en: Submit Application
+      fil: Isumite ang Aplikasyon
+    description:
+      en: Submit documents and pay applicable fees.
+      fil: Isumite ang mga dokumento at magbayad ng kaukulang bayad.
+  - title:
+      en: Claim Documents
+      fil: Kunin ang mga Dokumento
+    description:
+      en: Return to claim processed documents.
+      fil: Bumalik upang kunin ang naprosesong dokumento.
+    isFinal: true
+requirements:
+  - title:
+      en: General Requirements
+      fil: Mga Pangkalahatang Kinakailangan
+    items:
+      - en: Valid government-issued ID
+        fil: Valid na ID na inisyu ng pamahalaan
+      - en: Accomplished request form
+        fil: Nasagutang form ng kahilingan
+      - en: Payment of applicable fees
+        fil: Pagbabayad ng kaukulang bayad
+    icon: bi-file-text
+faqs:
+  - question:
+      en: What services are offered?
+      fil: Anong mga serbisyo ang inaalok?
+    answer:
+      en: >-
+        Birth, death, marriage registration; certified copies; corrections; late
+        registration; legitimation; and other civil registry services.
+      fil: >-
+        Pagpaparehistro ng kapanganakan, kamatayan, at kasal; sertipikadong
+        kopya; pagwawasto; late registration; legitimation; at iba pang serbisyo
+        sa civil registry.
+quickStats:
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: 2nd Floor, Municipal Hall
+      fil: Ikalawang Palapag, Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - birth-certificate
+  - marriage-certificate
+  - death-certificate
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

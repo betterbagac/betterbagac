@@ -1,0 +1,15 @@
+id: social-services
+slug: social-services
+name:
+  en: Social Services
+  fil: Serbisyong Panlipunan
+description:
+  en: Welfare programs, senior citizen services, PWD benefits, and financial aid
+  fil: >-
+    Mga programa sa kapakanan, serbisyo para sa senior citizen, benepisyo ng
+    PWD, at tulong pinansyal
+badgeText:
+  en: Social Services
+  fil: Serbisyong Panlipunan
+icon: bi-people-fill
+order: 4

@@ -1,0 +1,31 @@
+id: senior-citizen-id
+slug: senior-citizen-id
+categoryId: social-services
+title:
+  en: Senior Citizen ID
+  fil: ID ng Senior Citizen
+description:
+  en: ID card and benefits for citizens 60 years and above
+  fil: Pagpaparehistro at ID para sa mga mamamayang 60 taong gulang pataas
+office:
+  en: MSWDO / OSCA
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 1-2 weeks
+keywords:
+  - senior
+  - citizen
+  - elderly
+  - old
+  - "60"
+  - osca
+  - discount
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

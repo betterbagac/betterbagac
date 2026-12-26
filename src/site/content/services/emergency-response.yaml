@@ -1,0 +1,31 @@
+id: emergency-response
+slug: emergency-response
+categoryId: public-safety
+title:
+  en: Emergency Response
+  fil: Pagtugon sa Emerhensiya
+description:
+  en: 24/7 emergency assistance and rescue
+  fil: 24/7 na pagtugon sa emerhensiya at serbisyo sa pagsagip
+office:
+  en: MDRRMO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Immediate
+  fil: Agarang
+keywords:
+  - emergency
+  - response
+  - rescue
+  - "911"
+  - help
+  - disaster
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

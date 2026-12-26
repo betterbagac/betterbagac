@@ -1,0 +1,29 @@
+id: waste-management
+slug: waste-management
+categoryId: environment
+title:
+  en: Waste Management Services
+description:
+  en: Garbage collection and disposal services
+office:
+  en: Municipal Environment Office
+fee:
+  en: Included in tax
+  fil: Kasama sa buwis
+processingTime:
+  en: Scheduled
+  fil: Naka-iskedyul
+keywords:
+  - waste
+  - garbage
+  - trash
+  - collection
+  - disposal
+  - basura
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

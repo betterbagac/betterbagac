@@ -1,0 +1,112 @@
+id: human-resource
+slug: human-resource-management
+categoryId: certificates
+title:
+  en: Human Resource Management Office
+  fil: Human Resource Management
+description:
+  en: Employment, personnel records, and HR services
+  fil: >-
+    Service records, sertipiko ng trabaho, at serbisyong HR para sa mga kawani
+    ng LGU
+fullTitle:
+  en: Human Resource Management Office
+  fil: Tanggapan ng Human Resource Management
+office:
+  en: Human Resource Management Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - human resource
+  - HRMO
+  - employment
+  - job
+  - personnel
+  - hiring
+  - application
+isPartial: false
+steps:
+  - title:
+      en: Submit Request
+      fil: Isumite ang Kahilingan
+    description:
+      en: File request for the service record or certificate you need.
+      fil: Maghain ng kahilingan para sa service record o sertipikong kailangan mo.
+  - title:
+      en: Verification
+      fil: Beripikasyon
+    description:
+      en: HRMO verifies employment records.
+      fil: Sinusuri ng HRMO ang mga talaan ng trabaho.
+  - title:
+      en: Processing
+      fil: Pagproseso
+    description:
+      en: Staff prepares the requested document.
+      fil: Inihahanda ng kawani ang hiniling na dokumento.
+  - title:
+      en: Claim Document
+      fil: Kunin ang Dokumento
+    description:
+      en: Return to claim service record or certificate.
+      fil: Bumalik upang kunin ang service record o sertipiko.
+    isFinal: true
+requirements:
+  - title:
+      en: For Service Record
+      fil: Para sa Service Record
+    items:
+      - en: Request form
+        fil: Form ng kahilingan
+      - en: Valid ID
+      - en: Previous service record (if available)
+        fil: Naunang service record (kung available)
+    icon: bi-file-text
+faqs:
+  - question:
+      en: Who can request service records?
+      fil: Sino ang maaaring humiling ng service record?
+    answer:
+      en: Current and former LGU employees for their own records.
+      fil: >-
+        Mga kasalukuyan at dating kawani ng LGU para sa kanilang sariling
+        talaan.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 1-3 Days
+      fil: 1-3 Araw
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Free (employees)
+      fil: Libre (kawani)
+    icon: bi-cash
+  - label:
+      en: For
+      fil: Para sa
+    value:
+      en: LGU Employees
+      fil: Mga Kawani ng LGU
+    icon: bi-person-check
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

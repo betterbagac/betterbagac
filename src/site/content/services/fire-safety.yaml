@@ -1,0 +1,23 @@
+id: fire-safety
+slug: fire-safety
+categoryId: business
+title:
+  en: Fire Safety Certificate
+  fil: Sertipiko ng Kaligtasan sa Sunog
+description:
+  en: Fire safety inspection certificate for business premises
+  fil: Sertipiko ng inspeksyon sa kaligtasan sa sunog para sa lugar ng negosyo
+office:
+  en: Business Permits & Licensing
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

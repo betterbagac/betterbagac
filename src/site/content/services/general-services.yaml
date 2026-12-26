@@ -1,0 +1,152 @@
+id: general-services
+slug: general-services
+categoryId: infrastructure
+title:
+  en: General Services Office
+  fil: Pangkalahatang Serbisyo
+description:
+  en: Property management, vehicle maintenance, and general municipal services
+  fil: Pag-upa ng kagamitan, paggamit ng sasakyan, at pangkalahatang serbisyo
+fullTitle:
+  en: Municipal General Services Office
+  fil: Tanggapan ng Pangkalahatang Serbisyo ng Munisipalidad
+office:
+  en: General Services Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - general services
+  - MGSO
+  - property
+  - vehicle
+  - maintenance
+  - supplies
+isPartial: false
+steps:
+  - title:
+      en: Visit Information Desk
+      fil: Pumunta sa Information Desk
+    description:
+      en: Go to the ground floor information desk.
+      fil: Pumunta sa information desk sa unang palapag.
+  - title:
+      en: State Your Concern
+      fil: Ilahad ang Iyong Pangangailangan
+    description:
+      en: Tell the staff what service you need.
+      fil: Sabihin sa kawani kung anong serbisyo ang kailangan mo.
+  - title:
+      en: Get Directions
+      fil: Kumuha ng Direksyon
+    description:
+      en: Staff will direct you to the appropriate office.
+      fil: Ituturo ka ng kawani sa tamang opisina.
+    isFinal: true
+  - title:
+      en: Submit Request
+      fil: Isumite ang Kahilingan
+    description:
+      en: File equipment or vehicle use request.
+      fil: Maghain ng kahilingan sa paggamit ng kagamitan o sasakyan.
+  - title:
+      en: Approval
+      fil: Pag-apruba
+    description:
+      en: Wait for approval from GSO.
+      fil: Hintayin ang apruba mula sa GSO.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay rental fees if applicable.
+      fil: Magbayad ng upa kung applicable.
+  - title:
+      en: Use Equipment
+      fil: Gamitin ang Kagamitan
+    description:
+      en: Use equipment/vehicle as scheduled.
+      fil: Gamitin ang kagamitan o sasakyan ayon sa iskedyul.
+    isFinal: true
+requirements:
+  - title:
+      en: Equipment Request
+      fil: Kahilingan sa Kagamitan
+    items:
+      - en: Request letter
+        fil: Liham ng kahilingan
+      - en: Purpose of use
+        fil: Layunin ng paggamit
+      - en: Valid ID
+      - en: Payment (if applicable)
+        fil: Bayad (kung applicable)
+    icon: bi-file-text
+  - title:
+      en: General Visit
+      fil: Pangkalahatang Pagbisita
+    items:
+      - en: Valid ID for most transactions
+        fil: Valid ID para sa karamihan ng transaksyon
+    icon: bi-person
+faqs:
+  - question:
+      en: What equipment is available?
+      fil: Anong kagamitan ang available?
+    answer:
+      en: >-
+        Heavy equipment, service vehicles, and other municipal assets for public
+        use.
+      fil: >-
+        Mga heavy equipment, service vehicle, at iba pang ari-arian ng
+        munisipalidad para sa paggamit ng publiko.
+  - question:
+      en: Where can I get information about services?
+      fil: Saan ako makakakuha ng impormasyon tungkol sa mga serbisyo?
+    answer:
+      en: Visit the Information Desk at the ground floor of Municipal Hall.
+      fil: Pumunta sa Information Desk sa unang palapag ng Munisipyo.
+quickStats:
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Info Desk
+    value:
+      en: Ground Floor
+      fil: Unang Palapag
+    icon: bi-info-circle
+  - label:
+      en: Rental
+      fil: Upa
+    value:
+      en: Varies
+      fil: Nag-iiba
+    icon: bi-cash
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

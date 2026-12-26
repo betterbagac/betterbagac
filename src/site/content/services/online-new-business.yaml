@@ -1,0 +1,30 @@
+id: online-new-business
+slug: online-new-business
+categoryId: business
+title:
+  en: New Business Application Online
+description:
+  en: Apply for a new business permit online via Filipizen
+office:
+  en: BPLS Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+keywords:
+  - online
+  - new business
+  - application
+  - permit
+  - filipizen
+  - e-services
+externalUrl: https://www.filipizen.com/partners/bataan_bagac/bpls/newbusiness
+isOnline: true
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

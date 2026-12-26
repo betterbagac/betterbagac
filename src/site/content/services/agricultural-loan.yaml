@@ -1,0 +1,28 @@
+id: agricultural-loan
+slug: agricultural-loan
+categoryId: agriculture
+title:
+  en: Agricultural Loans
+description:
+  en: Low-interest loans for farmers
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 1-2 weeks
+keywords:
+  - agricultural
+  - loan
+  - farmer
+  - farming
+  - credit
+  - pautang
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

@@ -1,0 +1,28 @@
+id: student-assistance
+slug: student-assistance
+categoryId: education
+title:
+  en: Student Assistance
+description:
+  en: Educational grants and allowances
+office:
+  en: MSWDO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - student
+  - assistance
+  - education
+  - allowance
+  - grant
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

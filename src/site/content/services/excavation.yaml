@@ -1,0 +1,23 @@
+id: excavation
+slug: excavation
+categoryId: infrastructure
+title:
+  en: Excavation Permit
+  fil: Permit sa Paghuhukay
+description:
+  en: Permit for road/land excavation
+  fil: Permit para sa paghuhukay sa kalsada o lupa
+office:
+  en: Municipal Engineering Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 3-5 days
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

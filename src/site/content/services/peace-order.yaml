@@ -1,0 +1,24 @@
+id: peace-order
+slug: peace-order
+categoryId: public-safety
+title:
+  en: Peace & Order
+  fil: Kapayapaan at Kaayusan
+description:
+  en: Community safety and crime prevention
+  fil: Kaligtasan ng komunidad at pag-iwas sa krimen
+office:
+  en: MDRRMO
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: Ongoing
+  fil: Tuloy-tuloy
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

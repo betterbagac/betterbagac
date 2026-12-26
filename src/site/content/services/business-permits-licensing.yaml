@@ -1,0 +1,139 @@
+id: business-permits-licensing
+slug: business-permits-licensing
+categoryId: business
+title:
+  en: Business Permits & Licensing Office
+  fil: Business Permits & Licensing
+description:
+  en: New permits, renewals, Mayor's clearance, and other business permits
+  fil: Mga permit sa negosyo, clearance ng Alkalde, at serbisyo sa lisensya
+fullTitle:
+  en: Business Permits & Licensing Office
+  fil: Tanggapan ng Business Permits & Licensing
+office:
+  en: Mayor's Office - BPLS
+officeLocation:
+  en: Municipal Hall, Ground Floor
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 1-5 days
+keywords:
+  - BPLS
+  - business permit
+  - license
+  - mayor clearance
+  - renewal
+  - new business
+isPartial: false
+steps:
+  - title:
+      en: Secure Barangay Clearance
+      fil: Kumuha ng Barangay Clearance
+    description:
+      en: Get business clearance from the barangay where your business is located.
+      fil: >-
+        Kumuha ng business clearance sa barangay kung saan matatagpuan ang iyong
+        negosyo.
+  - title:
+      en: Prepare Documents
+      fil: Ihanda ang mga Dokumento
+    description:
+      en: Gather DTI/SEC registration, lease contract, and other requirements.
+      fil: >-
+        Tipunin ang DTI/SEC registration, kontrata ng upa, at iba pang
+        kinakailangan.
+  - title:
+      en: Submit Application
+      fil: Isumite ang Aplikasyon
+    description:
+      en: Go to BPLO and submit application with required documents.
+      fil: >-
+        Pumunta sa BPLO at isumite ang aplikasyon kasama ang mga kinakailangang
+        dokumento.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay business taxes and fees at Treasurer's Office.
+      fil: Magbayad ng buwis sa negosyo at mga bayad sa Tanggapan ng Treasurer.
+  - title:
+      en: Claim Permit
+      fil: Kunin ang Permit
+    description:
+      en: Return to BPLO to claim your business permit.
+      fil: Bumalik sa BPLO upang kunin ang iyong permit sa negosyo.
+    isFinal: true
+requirements:
+  - title:
+      en: New Business
+      fil: Bagong Negosyo
+    items:
+      - en: DTI/SEC Registration
+      - en: Barangay Business Clearance
+      - en: Contract of Lease or Land Title
+        fil: Kontrata ng Upa o Land Title
+      - en: Fire Safety Certificate
+      - en: Sanitary Permit
+      - en: Valid ID
+    icon: bi-shop
+  - title:
+      en: Renewal
+      fil: Pag-renew
+    items:
+      - en: Previous Business Permit
+        fil: Naunang Business Permit
+      - en: Community Tax Certificate (Cedula)
+      - en: Barangay Business Clearance
+      - en: Updated Fire Safety Certificate
+        fil: Na-update na Fire Safety Certificate
+    icon: bi-arrow-repeat
+faqs:
+  - question:
+      en: When should I renew my business permit?
+      fil: Kailan dapat i-renew ang permit sa negosyo?
+    answer:
+      en: Before January 20 of each year to avoid penalties.
+      fil: Bago ang Enero 20 ng bawat taon upang maiwasan ang multa.
+  - question:
+      en: What are the penalties for late renewal?
+      fil: Ano ang multa sa huling pag-renew?
+    answer:
+      en: A surcharge of 25% plus 2% interest per month on unpaid taxes.
+      fil: 25% na surcharge at 2% interes bawat buwan sa hindi nabayarang buwis.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 1-3 Days
+      fil: 1-3 Araw
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Varies by Business
+      fil: Depende sa Negosyo
+    icon: bi-cash
+  - label:
+      en: Who Can Apply
+      fil: Sino ang Maaaring Mag-apply
+    value:
+      en: Business Owner
+      fil: May-ari ng Negosyo
+    icon: bi-person-check
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - municipal-treasurer
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

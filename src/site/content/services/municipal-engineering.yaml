@@ -1,0 +1,133 @@
+id: municipal-engineering
+slug: municipal-engineering
+categoryId: infrastructure
+title:
+  en: Municipal Engineering Office
+  fil: Tanggapan ng Municipal Engineering
+description:
+  en: Building permits, infrastructure projects, and engineering services
+  fil: Mga building permit, konstruksyon, at proyektong imprastraktura
+fullTitle:
+  en: Municipal Engineering Office
+  fil: Tanggapan ng Municipal Engineering
+office:
+  en: Municipal Engineering Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: 5-10 days
+keywords:
+  - engineering
+  - MEO
+  - building permit
+  - construction
+  - infrastructure
+  - road
+isPartial: false
+steps:
+  - title:
+      en: Secure Zoning Clearance
+      fil: Kumuha ng Zoning Clearance
+    description:
+      en: Get zoning clearance from Planning Office.
+      fil: Kumuha ng zoning clearance sa Tanggapan ng Pagpaplano.
+  - title:
+      en: Prepare Plans
+      fil: Ihanda ang mga Plano
+    description:
+      en: Prepare building plans signed by licensed engineer/architect.
+      fil: >-
+        Ihanda ang mga building plan na nilagdaan ng lisensyadong inhinyero o
+        arkitekto.
+  - title:
+      en: Submit Application
+      fil: Isumite ang Aplikasyon
+    description:
+      en: File building permit application with requirements.
+      fil: Maghain ng aplikasyon ng building permit kasama ang mga kinakailangan.
+  - title:
+      en: Site Inspection
+      fil: Inspeksyon sa Lugar
+    description:
+      en: Municipal engineer conducts site inspection.
+      fil: Magsasagawa ng site inspection ang inhinyero ng Munisipalidad.
+  - title:
+      en: Pay Fees
+      fil: Magbayad ng mga Bayarin
+    description:
+      en: Pay permit fees at Treasurer's Office.
+      fil: Magbayad ng permit fee sa Tanggapan ng Treasurer.
+  - title:
+      en: Claim Permit
+      fil: Kunin ang Permit
+    description:
+      en: Return to Engineering to claim building permit.
+      fil: Bumalik sa Engineering upang kunin ang building permit.
+    isFinal: true
+requirements:
+  - title:
+      en: Building Permit
+    items:
+      - en: Zoning clearance
+      - en: Building plans (5 sets) signed by licensed professional
+        fil: Mga building plan (5 set) na nilagdaan ng lisensyadong propesyonal
+      - en: Land title or deed of sale
+        fil: Land title o deed of sale
+      - en: Barangay clearance
+      - en: Fire safety evaluation clearance
+      - en: Structural analysis (for 2+ storeys)
+        fil: Structural analysis (para sa 2 o higit pang palapag)
+    icon: bi-building
+faqs:
+  - question:
+      en: How long is a building permit valid?
+      fil: Gaano katagal ang bisa ng building permit?
+    answer:
+      en: Usually 1 year, extendable upon request.
+      fil: Karaniwang 1 taon, maaaring pahabain kung hihilingin.
+  - question:
+      en: Do I need a permit for renovations?
+      fil: Kailangan ba ng permit para sa renovation?
+    answer:
+      en: Yes, any structural modification requires a building permit.
+      fil: >-
+        Oo, anumang pagbabagong structural ay nangangailangan ng building
+        permit.
+quickStats:
+  - label:
+      en: Processing
+      fil: Pagproseso
+    value:
+      en: 5-10 Days
+      fil: 5-10 Araw
+    icon: bi-clock
+  - label:
+      en: Fee
+      fil: Bayad
+    value:
+      en: Varies
+      fil: Nag-iiba
+    icon: bi-cash
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Appointment
+    value:
+      en: Walk-in
+    icon: bi-calendar-check
+relatedSlugs:
+  - municipal-planning
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

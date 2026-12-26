@@ -1,0 +1,30 @@
+id: real-property-tax
+slug: real-property-tax
+categoryId: tax-payments
+title:
+  en: Real Property Tax Payment
+description:
+  en: Pay annual real property tax (amilyar)
+office:
+  en: Municipal Treasurer's Office
+fee:
+  en: Varies
+  fil: Nag-iiba
+processingTime:
+  en: Same day
+  fil: Parehong araw
+keywords:
+  - property
+  - tax
+  - real
+  - amilyar
+  - land
+  - house
+  - lot
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

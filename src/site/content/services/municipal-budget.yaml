@@ -1,0 +1,117 @@
+id: municipal-budget
+slug: municipal-budget
+categoryId: tax-payments
+title:
+  en: Municipal Budget Office
+  fil: Tanggapan ng Badyet
+description:
+  en: Obligation requests, barangay budget review, and SEF budget preparation
+  fil: Paghahanda ng badyet, appropriasyon, at pamamahala sa pananalapi
+fullTitle:
+  en: Municipal Budget Office
+  fil: Tanggapan ng Badyet ng Munisipalidad
+office:
+  en: Municipal Budget Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free
+  fil: Libre
+processingTime:
+  en: 15 min - 1 day
+keywords:
+  - budget
+  - MBO
+  - obligation
+  - appropriation
+  - SEF
+  - barangay budget
+isPartial: false
+steps:
+  - title:
+      en: Public Inquiry
+      fil: Pampublikong Pagtatanong
+    description:
+      en: For budget-related inquiries, visit the Budget Office.
+      fil: >-
+        Para sa mga katanungan tungkol sa badyet, pumunta sa Tanggapan ng
+        Badyet.
+  - title:
+      en: Submit Request
+      fil: Isumite ang Kahilingan
+    description:
+      en: Submit written request for specific budget information.
+      fil: >-
+        Isumite ang nakasulat na kahilingan para sa partikular na impormasyon sa
+        badyet.
+  - title:
+      en: Processing
+      fil: Pagproseso
+    description:
+      en: Office processes request and prepares information.
+      fil: Pinoproseso ng opisina ang kahilingan at inihahanda ang impormasyon.
+  - title:
+      en: Receive Information
+      fil: Tanggapin ang Impormasyon
+    description:
+      en: Receive requested budget documents.
+      fil: Tanggapin ang hiniling na mga dokumento ng badyet.
+    isFinal: true
+requirements:
+  - title:
+      en: For Information Request
+      fil: Para sa Kahilingan ng Impormasyon
+    items:
+      - en: Written request letter
+        fil: Nakasulat na liham ng kahilingan
+      - en: Valid ID
+      - en: Purpose of request
+        fil: Layunin ng kahilingan
+    icon: bi-info-circle
+faqs:
+  - question:
+      en: Is budget information available to the public?
+      fil: Available ba sa publiko ang impormasyon sa badyet?
+    answer:
+      en: >-
+        Yes, municipal budget documents are public records accessible under the
+        Freedom of Information.
+      fil: >-
+        Oo, ang mga dokumento ng badyet ng munisipalidad ay pampublikong talaan
+        na maaaring makuha sa ilalim ng Freedom of Information.
+quickStats:
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Reports
+      fil: Mga Ulat
+    value:
+      en: Public Access
+      fil: Bukas sa Publiko
+    icon: bi-file-text
+relatedSlugs:
+  - municipal-accounting
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

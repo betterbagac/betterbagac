@@ -1,0 +1,13 @@
+id: business
+slug: business
+name:
+  en: Business & Trade
+  fil: Negosyo at Kalakalan
+description:
+  en: Business permits, licenses, and trade registration services
+  fil: Mga permit sa negosyo, lisensya, at serbisyo sa pagpaparehistro ng kalakalan
+badgeText:
+  en: Business
+  fil: Negosyo
+icon: bi-shop
+order: 2

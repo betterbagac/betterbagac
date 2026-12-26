@@ -1,0 +1,131 @@
+id: municipal-agriculture
+slug: municipal-agriculture
+categoryId: agriculture
+title:
+  en: Municipal Agriculture Office
+  fil: Tanggapan ng Agrikultura
+description:
+  en: Agricultural assistance, farm registration, and livelihood programs
+  fil: Mga programa sa agrikultura, pagpaparehistro ng magsasaka, at tulong
+fullTitle:
+  en: Municipal Agriculture Office (MAGRO)
+  fil: Tanggapan ng Agrikultura ng Munisipalidad (MAGRO)
+office:
+  en: Municipal Agriculture Office
+officeLocation:
+  en: Municipal Hall
+officeHours:
+  en: "Mon-Fri: 8AM - 5PM"
+  fil: "Lun-Biy: 8AM - 5PM"
+fee:
+  en: Free/Varies
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - agriculture
+  - MAO
+  - farmer
+  - farm
+  - livestock
+  - crops
+  - RSBSA
+  - livelihood
+isPartial: false
+steps:
+  - title:
+      en: Visit MAGRO
+      fil: Pumunta sa MAGRO
+    description:
+      en: Go to Municipal Agriculture Office at Municipal Hall.
+      fil: Pumunta sa Tanggapan ng Agrikultura ng Munisipalidad sa Munisipyo.
+  - title:
+      en: Farmer Registration
+      fil: Pagpaparehistro ng Magsasaka
+    description:
+      en: Register under RSBSA if not yet registered.
+      fil: Magpatala sa RSBSA kung hindi ka pa nakakapagpatala.
+  - title:
+      en: Identify Program
+      fil: Tukuyin ang Programa
+    description:
+      en: Inquire about available programs and assistance.
+      fil: Magtanong tungkol sa mga available na programa at tulong.
+  - title:
+      en: Submit Requirements
+      fil: Isumite ang mga Kinakailangan
+    description:
+      en: Submit documents for the program you are applying for.
+      fil: Isumite ang mga dokumento para sa programang inaaplayan mo.
+  - title:
+      en: Receive Assistance
+      fil: Tanggapin ang Tulong
+    description:
+      en: Get subsidized inputs, training, or other assistance.
+      fil: Tanggapin ang subsidiya sa input, pagsasanay, o iba pang tulong.
+    isFinal: true
+requirements:
+  - title:
+      en: For RSBSA Registration
+      fil: Para sa Pagpaparehistro sa RSBSA
+    items:
+      - en: Valid ID
+      - en: Barangay certification of farmer status
+        fil: Barangay certification ng pagiging magsasaka
+      - en: Proof of land ownership or tenant agreement
+        fil: Patunay ng pagmamay-ari ng lupa o kasunduan sa tenancy
+      - en: 1x1 ID picture
+        fil: 1x1 na larawan
+    icon: bi-card-list
+faqs:
+  - question:
+      en: What is RSBSA?
+      fil: Ano ang RSBSA?
+    answer:
+      en: >-
+        Registry System for Basic Sectors in Agriculture - a prerequisite for
+        accessing government agricultural programs.
+      fil: >-
+        Registry System for Basic Sectors in Agriculture — kailangan bago
+        makakuha ng mga programang pang-agrikultura ng pamahalaan.
+  - question:
+      en: What assistance is available?
+      fil: Anong tulong ang available?
+    answer:
+      en: >-
+        Fertilizer subsidy, seeds distribution, livestock dispersal, crop
+        insurance, and technical training.
+      fil: >-
+        Subsidy sa pataba, pamamahagi ng binhi, livestock dispersal, crop
+        insurance, at teknikal na pagsasanay.
+quickStats:
+  - label:
+      en: Office Hours
+      fil: Oras ng Opisina
+    value:
+      en: Mon-Fri 8AM-5PM
+      fil: Lun-Biy 8AM-5PM
+    icon: bi-clock
+  - label:
+      en: Contact
+      fil: Kontak
+    value:
+      en: (047) 612-0424
+    icon: bi-telephone
+  - label:
+      en: Location
+      fil: Lokasyon
+    value:
+      en: Municipal Hall
+      fil: Munisipyo
+    icon: bi-geo-alt
+  - label:
+      en: Programs
+      fil: Mga Programa
+    value:
+      en: Free/Subsidized
+      fil: Libre/Sinusubsidyo
+    icon: bi-cash
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy

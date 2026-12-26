@@ -1,0 +1,30 @@
+id: fertilizer-assistance
+slug: fertilizer-assistance
+categoryId: agriculture
+title:
+  en: Fertilizer Assistance
+  fil: Tulong sa Pataba
+description:
+  en: Free or subsidized fertilizer for registered farmers
+  fil: Pamamahagi ng subsidiya sa pataba sa mga magsasaka
+office:
+  en: Municipal Agriculture Office
+fee:
+  en: Free/Subsidized
+  fil: Libre/May subsidiya
+processingTime:
+  en: Varies
+  fil: Nag-iiba
+keywords:
+  - fertilizer
+  - assistance
+  - farmer
+  - farming
+  - abono
+isPartial: true
+steps: []
+requirements: []
+faqs: []
+provenance:
+  sourceName: Legacy BetterBagac portal (source pending verification)
+  sourceTier: unverified-legacy
