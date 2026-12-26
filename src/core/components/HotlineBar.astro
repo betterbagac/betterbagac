@@ -20,7 +20,7 @@ const notice = tChrome(lang, "site.independentNotice", {
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-medium">
       <a
         href={`tel:${siteConfig.hotlines.emergency}`}
-        class="underline decoration-1 underline-offset-2 hover:no-underline"
+        class="inline-flex min-h-[36px] items-center py-1 underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
       >
         {tChrome(lang, "hotline.emergency", {
           number: siteConfig.hotlines.emergency,
@@ -28,13 +28,13 @@ const notice = tChrome(lang, "site.independentNotice", {
       </a>
       <a
         href={`tel:${siteConfig.hotlines.redCross}`}
-        class="underline decoration-1 underline-offset-2 hover:no-underline"
+        class="inline-flex min-h-[36px] items-center py-1 underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
       >
         {tChrome(lang, "hotline.redCross", {
           number: siteConfig.hotlines.redCross,
         })}
       </a>
     </div>
-    <p class="text-[11px] leading-snug text-surface/90">{notice}</p>
+    <p class="text-xs leading-snug text-surface/90">{notice}</p>
   </div>
 </div>

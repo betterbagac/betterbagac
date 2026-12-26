@@ -43,6 +43,7 @@ const enMessages = {
   "footer.thirdPartyRights":
     "Third-party documents and marks retain their owners' rights.",
   "footer.volunteerInbox": "Volunteer inbox: {email}",
+  "footer.volunteerInboxLabel": "Volunteer inbox",
   "footer.municipalityAttribution":
     "LGU contact channels belong to the Municipality of {municipality}.",
   "footer.legal": "Legal & privacy",
@@ -55,6 +56,7 @@ const enMessages = {
   "footer.privacy": "Privacy",
   "footer.noAnalytics": "No analytics or tracking.",
   "footer.copyright": "{siteName} · {year}",
+  "footer.legalSummary": "MIT code · CC0 1.0 content · No analytics",
 
   "wiki.read": "Read",
   "wiki.edit": "Edit this page",
@@ -132,6 +134,8 @@ const enMessages = {
   "dpwh.showing": "Showing {shown} of {total}",
   "dpwh.empty": "No projects match your filter.",
   "dpwh.summary": "{count} projects",
+  "dpwh.notListed": "Not listed",
+  "dpwh.pending": "Pending",
 
   "live.title": "Live conditions",
   "live.weather": "Weather",
@@ -622,6 +626,7 @@ const filMessages = {
   "footer.thirdPartyRights":
     "Ang mga third-party na dokumento at marka ay pinananatili ang karapatan ng kanilang mga may-ari.",
   "footer.volunteerInbox": "Volunteer inbox: {email}",
+  "footer.volunteerInboxLabel": "Inbox ng mga boluntaryo",
   "footer.municipalityAttribution":
     "Ang mga channel ng ugnayan ng LGU ay pag-aari ng Munisipalidad ng {municipality}.",
   "footer.legal": "Legal at privacy",
@@ -634,6 +639,8 @@ const filMessages = {
   "footer.privacy": "Privacy",
   "footer.noAnalytics": "Walang analytics o tracking.",
   "footer.copyright": "{siteName} · {year}",
+  "footer.legalSummary":
+    "MIT na code · CC0 1.0 na nilalaman · Walang analytics",
 
   "wiki.read": "Basahin",
   "wiki.edit": "I-edit ang pahinang ito",
@@ -711,6 +718,8 @@ const filMessages = {
   "dpwh.showing": "Ipinapakita ang {shown} sa {total}",
   "dpwh.empty": "Walang proyektong tumutugma sa iyong filter.",
   "dpwh.summary": "{count} proyekto",
+  "dpwh.notListed": "Hindi nakalista",
+  "dpwh.pending": "Nakabinbin",
 
   "live.title": "Mga live na kondisyon",
   "live.weather": "Panahon",

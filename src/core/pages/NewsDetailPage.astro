@@ -87,14 +87,14 @@ const sourceFilePath =
     <header class="mt-4 border-b border-border pb-6">
       <div class="flex flex-wrap items-center gap-2">
         {category && (
-          <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
+          <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-accent">
             {category}
           </span>
         )}
         {date && (
           <time
             datetime={date}
-            class="font-mono text-[11px] tabular-nums text-ink-muted"
+            class="font-mono text-xs tabular-nums text-ink-muted"
           >
             {date}
           </time>

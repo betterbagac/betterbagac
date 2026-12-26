@@ -42,6 +42,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.05em"
+  mono:
+    fontFamily: "IBM Plex Mono, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0.02em"
 rounded:
   container: "3px"
   control: "2px"
@@ -198,8 +204,9 @@ Self-hosted via `@fontsource`, imported in `src/styles/global.css`:
   (`tabular-nums`) for figures, fees, populations, fiscal amounts, and peso columns so values
   do not wobble.
 - **Identifiers & Stamps — IBM Plex Mono** (`@fontsource/ibm-plex-mono`, `--font-mono`):
-  record IDs, contract IDs, fiscal years, dates, eyebrow micro-labels, and provenance stamps
-  (`BLGF · 2026-11-09`, `Source pending verification`). Never used for reading paragraphs.
+  record IDs, contract IDs, fiscal years, dates, and provenance stamps
+  (`BLGF · 2026-11-09`, `Source pending verification`). Never used for reading paragraphs
+  or stacked eyebrow kickers above headings.
 
 ### Hierarchy
 
@@ -208,9 +215,9 @@ Self-hosted via `@fontsource`, imported in `src/styles/global.css`:
 - **Headline** (Newsreader 600, `1.5rem`–`2rem`): section headings and card group titles.
 - **Title** (Newsreader 600, `1.125rem`–`1.5rem`): card titles and subsection headings.
 - **Body** (IBM Plex Sans 400, `1rem`/16px, 1.6): reading copy, capped near 70ch.
-- **Label** (IBM Plex Sans 600 or IBM Plex Mono 500, `10–12px`, uppercase with `0.08em`–
-  `0.16em` tracking): badges, stamps, overline labels, table column headers. Uppercase is
-  reserved for labels and never used for sentences.
+- **Label** (IBM Plex Sans 600 or IBM Plex Mono 500, `12px` / `0.75rem` minimum floor,
+  uppercase with `0.06em`–`0.08em` tracking): badges, stamps, and table column headers.
+  Uppercase is reserved for labels and never used for sentences or heading eyebrows.
 
 ### Named Rules
 
@@ -273,9 +280,10 @@ cornice.
 - **SearchFrame.astro** — a subtle Capiz-shell window-lattice backdrop (SVG geometric lattice
   in low-opacity Stone Rule and Aged Brass) framing only the homepage errand counter search
   area.
-- **MotifDivider.astro** — a minimal single-line engraving of *Lumbak* (twin coastal hills
-  curving around Bagac Bay) and *Tagak* (white herons in flight), drawn in Narra, Terracotta,
-  and Brass with an optional mono caption. Used as a quiet section divider on the homepage.
+- **MotifDivider.astro** — a crisp architectural Baldosa geometric tile divider: thin Stone
+  Rule and Aged Brass horizontal lines flanking a centered symmetrical diamond rosette SVG
+  in Baldosa Terracotta, Aged Brass, and Narra with a `12px` bilingual caption. Used as a
+  quiet section divider on the homepage.
 - **OriginCard.astro** — the bilingual "Why It's Called Bagac" marginalia card rendered from
   the `history` collection's `originCard`: Warm Paper, 3px container radius, 4px terracotta left
   rule, brief corner ring, body copy in Stone Muted, and a mono stamp reading

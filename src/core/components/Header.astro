@@ -88,7 +88,7 @@ const summaryMarkerClass =
           ))
         }
 
-        <details class="relative">
+        <details class="relative" data-header-menu>
           <summary
             class={`${navLinkClass} inline-flex items-center gap-1 ${summaryMarkerClass}`}
           >
@@ -107,7 +107,7 @@ const summaryMarkerClass =
             </svg>
           </summary>
           <div
-            class="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-[var(--radius-container)] border border-border bg-surface p-1.5"
+            class="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-[var(--radius-container)] border border-border bg-surface p-1.5 shadow-[var(--shadow-overlay)]"
           >
             <a
               href={localizePath("/budget", lang)}
@@ -154,9 +154,7 @@ const summaryMarkerClass =
             hreflang="en"
             lang="en"
             aria-current={lang === "en" ? "page" : undefined}
-            class={lang === "en"
-              ? "text-accent underline decoration-1 underline-offset-2"
-              : "text-ink-muted hover:text-accent"}
+            class={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center px-2 py-1 ${lang === "en" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
           >
             EN
           </a>
@@ -166,17 +164,15 @@ const summaryMarkerClass =
             hreflang="fil"
             lang="fil"
             aria-current={lang === "fil" ? "page" : undefined}
-            class={lang === "fil"
-              ? "text-accent underline decoration-1 underline-offset-2"
-              : "text-ink-muted hover:text-accent"}
+            class={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center px-2 py-1 ${lang === "fil" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
           >
             FIL
           </a>
         </nav>
 
-        <details class="group lg:hidden">
+        <details class="group lg:hidden" data-header-menu>
           <summary
-            class={`inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-band ${summaryMarkerClass}`}
+            class={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-xs font-semibold text-ink hover:bg-band ${summaryMarkerClass}`}
           >
             <svg
               aria-hidden="true"
@@ -214,7 +210,7 @@ const summaryMarkerClass =
                 ))
               }
 
-              <details class="border-t border-border/70 pt-1">
+              <details class="border-t border-border/70 pt-1" data-header-menu>
                 <summary
                   class={`${mobileLinkClass} flex items-center justify-between ${summaryMarkerClass}`}
                 >
@@ -282,3 +278,29 @@ const summaryMarkerClass =
   </header>
   {showCornice && HeaderCornice && <HeaderCornice />}
 </div>
+<script is:inline>
+  (() => {
+    const closeMenu = (details) => {
+      details.removeAttribute("open");
+    };
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      document
+        .querySelectorAll("details[data-header-menu][open]")
+        .forEach((details) => {
+          closeMenu(details);
+          const summary = details.querySelector(":scope > summary");
+          if (summary instanceof HTMLElement) summary.focus();
+        });
+    });
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      document
+        .querySelectorAll("details[data-header-menu][open]")
+        .forEach((details) => {
+          if (!details.contains(target)) closeMenu(details);
+        });
+    });
+  })();
+</script>

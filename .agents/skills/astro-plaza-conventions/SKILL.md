@@ -61,6 +61,18 @@ Apply these rules to every change in this repository. They are non-negotiable.
   - `IBM Plex Mono` (`@fontsource/ibm-plex-mono`) only for IDs, fiscal years, dates, and provenance stamps.
 - Define and consume tokens through `src/site/theme.css`; map them into Tailwind v4 `@theme` and shadcn variables rather than scattering raw hex values.
 
+## Impeccable Craft Floor
+
+Enforce these craft-floor rules on every `.astro`, `.tsx`, and `.css` edit (both native and delegated via `dsh`):
+
+- **No eyebrow/kicker labels above headings.** Never stack tracked uppercase mono chips or kicker `<p>` lines above `<h1>`/`<h2>` headings.
+- **No side-tab accent borders (`border-l-4` or `>1px` left stripes)** on cards, notices, or callouts in `src/core/`. The only permitted 4px terracotta left rule is `src/site/motifs/OriginCard.astro`.
+- **Functional UI text floor is `12px` (`text-xs`).** Never use `text-[10px]` or `text-[11px]` for labels, badges, provenance stamps, table headers, or disclaimers.
+- **Themed browser surfaces & type polish.** Keep `::selection`, `caret-color`, `accent-color`, `scrollbar-color`, `text-underline-offset`, `-0.01em` display tracking, and `h1, h2, h3 { text-wrap: balance; }` active in `src/styles/global.css`.
+- **Overlays detach cleanly.** Resting cards have zero shadow, but popovers and dialogs (`PopoverContent`, `DialogContent`) must carry a restrained warm shadow and bounded `max-h` scroll so they never bleed into underlying cards or clip off-screen.
+- **Icons & interaction craft.** Use `lucide-react` or crisp inline `<svg>` icons rather than raw Unicode glyphs (`⧉`, `×`, `✓`). Never auto-open dialogs/popovers on `focusin`. Keep mobile interactive targets `>=44px` where feasible, dismiss `<details>` menus on `Escape`/outside click, and never gate a primary homepage search behind a modal button.
+- **No scenic clipart SVGs or blueprint grid overlays.** Keep motifs architectural and subtle (e.g. hairline rules, geometric baldosa tile rules, or low-opacity SVG Capiz lattice—never CSS 28px two-axis grids or cloned cartoon paths).
+
 ## Trust Guardrails
 
 - This is an independent volunteer-run portal, not an official LGU website. Project inbox: `volunteer@betterbagac.org`.

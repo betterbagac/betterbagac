@@ -235,6 +235,20 @@ describe("DPWHTable", () => {
       ).toBeTruthy();
     }
   });
+
+  it("ranks funded projects ahead of 0-cost procurement rows while preserving group order", () => {
+    const { container } = renderTable();
+    const rows = [...container.querySelectorAll("tbody tr")];
+    const names = rows.map(
+      (row) =>
+        row.querySelectorAll("td:first-child span")[1]?.textContent ?? "",
+    );
+    const procurementIndex = names.indexOf("Multi-Purpose Building");
+    expect(procurementIndex).toBe(names.length - 1);
+    expect(names[0]).toBe("Gov JJ Linao Road Widening");
+    expect(names[1]).toBe("Road Safety Lighting");
+    expect(names[2]).toBe("Umagol River Flood Mitigation");
+  });
 });
 
 describe("ServiceFaqAccordion", () => {

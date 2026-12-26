@@ -73,10 +73,7 @@ const linkButtonClass =
     </nav>
 
     <header class="mt-4 border-b border-border pb-6">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-        {tChrome(lang, "nav.legislative")}
-      </p>
-      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+      <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {tChrome(lang, "legislative.resolutionFrameworkTitle")}
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -103,7 +100,7 @@ const linkButtonClass =
         </h2>
         <a
           href={localizePath("/legislative", lang)}
-          class="rounded-[var(--radius-control)] font-mono text-[11px] uppercase tracking-[0.08em] text-accent underline-offset-2 hover:underline"
+          class="rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-[0.06em] text-accent underline-offset-2 hover:underline"
         >
           {tChrome(lang, "legislative.backToLegislative")}
         </a>

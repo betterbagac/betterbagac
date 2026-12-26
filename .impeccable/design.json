@@ -1,123 +1,127 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-08T00:00:00.000Z",
-  "title": "Design System: BetterBagac",
+  "generatedAt": "2026-12-27T04:00:00+08:00",
+  "title": "Design System: BetterBagac — Plaza & Baldosa",
   "extensions": {
     "colorMeta": {
-      "bataan-deep": {
-        "role": "primary",
-        "displayName": "Bataan Deep",
-        "canonical": "#0032a0",
-        "tonalRamp": ["#0a1c42", "#0c307e", "#0032a0", "#0654fe", "#4c81f6", "#8cacf3", "#bdcef5", "#eaeffb"]
+      "lime-plaster": {
+        "role": "neutral",
+        "displayName": "Lime Plaster",
+        "canonical": "#F6F1E7",
+        "tonalRamp": ["#2d251c", "#4d4133", "#73634f", "#9c8971", "#c2b29b", "#dfd3c1", "#efe6d8", "#f6f1e7"]
       },
-      "bataan-deep-press": {
-        "role": "primary",
-        "displayName": "Bataan Deep Press",
-        "canonical": "#002170",
-        "tonalRamp": ["#081536", "#001a54", "#002170", "#0a4fb8", "#4c81f6", "#8cacf3", "#bdcef5", "#eaeffb"]
+      "piedra-stone": {
+        "role": "neutral",
+        "displayName": "Piedra Stone",
+        "canonical": "#EAE0CE",
+        "tonalRamp": ["#2b2217", "#4b3c29", "#6f5b40", "#957d5d", "#b9a384", "#d3c2a8", "#e2d5be", "#eae0ce"]
       },
-      "deep-channel": {
-        "role": "primary",
-        "displayName": "Deep Channel",
-        "canonical": "#003D82",
-        "tonalRamp": ["#0a2542", "#0c417e", "#003d82", "#067afe", "#4c9bf6", "#8cbcf3", "#bdd7f5", "#eaf2fb"]
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#FCF9F2",
+        "tonalRamp": ["#302920", "#524739", "#786956", "#a08f79", "#c5b7a3", "#e2d8c9", "#f2ece0", "#fcf9f2"]
       },
-      "marker-amber": {
+      "narra": {
+        "role": "neutral",
+        "displayName": "Narra",
+        "canonical": "#2B1D14",
+        "tonalRamp": ["#19100b", "#2b1d14", "#432e21", "#614432", "#83624d", "#a98a76", "#cfb8a9", "#efe4dc"]
+      },
+      "stone-muted": {
+        "role": "neutral",
+        "displayName": "Stone Muted",
+        "canonical": "#5E4B3C",
+        "tonalRamp": ["#221a14", "#3b2e24", "#5e4b3c", "#7d6654", "#9f8875", "#c0ae9f", "#ddd2c8", "#f3eee9"]
+      },
+      "stone-rule": {
+        "role": "neutral",
+        "displayName": "Stone Rule",
+        "canonical": "#D6C6AC",
+        "tonalRamp": ["#2c2419", "#4c3f2c", "#705d43", "#957e5d", "#b7a283", "#d6c6ac", "#e7dcc9", "#f5f0e7"]
+      },
+      "baldosa-terracotta": {
+        "role": "primary",
+        "displayName": "Baldosa Terracotta",
+        "canonical": "#9A3D24",
+        "tonalRamp": ["#351209", "#5c2213", "#7a2e1a", "#9a3d24", "#b9573b", "#d48169", "#e8b4a5", "#f7e4de"]
+      },
+      "baldosa-press": {
+        "role": "primary",
+        "displayName": "Baldosa Press",
+        "canonical": "#7A2E1A",
+        "tonalRamp": ["#2c0e06", "#4f1c0f", "#7a2e1a", "#9c4028", "#bc6047", "#d68d79", "#e9bdb0", "#f8e8e3"]
+      },
+      "aged-brass": {
         "role": "secondary",
-        "displayName": "Marker Amber",
-        "canonical": "#F77F00",
-        "tonalRamp": ["#42270a", "#7e460c", "#be6608", "#f77f00", "#f6a34c", "#f3c18c", "#f5dabd", "#fbf2ea"]
+        "displayName": "Aged Brass",
+        "canonical": "#B08D4F",
+        "tonalRamp": ["#2f2412", "#513f20", "#765d30", "#98783f", "#b08d4f", "#c9ac78", "#e0cea8", "#f4ecd9"]
       },
-      "marker-amber-ink": {
-        "role": "secondary",
-        "displayName": "Marker Amber Ink",
-        "canonical": "#9A4E00",
-        "tonalRamp": ["#3d2407", "#6b3505", "#9a4e00", "#c26305", "#e08a36", "#eeb489", "#f5d9bd", "#fbf2ea"]
-      },
-      "verified-green": {
+      "herb-verified": {
         "role": "tertiary",
-        "displayName": "Verified Green",
-        "canonical": "#0A7C5E",
-        "tonalRamp": ["#0e3e32", "#0b5a45", "#0a7c5e", "#0f9e78", "#3fb896", "#7fd2b8", "#bde7d8", "#e9f7f2"]
+        "displayName": "Herb Verified",
+        "canonical": "#1F5E48",
+        "tonalRamp": ["#0a231b", "#133d2f", "#1f5e48", "#2d7e62", "#4ca082", "#7dc0a8", "#b5ddd0", "#e6f4ef"]
       },
-      "alert-red": {
+      "toasted-ochre": {
         "role": "tertiary",
-        "displayName": "Alert Red",
-        "canonical": "#D62828",
-        "tonalRamp": ["#391313", "#6c1e1e", "#a22525", "#d62828", "#db6666", "#e39c9c", "#ecc6c6", "#f8eded"]
+        "displayName": "Toasted Ochre",
+        "canonical": "#8A4610",
+        "tonalRamp": ["#2e1503", "#522808", "#8a4610", "#b06020", "#cf8244", "#e3aa7a", "#f1d0b4", "#faefe6"]
       },
-      "reference-blue": {
+      "alert-vermilion": {
         "role": "tertiary",
-        "displayName": "Reference Blue",
-        "canonical": "#0B5C8F",
-        "tonalRamp": ["#0e2c3e", "#145075", "#0b5c8f", "#189aec", "#58b1e9", "#93c9eb", "#c1def1", "#ebf4f9"]
-      },
-      "reading-white": {
-        "role": "neutral",
-        "displayName": "Reading White",
-        "canonical": "#FFFFFF",
-        "tonalRamp": ["#1a1a1a", "#3d3d3d", "#6b6b6b", "#9c9c9c", "#c4c4c4", "#dedede", "#f0f0f0", "#ffffff"]
-      },
-      "cool-paper": {
-        "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#F8F9FA",
-        "tonalRamp": ["#22262b", "#3b454e", "#546373", "#6d8297", "#92a1af", "#b7bfc8", "#d9dde0", "#f8f9fa"]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1A1A1A",
-        "tonalRamp": ["#1a1a1a", "#333333", "#4d4d4d", "#6e6e6e", "#949494", "#b8b8b8", "#d6d6d6", "#f2f2f2"]
-      },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Ink Muted",
-        "canonical": "#666666",
-        "tonalRamp": ["#262626", "#454545", "#666666", "#828282", "#a1a1a1", "#bfbfbf", "#d9d9d9", "#f2f2f2"]
-      },
-      "night-watch": {
-        "role": "neutral",
-        "displayName": "Night Watch",
-        "canonical": "#00184D",
-        "tonalRamp": ["#061027", "#001333", "#00184d", "#0a3f9e", "#4c81f6", "#8cacf3", "#bdcef5", "#eaeffb"]
-      },
-      "slate-footer": {
-        "role": "neutral",
-        "displayName": "Slate Footer",
-        "canonical": "#1A1A1A",
-        "tonalRamp": ["#0d0d0d", "#1a1a1a", "#2e2e2e", "#454545", "#666666", "#8c8c8c", "#b8b8b8", "#e0e0e0"]
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#E5E7EB",
-        "tonalRamp": ["#20242a", "#3b4149", "#5b636d", "#7d858f", "#a3aab2", "#c6cbd1", "#e5e7eb", "#f6f7f8"]
+        "displayName": "Alert Vermilion",
+        "canonical": "#B82924",
+        "tonalRamp": ["#3b0b09", "#691512", "#941f1b", "#b82924", "#d44d48", "#e5827e", "#f2b8b5", "#fbe6e5"]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero and page headlines only." },
-      "headline": { "displayName": "Headline", "purpose": "Section and page-header titles." },
-      "title": { "displayName": "Title", "purpose": "Card and subsection titles." },
-      "body": { "displayName": "Body", "purpose": "All reading copy, capped near 70ch." },
-      "label": { "displayName": "Label", "purpose": "Badges, table headers, stat captions." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage hero and major page titles (Newsreader Variable, balanced line wrap, -0.01em tracking)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and card group titles (Newsreader Variable)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and subsection headings (Newsreader Variable)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading paragraphs, UI copy, navigation, and tabular data (IBM Plex Sans)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Functional 12px badges, controls, and table headers (IBM Plex Sans)."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Record IDs, contract IDs, fiscal years, dates, and provenance stamps (IBM Plex Mono, >=12px)."
+      }
     },
     "shadows": [
-      { "name": "hairline-rest", "value": "0 2px 4px rgba(0, 0, 0, 0.05)", "purpose": "Sticky header only." },
-      { "name": "panel-rest", "value": "0 4px 8px rgba(0, 0, 0, 0.1)", "purpose": "Dropdown menus and overlays." },
-      { "name": "card-lift", "value": "0 4px 16px rgba(0, 50, 160, 0.1)", "purpose": "Hover on a clickable card, paired with a 2-4px translate." },
-      { "name": "focus-ring", "value": "0 0 0 3px rgba(0, 50, 160, 0.1)", "purpose": "Inset focus on inputs alongside a Bataan Deep border." }
+      {
+        "name": "overlay",
+        "value": "0 10px 28px -6px rgba(43, 29, 20, 0.16), 0 4px 10px -4px rgba(43, 29, 20, 0.08)",
+        "purpose": "Restrained detachment shadow reserved strictly for floating overlays (popovers, dialogs, dropdown menus). Resting content cards have zero shadow."
+      }
     ],
     "motion": [
-      { "name": "ease-standard", "value": "ease", "purpose": "Default 0.2s state transition for color, border, shadow." },
-      { "name": "ease-lift", "value": "ease", "purpose": "0.2s transform + shadow on card hover." },
-      { "name": "duration-focus", "value": "0.2s", "purpose": "Language switch and link hover." }
+      {
+        "name": "transition-fast",
+        "value": "150ms cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Crisp color and hairline border transitions on hover and focus; no scroll-hiding reveals or parallax."
+      }
     ],
     "breakpoints": [
-      { "name": "mobile", "value": "575px" },
-      { "name": "tablet", "value": "768px" },
-      { "name": "sidebar-collapse", "value": "991px" },
-      { "name": "container", "value": "1200px" }
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "1152px" }
     ]
   },
   "components": [
@@ -125,101 +129,100 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The single main action on a view; filled Bataan Deep.",
-      "html": "<button class=\"ds-btn-primary\">View all services</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border: 2px solid transparent; border-radius: 4px; background-color: #0032a0; color: #ffffff; font-family: Inter, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 50, 160, 0.2); transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; } .ds-btn-primary:hover { background-color: #002170; box-shadow: 0 4px 12px rgba(0, 50, 160, 0.3); transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid #0032a0; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }"
+      "description": "Primary Baldosa Terracotta action control for key civic actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Browse services</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: var(--radius-control, 2px); border: 1px solid var(--accent, #9A3D24); background: var(--accent, #9A3D24); color: var(--bg-surface, #FCF9F2); font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-primary:hover { background: var(--accent-hover, #7A2E1A); border-color: var(--accent-hover, #7A2E1A); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #9A3D24); outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "The paired action next to a primary; outlined on reading white.",
-      "html": "<button class=\"ds-btn-secondary\">Contact the LGU</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border: 2px solid rgba(0, 50, 160, 0.2); border-radius: 4px; background-color: #ffffff; color: #0032a0; font-family: Inter, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-secondary:hover { background-color: rgba(0, 50, 160, 0.04); border-color: #0032a0; } .ds-btn-secondary:focus-visible { outline: 2px solid #0032a0; outline-offset: 2px; }"
+      "refersTo": "button-primary",
+      "description": "Hairline-bordered Warm Paper secondary button that shifts border and ink to Terracotta on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Copy citation</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 8px 14px; border-radius: var(--radius-control, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-surface, #FCF9F2); color: var(--ink, #2B1D14); font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-size: 13px; font-weight: 500; cursor: pointer; transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease; } .ds-btn-outline:hover { border-color: var(--accent, #9A3D24); color: var(--accent, #9A3D24); background: var(--bg-ground, #F6F1E7); } .ds-btn-outline:focus-visible { outline: 2px solid var(--accent, #9A3D24); outline-offset: 2px; }"
     },
     {
-      "name": "Search Field",
+      "name": "Errand Counter Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Service search on white paper; focus replaces the default outline with a blue ring.",
-      "html": "<input class=\"ds-input-search\" type=\"search\" placeholder=\"hal., sertipiko ng kapanganakan\" aria-label=\"Search services\" />",
-      "css": ".ds-input-search { width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 4px; background-color: #ffffff; color: #1a1a1a; font-family: Inter, sans-serif; font-size: 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-input-search::placeholder { color: #666666; } .ds-input-search:hover { border-color: #c6cbd1; } .ds-input-search:focus { outline: none; border-color: #0032a0; box-shadow: 0 0 0 3px rgba(0, 50, 160, 0.1); } .ds-input-search:disabled { background-color: #f8f9fa; color: #666666; cursor: not-allowed; }"
+      "description": "Inline typeable homepage search combobox field inside the Capiz lattice SearchFrame.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"text\" class=\"ds-input\" placeholder=\"Search birth certificate, amilyar, business permit…\" /><kbd class=\"ds-kbd\">/</kbd></div>",
+      "css": ".ds-search-wrap { position: relative; display: flex; align-items: center; width: 100%; max-width: 440px; } .ds-search-icon { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--ink-muted, #5E4B3C); pointer-events: none; } .ds-input { width: 100%; min-height: 44px; padding: 10px 40px 10px 36px; border-radius: var(--radius-control, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-surface, #FCF9F2); color: var(--ink, #2B1D14); font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-size: 14px; caret-color: var(--accent, #9A3D24); transition: border-color 150ms ease; } .ds-input::placeholder { color: var(--ink-muted, #5E4B3C); } .ds-input:focus { outline: 2px solid var(--accent, #9A3D24); outline-offset: 1px; border-color: var(--accent, #9A3D24); } .ds-kbd { position: absolute; right: 10px; padding: 2px 6px; border-radius: var(--radius-stamp, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-band, #EAE0CE); color: var(--ink-muted, #5E4B3C); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 12px; }"
     },
     {
-      "name": "Service Card",
+      "name": "CivicFact Provenance Pill",
+      "kind": "chip",
+      "refersTo": "civic-fact-stamp",
+      "description": "Concise 12px monospace provenance stamp that opens the shared shadow-detached CivicFactPopover on click, Enter/Space, or hover.",
+      "html": "<button type=\"button\" class=\"ds-civic-pill\"><span class=\"ds-dot-ok\" aria-hidden=\"true\"></span><span>BLGF · 2026-11-09</span></button>",
+      "css": ".ds-civic-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: var(--radius-stamp, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-band, #EAE0CE); color: var(--ink-muted, #5E4B3C); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; line-height: 1.25; cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-civic-pill:hover { border-color: var(--accent, #9A3D24); color: var(--accent, #9A3D24); } .ds-civic-pill:focus-visible { outline: 2px solid var(--accent, #9A3D24); outline-offset: 2px; } .ds-dot-ok { width: 6px; height: 6px; border-radius: 50%; background: var(--status-ok, #1F5E48); flex-shrink: 0; }"
+    },
+    {
+      "name": "Civic Ledger Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "A clickable destination card: hairline at rest, Bataan Deep border and lift on hover.",
-      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-icon\">&#9679;</span><span class=\"ds-card-title\">Pay your taxes</span><span class=\"ds-card-text\">Real property and business taxes</span></a>",
-      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 6px; background-color: #ffffff; color: #1a1a1a; font-family: Inter, sans-serif; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; } .ds-card:hover { border-color: #0032a0; box-shadow: 0 4px 16px rgba(0, 50, 160, 0.1); transform: translateY(-2px); } .ds-card:focus-visible { outline: 2px solid #0032a0; outline-offset: 2px; } .ds-card-icon { color: #0032a0; font-size: 1.25rem; } .ds-card-title { font-size: 1.125rem; font-weight: 600; } .ds-card-text { color: #666666; font-size: 0.875rem; line-height: 1.6; }"
+      "description": "Flat-at-rest Warm Paper container with 1px Stone Rule border, serif heading, and aligned tabular-nums figure rows.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Civic Ledger</h2><div class=\"ds-ledger-row\"><div><div class=\"ds-ledger-label\">FY 2024 Revenue</div><span class=\"ds-ledger-stamp\">BLGF · 2026-11-09</span></div><div class=\"ds-ledger-value\">₱237.8M</div></div></section>",
+      "css": ".ds-card { max-width: 380px; padding: 20px; border-radius: var(--radius-container, 3px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-surface, #FCF9F2); color: var(--ink, #2B1D14); } .ds-card-title { margin: 0 0 12px; font-family: var(--font-display, 'Newsreader Variable', Georgia, serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink, #2B1D14); } .ds-ledger-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 12px; border-top: 1px solid var(--border, #D6C6AC); } .ds-ledger-label { font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-size: 14px; color: var(--ink-muted, #5E4B3C); } .ds-ledger-stamp { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: var(--radius-stamp, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-band, #EAE0CE); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 12px; color: var(--ink-muted, #5E4B3C); } .ds-ledger-value { font-family: var(--font-body, 'IBM Plex Sans', sans-serif); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink, #2B1D14); }"
     },
     {
-      "name": "Status Badge",
-      "kind": "chip",
-      "refersTo": "badge",
-      "description": "Verified / in-progress / informational marker; tint plus ink of the same hue.",
-      "html": "<span class=\"ds-badge ds-badge--verified\">Verified</span>",
-      "css": ".ds-badge { display: inline-block; padding: 4px 8px; border-radius: 2px; font-family: Inter, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; } .ds-badge--verified { background-color: #e6f4ea; color: #0a7c5e; } .ds-badge:hover { filter: brightness(0.97); }"
-    },
-    {
-      "name": "Hotline Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "A destination inside the emergency hotline bar; translucent white on alert red.",
-      "html": "<a class=\"ds-chip-hotline\" href=\"tel:911\">Emergency: 911</a>",
-      "css": ".ds-chip-hotline { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 2px; background-color: rgba(255, 255, 255, 0.15); color: #ffffff; font-family: Inter, sans-serif; font-size: 0.8125rem; text-decoration: none; transition: background-color 0.2s ease; } .ds-chip-hotline:hover { background-color: rgba(255, 255, 255, 0.3); } .ds-chip-hotline:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
-    },
-    {
-      "name": "Site Header Link",
+      "name": "Header Navigation & Cornice",
       "kind": "nav",
       "refersTo": "card",
-      "description": "Primary navigation link; hover and current section both resolve to Bataan Deep.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Services</a><a class=\"ds-nav-link\" href=\"#\">Government</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 24px; font-family: Inter, sans-serif; } .ds-nav-link { color: #1a1a1a; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: color 0.2s ease; } .ds-nav-link:hover, .ds-nav-link--active { color: #0032a0; } .ds-nav-link:focus-visible { outline: 2px solid #0032a0; outline-offset: 3px; }"
-    },
-    {
-      "name": "Data Table Header",
-      "kind": "custom",
-      "refersTo": "card",
-      "description": "Column labels for contract and budget tables; Bataan Deep ground, tabular figures in cells.",
-      "html": "<table class=\"ds-table\"><thead><tr><th>Contract</th><th>Amount</th></tr></thead><tbody><tr><td>Road concreting</td><td class=\"ds-table-num\">&#8369;4,250,000.00</td></tr></tbody></table>",
-      "css": ".ds-table { width: 100%; border-collapse: collapse; background-color: #ffffff; font-family: Inter, sans-serif; font-size: 0.9375rem; } .ds-table th { padding: 16px; background-color: #0032a0; color: #ffffff; font-weight: 600; text-align: left; } .ds-table td { padding: 16px; border-bottom: 1px solid #f8f9fa; color: #1a1a1a; } .ds-table tbody tr:hover { background-color: #f8f9fa; } .ds-table-num { font-variant-numeric: tabular-nums; text-align: right; }"
+      "description": "Sticky Lime Plaster header with active Piedra Stone tab, bilingual EN|FIL toggle, and 4px Baldosa Terracotta/Aged Brass cornice.",
+      "html": "<div class=\"ds-header-wrap\"><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link ds-nav-active\" aria-current=\"page\">Services</a><a href=\"#\" class=\"ds-nav-link\">Government</a><a href=\"#\" class=\"ds-nav-link\">Budget</a><span class=\"ds-lang\"><a href=\"#\" class=\"ds-lang-active\">EN</a><span class=\"ds-sep\">|</span><a href=\"#\" class=\"ds-lang-link\">FIL</a></span></nav><div class=\"ds-cornice\" aria-hidden=\"true\"></div></div>",
+      "css": ".ds-header-wrap { border: 1px solid var(--border, #D6C6AC); background: var(--bg-ground, #F6F1E7); } .ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 16px; font-family: var(--font-body, 'IBM Plex Sans', sans-serif); } .ds-nav-link { padding: 8px 10px; border-radius: var(--radius-control, 2px); font-size: 14px; font-weight: 500; color: var(--ink-muted, #5E4B3C); text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-link:hover { background: var(--bg-band, #EAE0CE); color: var(--ink, #2B1D14); } .ds-nav-active { background: var(--bg-band, #EAE0CE); color: var(--accent, #9A3D24); } .ds-lang { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: var(--radius-control, 2px); border: 1px solid var(--border, #D6C6AC); background: var(--bg-surface, #FCF9F2); font-size: 12px; font-weight: 600; } .ds-lang-active { color: var(--accent, #9A3D24); text-decoration: underline; text-underline-offset: 0.2em; } .ds-lang-link { color: var(--ink-muted, #5E4B3C); text-decoration: none; } .ds-sep { color: var(--border, #D6C6AC); } .ds-cornice { height: 4px; background-color: var(--accent, #9A3D24); background-image: repeating-linear-gradient(to right, transparent 0 13px, var(--accent-brass, #B08D4F) 13px 14px); }"
     }
   ],
   "narrative": {
-    "northStar": "The Municipal Reading Room",
-    "overview": "BetterBagac is a reading room, not a storefront. The system treats every page as a counter where a resident can sit down with one thing — a service, a contract row, an ordinance, a figure — and leave knowing where it came from. Bataan Deep carries the room's serious half: headers, links, table heads, the band behind the hero. Cool Paper and Reading White carry the other half: the quiet, high-legibility surfaces a person actually reads in, dense enough to hold a 118-row table without turning into a dashboard.\n\nThe voice is plain and neighborly. Type is one family at honest sizes, never decoratively scaled; spacing is tight within a group and generous between them, so a section reads as a paragraph rather than a card grid. Marker Amber is used the way a librarian uses a highlighter: a small mark that points at one thing, never a surface, never a paragraph. Nothing is glossy, nothing floats, and nothing is animated for its own sake.\n\nBilingualism is a visual constraint, not a feature: Filipino strings run longer than English ones, so components are sized for the longer language first, and no headline, chip, or button may depend on English word lengths.",
+    "northStar": "Las Casas Heritage Civic Reading Room.",
+    "overview": "BetterBagac is a reading room, not a storefront and not a resort brochure. The system borrows the material calm of Bagac's Las Casas Filipinas de Acuzar heritage streetscape — lime plaster walls, piedra stone banding, terracotta floor tiles, Narra timber, and capiz-shell window patterns — and lowers it into a quiet civic desk where a resident can sit with one service, one contract row, one ordinance, or one figure and leave knowing where it came from. Bagac's local Lumbak + Tagak (twin coastal hills and white herons) and Bakaw mangrove folklore are used as restrained engraved motifs, never as spectacle.\n\nThe palette and typography are declared once in src/site/theme.css, mapped into Tailwind CSS v4 through @theme inline in src/styles/global.css, and bound to the local shadcn/ui tokens used inside interactive islands. src/core/ consumes only semantic variables and never contains Bagac copy or hex literals; the Plaza & Baldosa expressions live in src/site/. The voice is plain and neighborly. Bilingualism is a visual constraint: Filipino strings run longer than English, so components are sized for the longer language first, and no headline, chip, or button depends on English word lengths.",
     "keyCharacteristics": [
-      "One blue family (deep navy to channel blue) for structure, one amber mark for attention.",
-      "Flat at rest: hairline borders and tonal paper instead of resting shadows.",
-      "Three corner steps only — container, control, chip — plus true circles.",
-      "One type family in five roles; hierarchy from weight and size, never a second face.",
+      "Warm lime-plaster ground with alternating Piedra Stone and Warm Paper surfaces.",
+      "Baldosa Terracotta as the single active accent; Aged Brass as decorative trim only.",
+      "Three type families with strict jobs: Newsreader (headings), IBM Plex Sans (body/UI), IBM Plex Mono (IDs, fiscal years, dates, provenance stamps).",
+      "Architectural precision at 3px / 2px corners plus true 50% circles; zero resting shadows on content cards.",
+      "Minimal engraved motifs from src/site/motifs/: 4px terracotta cornice, Capiz search frame, geometric Baldosa divider, and the OriginCard folklore marginalia.",
       "Every surface legible at 4.5:1 for text, before any aesthetic question is asked."
     ],
     "rules": [
-      { "name": "The Marker Rule", "body": "Amber is a mark, not a surface. It may cover at most a small element on a screen — a badge, a rail, a single icon — and never a card, band, or paragraph. If amber has to carry a word, the word is set in Marker Amber Ink.", "section": "colors" },
-      { "name": "The Two-Temperature Rule", "body": "Structure is always cool blue; attention is always warm amber. Status greens and reds exist, but they describe a record's state, never the brand's mood.", "section": "colors" },
-      { "name": "The Single Voice Rule", "body": "One family carries every role, in both languages. A second face — a serif for headings, a mono for numbers — is out of scope for this system; if hierarchy is not reading clearly, fix the size and weight steps.", "section": "typography" },
-      { "name": "The Honest Figure Rule", "body": "Numbers that a resident may compare (fees, populations, contract amounts, dates) are set in tabular figures and never letter-spaced.", "section": "typography" },
-      { "name": "The Flat-at-Rest Rule", "body": "A surface at rest has a border, not a shadow. If depth is needed without interaction, use a Cool Paper fill or a 1px Hairline — never a resting drop shadow.", "section": "elevation" },
-      { "name": "The One Lift Rule", "body": "Hover may raise a card by 2–4px and deepen its shadow; nothing else moves. No parallax, no scale, no shadow that appears on content the pointer is not over.", "section": "elevation" },
-      { "name": "The Three-Step Rule", "body": "6 container, 4 control, 2 chip, plus true circles. If a value is not on this list, it is a defect, not a variation.", "section": "shapes" },
-      { "name": "The No-Stripe Rule", "body": "A colored left or right border above 1px never stands in for state or category. Use the fill, the border color, or the icon.", "section": "shapes" }
+      {
+        "name": "The Single Accent Rule",
+        "body": "Baldosa Terracotta is the only active brand accent. Aged Brass is trim and motif stroke only; status colors describe a record's state, never the brand's mood. Never scatter raw hex values in components — consume the semantic variables.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-at-Rest Rule",
+        "body": "Content cards, tables, and panels rest flat on Warm Paper with a 1px Stone Rule border. Depth comes from Lime Plaster / Piedra Stone banding and 2px Narra rule dividers, not resting shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three-Face Rule",
+        "body": "Newsreader for headings, IBM Plex Sans for reading and UI, IBM Plex Mono for identifiers/dates/stamps. No other typeface is introduced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Figure Rule",
+        "body": "Every comparable number (fees, populations, contract amounts, dates) is set in tabular figures and paired with its source or provenance stamp.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Step Rule",
+        "body": "Corners stay on three steps (3px containers, 2px controls/stamps, 50% circles only for true round objects). Colored side stripes above 1px never stand in for category or state except the specified OriginCard 4px terracotta rule and the 4px header cornice.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do keep one structural blue family and let Cool Paper bands create separation.",
-      "Do keep every corner on the 6 / 4 / 2 scale, with 50% only for true circles.",
-      "Do size components for the longer Filipino string, then check English.",
-      "Do give every figure a visible source and a date near it; the type system supports annotation, so use it.",
-      "Do keep text at 4.5:1 and placeholder text at 4.5:1 — placeholders are text."
+      "Do use Plaza & Baldosa semantic variables from src/site/theme.css and never raw hex literals in src/core/.",
+      "Do keep Newsreader for headings, IBM Plex Sans for body/UI with tabular-nums on figures, and IBM Plex Mono (>=12px) for IDs, dates, and provenance stamps.",
+      "Do attach a concise CivicFact provenance stamp to every verifiable civic figure and keep floating overlays shadow-detached and scrollable.",
+      "Do size controls and bilingual EN/FIL layouts for longer Filipino copy and >=44px mobile touch targets where feasible."
     ],
     "donts": [
-      "Don't use Marker Amber as a surface, a band, or body text.",
-      "Don't add a colored side stripe (border-left/right above 1px) to a card, list item, or alert.",
-      "Don't put a resting drop shadow on a card, and don't make the shadow neutral grey when it does appear — tint it with Bataan Deep.",
-      "Don't introduce gradient text, glass panels, or blur as decoration; the hero gradient is a two-stop structural blue band and nothing else.",
-      "Don't build a second typeface or use monospace as a \"technical\" costume — tabular figures handle numbers.",
-      "Don't stack cards inside cards; a card in a Cool Paper section is the deepest container."
+      "Don't stack uppercase eyebrow/kicker labels above h1/h2 headings or add border-l-4 side stripes in src/core/.",
+      "Don't render functional UI text below 12px (text-xs) or use raw Unicode glyphs where lucide-react icons apply.",
+      "Don't gate the homepage errand counter behind a modal dialog or auto-open CivicFactPopover on passive Tab focus.",
+      "Don't invent missing fees, steps, sources, or Filipino translations—show explicit honest partial/unavailable states."
     ]
   }
 }

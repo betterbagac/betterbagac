@@ -8,7 +8,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@core/islands/ui/tabs";
-import { serializeCivicFact } from "@core/lib/civic-fact";
+import { compactSourceName, serializeCivicFact } from "@core/lib/civic-fact";
 import type { DpwhProject, Provenance } from "@core/schemas";
 import * as React from "react";
 
@@ -126,7 +126,7 @@ export function DPWHTable({
       .split(/[^\p{L}\p{N}]+/u)
       .filter((token) => token.length > 0);
 
-    return projects.filter((project) => {
+    const filtered = projects.filter((project) => {
       if (!matchesCategory(project.category, activeTab)) return false;
       if (tokens.length === 0) return true;
       const title =
@@ -144,16 +144,24 @@ export function DPWHTable({
       );
       return tokens.every((token) => haystack.includes(token));
     });
+
+    return [
+      ...filtered.filter((project) => project.cost > 0),
+      ...filtered.filter((project) => project.cost <= 0),
+    ];
   }, [activeTab, projects, query]);
 
   const visibleProjects = filteredProjects.slice(0, visibleCount);
   const hasMore = visibleCount < filteredProjects.length;
   const isPending = provenance.sourceTier === "unverified-legacy";
+  const compactSource = compactSourceName(provenance.sourceName);
   const stampLabel = isPending
     ? tChrome(lang, "civicFact.sourcePending")
     : provenance.retrievedAt
-      ? `${provenance.sourceName} · ${provenance.retrievedAt}`
-      : provenance.sourceName;
+      ? `${compactSource} · ${provenance.retrievedAt}`
+      : compactSource;
+  const notListedLabel = tChrome(lang, "dpwh.notListed");
+  const pendingLabel = tChrome(lang, "dpwh.pending");
   const sourceLabel = `${tChrome(lang, "civicFact.source")}: ${stampLabel}`;
 
   return (
@@ -199,37 +207,37 @@ export function DPWHTable({
                 <tr>
                   <th
                     scope="col"
-                    className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.project")}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.location")}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.contractor")}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-2 text-right font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 text-right font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.cost")}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.status")}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                    className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                   >
                     {tChrome(lang, "dpwh.column.date")}
                   </th>
@@ -258,7 +266,7 @@ export function DPWHTable({
                       className="align-top transition-colors duration-150 hover:bg-band/30"
                     >
                       <td className="px-3 py-3">
-                        <span className="block font-mono text-[11px] text-ink-muted">
+                        <span className="block font-mono text-xs text-ink-muted">
                           {project.id}
                         </span>
                         <span className="mt-0.5 block font-medium leading-snug text-ink">
@@ -266,10 +274,10 @@ export function DPWHTable({
                         </span>
                       </td>
                       <td className="px-3 py-3 text-xs leading-relaxed text-ink-muted">
-                        {project.location ?? "—"}
+                        {project.location ?? notListedLabel}
                       </td>
                       <td className="px-3 py-3 text-xs leading-relaxed text-ink-muted">
-                        {project.contractor ?? "—"}
+                        {project.contractor ?? notListedLabel}
                       </td>
                       <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-ink">
                         <span className="block whitespace-nowrap text-right tabular-nums">
@@ -282,7 +290,7 @@ export function DPWHTable({
                             aria-label={sourceLabel}
                             aria-haspopup="dialog"
                             title={sourceLabel}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-stamp)] border border-border bg-band/70 px-1.5 py-0.5 font-mono text-[10px] leading-tight text-ink-muted transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+                            className="inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-stamp)] border border-border bg-band/70 px-1.5 py-0.5 font-mono text-xs leading-tight text-ink-muted transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
                           >
                             <span
                               aria-hidden="true"
@@ -301,8 +309,8 @@ export function DPWHTable({
                           {statusLabel}
                         </Badge>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3 font-mono text-[11px] text-ink-muted">
-                        {project.date ?? "—"}
+                      <td className="whitespace-nowrap px-3 py-3 font-mono text-xs text-ink-muted">
+                        {project.date ?? pendingLabel}
                       </td>
                     </tr>
                   );

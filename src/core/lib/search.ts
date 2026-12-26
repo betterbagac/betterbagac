@@ -118,6 +118,17 @@ export function buildSearchIndex(
   return entries;
 }
 
+function rankEntries(entries: SearchEntry[]): SearchEntry[] {
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((left, right) => {
+      const partialRank =
+        Number(left.entry.isPartial) - Number(right.entry.isPartial);
+      return partialRank !== 0 ? partialRank : left.index - right.index;
+    })
+    .map(({ entry }) => entry);
+}
+
 export function searchServices(
   index: SearchEntry[],
   query: string,
@@ -129,9 +140,10 @@ export function searchServices(
       ? index.filter((entry) => entry.categoryId === normalizedCategory)
       : index;
   const tokens = tokenizeQuery(query);
-  if (tokens.length === 0) return candidates;
-  return candidates.filter((entry) => {
+  if (tokens.length === 0) return rankEntries(candidates);
+  const matches = candidates.filter((entry) => {
     const haystack = buildHaystack(entry);
     return tokens.every((token) => haystack.includes(token));
   });
+  return rankEntries(matches);
 }

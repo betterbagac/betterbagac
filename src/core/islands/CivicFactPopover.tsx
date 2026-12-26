@@ -1,6 +1,7 @@
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { Badge, type BadgeVariant } from "@core/islands/ui/badge";
 import { Button } from "@core/islands/ui/button";
+import { Input } from "@core/islands/ui/input";
 import {
   Popover,
   PopoverAnchor,
@@ -20,6 +21,7 @@ import {
   formatCitation,
   type RepoRef,
 } from "@core/lib/github";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import * as React from "react";
 
 export interface CivicFactPopoverProps {
@@ -48,6 +50,9 @@ const HOVER_CLOSE_DELAY_MS = 180;
 
 const linkClasses =
   "inline-flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-transparent px-2.5 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
+
+const compactLinkClasses =
+  "inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-transparent px-2 py-1 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
 const tierBadgeVariant: Record<CivicFactPayload["sourceTier"], BadgeVariant> = {
   "primary-official": "verified",
@@ -115,7 +120,6 @@ export function CivicFactPopover({
   const lastTriggerRef = React.useRef<HTMLElement | null>(null);
   const closeTimerRef = React.useRef<number | null>(null);
   const pointerDownTriggerRef = React.useRef<HTMLElement | null>(null);
-  const suppressFocusOpenRef = React.useRef(false);
 
   const cancelScheduledClose = React.useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -234,20 +238,12 @@ export function CivicFactPopover({
     };
 
     const handleFocusIn = (event: FocusEvent) => {
-      if (suppressFocusOpenRef.current) {
-        suppressFocusOpenRef.current = false;
-        return;
-      }
-      const trigger = findTrigger(event.target);
-      if (trigger) {
-        if (pointerDownTriggerRef.current === trigger) return;
-        if (openRef.current && activeRef.current?.trigger === trigger) return;
-        openTrigger(trigger, "focus");
-        return;
-      }
-      if (openRef.current && !isInsidePopover(event.target)) {
-        closePopover();
-      }
+      if (!openRef.current) return;
+      const target = event.target;
+      const activeTrigger = activeRef.current?.trigger ?? null;
+      if (target instanceof Node && activeTrigger?.contains(target)) return;
+      if (isInsidePopover(target)) return;
+      closePopover();
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -271,9 +267,7 @@ export function CivicFactPopover({
         const returnTarget = lastTriggerRef.current;
         closePopover();
         if (returnTarget?.isConnected) {
-          suppressFocusOpenRef.current = true;
           returnTarget.focus();
-          suppressFocusOpenRef.current = false;
         }
         return;
       }
@@ -506,30 +500,62 @@ export function CivicFactPopover({
               </p>
             ) : null}
 
-            {payload.sourceUrl ? (
-              <a
-                href={payload.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(linkClasses, "w-full")}
-                title={payload.sourceUrl}
+            <div className="flex flex-wrap gap-2">
+              {payload.sourceUrl ? (
+                <a
+                  href={payload.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(linkClasses, "flex-1")}
+                  title={payload.sourceUrl}
+                >
+                  <span>{tChrome(lang, "civicFact.verifySource")}</span>
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0"
+                  />
+                  <span className="sr-only">{openInNewTabLabel}</span>
+                </a>
+              ) : null}
+
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1 justify-between"
+                onClick={handleCopyCitation}
               >
-                <span>{tChrome(lang, "civicFact.verifySource")}</span>
-                <span aria-hidden="true">↗</span>
-                <span className="sr-only">{openInNewTabLabel}</span>
-              </a>
+                <span>{copyLabel}</span>
+                {copyStatus === "copied" ? (
+                  <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <Copy aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                )}
+              </Button>
+            </div>
+
+            {copyStatus === "failed" ? (
+              <Input
+                readOnly
+                value={formatCitation(payload)}
+                aria-label={tChrome(lang, "civicFact.copyCitation")}
+                onFocus={(event) => event.currentTarget.select()}
+                className="font-mono text-xs"
+              />
             ) : null}
 
-            <div className="space-y-1.5 border-t border-border pt-3">
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
               <a
                 href={reportIssueUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(linkClasses, "w-full")}
+                className={compactLinkClasses}
                 title={tChrome(lang, "wiki.reportOnGitHub")}
               >
                 <span>{tChrome(lang, "civicFact.reportIssue")}</span>
-                <span aria-hidden="true">↗</span>
+                <ExternalLink
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0"
+                />
                 <span className="sr-only">{openInNewTabLabel}</span>
               </a>
 
@@ -538,11 +564,14 @@ export function CivicFactPopover({
                   href={editUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(linkClasses, "w-full")}
+                  className={compactLinkClasses}
                   title={tChrome(lang, "wiki.editOnGitHub")}
                 >
                   <span>{tChrome(lang, "civicFact.editSource")}</span>
-                  <span aria-hidden="true">↗</span>
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0"
+                  />
                   <span className="sr-only">{openInNewTabLabel}</span>
                 </a>
               ) : null}
@@ -552,26 +581,17 @@ export function CivicFactPopover({
                   href={historyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(linkClasses, "w-full")}
+                  className={compactLinkClasses}
                   title={tChrome(lang, "wiki.viewHistoryOnGitHub")}
                 >
                   <span>{tChrome(lang, "civicFact.viewHistory")}</span>
-                  <span aria-hidden="true">↗</span>
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0"
+                  />
                   <span className="sr-only">{openInNewTabLabel}</span>
                 </a>
               ) : null}
-
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-between"
-                onClick={handleCopyCitation}
-              >
-                <span>{copyLabel}</span>
-                <span aria-hidden="true">
-                  {copyStatus === "copied" ? "✓" : "⧉"}
-                </span>
-              </Button>
             </div>
 
             <div className="space-y-1 border-t border-border pt-3 text-xs">
@@ -591,7 +611,12 @@ export function CivicFactPopover({
             </div>
 
             {payload.filePath ? (
-              <p className="break-all font-mono text-[10px] leading-relaxed text-ink-muted">
+              <p
+                className="truncate font-mono text-xs leading-relaxed text-ink-muted"
+                title={tChrome(lang, "wiki.sourceFile", {
+                  path: payload.filePath,
+                })}
+              >
                 {tChrome(lang, "wiki.sourceFile", {
                   path: payload.filePath,
                 })}

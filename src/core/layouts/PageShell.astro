@@ -64,16 +64,6 @@ const SidebarIsland = SidebarSlot;
   <slot name="header-cornice" />
 
   <main id="main-content" tabindex="-1">
-    {
-      sourceFilePath && (
-        <WikiActionBar
-          lang={lang}
-          filePath={sourceFilePath}
-          pageUrl={pageUrl}
-        />
-      )
-    }
-
     <slot name="before-content" />
 
     {
@@ -112,6 +102,16 @@ const SidebarIsland = SidebarSlot;
     }
 
     <slot name="after-content" />
+
+    {
+      sourceFilePath && (
+        <WikiActionBar
+          lang={lang}
+          filePath={sourceFilePath}
+          pageUrl={pageUrl}
+        />
+      )
+    }
   </main>
 
   <Footer lang={lang} />

@@ -34,7 +34,7 @@ type LiveState =
 
 const FETCH_TIMEOUT_MS = 10_000;
 
-const WEATHER_CONDITIONS: Record<number, string> = {
+const WEATHER_CONDITIONS_EN: Record<number, string> = {
   0: "Clear sky",
   1: "Mainly clear",
   2: "Partly cloudy",
@@ -62,6 +62,41 @@ const WEATHER_CONDITIONS: Record<number, string> = {
   99: "Severe thunderstorm",
 };
 
+const WEATHER_CONDITIONS_FIL: Record<number, string> = {
+  0: "Maaliwalas ang langit",
+  1: "Halos maaliwalas",
+  2: "Bahagyang maulap",
+  3: "Maulap",
+  45: "Mahamog",
+  48: "Mahamog na may yelo",
+  51: "Mahinang ambon",
+  53: "Katamtamang ambon",
+  55: "Malakas na ambon",
+  56: "Mahinang nagyeyelong ambon",
+  57: "Malakas na nagyeyelong ambon",
+  61: "Mahinang ulan",
+  63: "Katamtamang ulan",
+  65: "Malakas na ulan",
+  66: "Nagyeyelong ulan",
+  67: "Malakas na nagyeyelong ulan",
+  71: "Mahinang niyebe",
+  73: "Katamtamang niyebe",
+  75: "Malakas na niyebe",
+  80: "Mahinang pag-ulan",
+  81: "Katamtamang pag-ulan",
+  82: "Malakas na pag-ulan",
+  95: "Unos",
+  96: "Unos na may yelo",
+  99: "Matinding unos",
+};
+
+function weatherConditionLabel(code: number, lang: Lang): string {
+  const conditions =
+    lang === "fil" ? WEATHER_CONDITIONS_FIL : WEATHER_CONDITIONS_EN;
+  if (conditions[code]) return conditions[code];
+  return lang === "fil" ? "Kasalukuyang kondisyon" : "Current conditions";
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -74,7 +109,7 @@ function responseIsOk(response: Response): boolean {
   return true;
 }
 
-function parseWeather(input: unknown): WeatherReading | null {
+function parseWeather(input: unknown, lang: Lang): WeatherReading | null {
   if (!isRecord(input)) return null;
   const current = isRecord(input.current)
     ? input.current
@@ -90,10 +125,10 @@ function parseWeather(input: unknown): WeatherReading | null {
 
   const rawCode = current.weather_code ?? current.weathercode;
   const code = typeof rawCode === "number" ? rawCode : 0;
-  const condition = WEATHER_CONDITIONS[code] ?? "Current conditions";
+  const condition = weatherConditionLabel(code, lang);
   const observedAt =
     typeof current.time === "string" && current.time.trim().length > 0
-      ? current.time
+      ? current.time.replace("T", " ")
       : undefined;
 
   return {
@@ -202,7 +237,7 @@ export function LiveStatusBar({
           exchangeResponse.json() as Promise<unknown>,
         ]);
 
-        const weather = parseWeather(weatherJson);
+        const weather = parseWeather(weatherJson, lang);
         const exchange = parseExchange(exchangeJson, normalizedQuote);
         if (!weather || !exchange) {
           throw new Error("Live data response was not recognized");
@@ -227,7 +262,7 @@ export function LiveStatusBar({
     };
 
     void load();
-  }, [latitude, longitude, normalizedQuote]);
+  }, [lang, latitude, longitude, normalizedQuote]);
 
   React.useEffect(() => {
     startFetch();
@@ -251,7 +286,7 @@ export function LiveStatusBar({
         <h2 className="font-display text-base font-semibold text-ink">
           {tChrome(lang, "live.title")}
         </h2>
-        <span className="font-mono text-[11px] text-ink-muted">
+        <span className="font-mono text-xs text-ink-muted">
           {locationLabel}
         </span>
       </div>
@@ -290,7 +325,7 @@ export function LiveStatusBar({
             className="grid gap-3 sm:grid-cols-2"
           >
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+              <p className="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                 {tChrome(lang, "live.weather")}
               </p>
               <div className="mt-1 flex flex-wrap items-baseline gap-2">
@@ -304,8 +339,8 @@ export function LiveStatusBar({
                 </span>
               </div>
               {state.weather.observedAt ? (
-                <p className="mt-1 font-mono text-[11px] text-ink-muted">
-                  <time dateTime={state.weather.observedAt}>
+                <p className="mt-1 font-mono text-xs text-ink-muted">
+                  <time dateTime={state.weather.observedAt.replace(" ", "T")}>
                     {tChrome(lang, "live.observedAt", {
                       time: state.weather.observedAt,
                     })}
@@ -315,7 +350,7 @@ export function LiveStatusBar({
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+              <p className="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                 {tChrome(lang, "live.currency")}
               </p>
               <p className="mt-1 font-display text-xl font-semibold tabular-nums text-ink">
@@ -324,7 +359,7 @@ export function LiveStatusBar({
                 })}
               </p>
               {state.exchange.publishedAt ? (
-                <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                <p className="mt-1 font-mono text-xs text-ink-muted">
                   <time dateTime={state.exchange.publishedAt}>
                     {tChrome(lang, "live.updatedAt", {
                       time: state.exchange.publishedAt,

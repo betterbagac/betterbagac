@@ -46,10 +46,7 @@ const bodyClass = "mt-2 space-y-3 text-sm leading-relaxed text-ink-muted";
     </nav>
 
     <header class="mt-4 border-b border-border pb-6">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-        {tChrome(lang, "footer.legal")}
-      </p>
-      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+      <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {tChrome(lang, "privacy.title")}
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -61,7 +58,7 @@ const bodyClass = "mt-2 space-y-3 text-sm leading-relaxed text-ink-muted";
       lang === "fil" && (
         <aside
           role="note"
-          class="mt-5 rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band/50 p-4 text-sm leading-relaxed text-ink"
+          class="mt-5 rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 p-4 text-sm leading-relaxed text-ink"
         >
           {tChrome(lang, "legal.englishOnlyNotice")}
         </aside>

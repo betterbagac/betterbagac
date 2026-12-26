@@ -77,7 +77,7 @@ const statPayload = (
 });
 
 const serviceLabelClass =
-  "font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted";
+  "font-mono text-xs uppercase tracking-[0.06em] text-ink-muted";
 ---
 
 <PageShell
@@ -128,13 +128,13 @@ const serviceLabelClass =
       <div class="flex flex-wrap items-center gap-2">
         <a
           href={localizePath(`/services/${resolved.categoryId}`, lang)}
-          class="font-mono text-[11px] uppercase tracking-[0.08em] text-accent underline-offset-2 hover:underline"
+          class="font-mono text-xs uppercase tracking-[0.06em] text-accent underline-offset-2 hover:underline"
         >
           {categoryName}
         </a>
         {
           resolved.isPartial && (
-            <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-warn)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-[var(--status-warn)]">
+            <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-warn)] px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-[var(--status-warn)]">
               {tChrome(lang, "service.partialBadge")}
             </span>
           )
@@ -154,7 +154,7 @@ const serviceLabelClass =
       lang === "fil" && resolved.isTranslationMissing && (
         <aside
           role="note"
-          class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band px-4 py-3 text-sm text-ink"
+          class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 px-4 py-3 text-sm text-ink"
         >
           <p>{tChrome(lang, "service.translationMissing")}</p>
           <a
@@ -175,14 +175,11 @@ const serviceLabelClass =
       resolved.isPartial ? (
         <section
           aria-labelledby="partial-heading"
-          class="mt-6 rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band p-5 sm:p-6"
+          class="mt-6 rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 p-5 sm:p-6"
         >
-          <p class={serviceLabelClass}>
-            {tChrome(lang, "service.partialTitle")}
-          </p>
           <h2
             id="partial-heading"
-            class="mt-1 font-display text-2xl font-semibold text-ink"
+            class="font-display text-2xl font-semibold text-ink"
           >
             {tChrome(lang, "service.partialHeading")}
           </h2>
@@ -306,7 +303,7 @@ const serviceLabelClass =
                           </p>
                         )}
                         {step.isFinal && (
-                          <span class="mt-2 inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-ok)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-[var(--status-ok)]">
+                          <span class="mt-2 inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-ok)] px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-[var(--status-ok)]">
                             {tChrome(lang, "service.finalStep")}
                           </span>
                         )}
@@ -369,10 +366,9 @@ const serviceLabelClass =
             aria-labelledby="office-heading"
             class="h-fit rounded-[var(--radius-container)] border border-border bg-surface p-5"
           >
-            <p class={serviceLabelClass}>{tChrome(lang, "service.office")}</p>
             <h2
               id="office-heading"
-              class="mt-1 font-display text-xl font-semibold text-ink"
+              class="font-display text-xl font-semibold text-ink"
             >
               {resolved.office}
             </h2>

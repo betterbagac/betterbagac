@@ -189,7 +189,27 @@ describe("LiveStatusBar", () => {
     expect(bodyText).toMatch(/Updated|Fetched/i);
     expect(bodyText).not.toContain("29°C");
     expect(bodyText).not.toContain("₱64");
+    expect(bodyText).not.toContain("2026-12-27T09:30");
+    expect(bodyText).toContain("2026-12-27 09:30");
     expect(fetchMock).toHaveBeenCalled();
+  });
+
+  it("renders the Filipino weather condition label when lang is fil", async () => {
+    mockLiveFetch();
+
+    render(
+      <LiveStatusBar
+        lang="fil"
+        latitude={14.5951}
+        longitude={120.3918}
+        locationLabel="Bagac, Bataan"
+        quoteCurrency="PHP"
+      />,
+    );
+
+    expect(await screen.findByText("31°C")).toBeTruthy();
+    expect(screen.getByText("Halos maaliwalas")).toBeTruthy();
+    expect(screen.queryByText("Mainly clear")).toBeNull();
   });
 });
 
@@ -238,6 +258,76 @@ describe("SearchModal", () => {
     ).toBeTruthy();
     expect(
       screen.queryByRole("link", { name: /Real Property Tax Billing/i }),
+    ).toBeNull();
+  });
+
+  it("renders the hero variant inline, filters by category, clears inline, and ranks complete entries ahead of partial stubs", async () => {
+    const user = userEvent.setup();
+    const partialEntry: SearchEntry = {
+      slug: "partial-certificate-stub",
+      categoryId: "certificates",
+      isOnline: false,
+      isPartial: true,
+      hrefEn: "/service-details/partial-certificate-stub",
+      hrefFil: "/fil/service-details/partial-certificate-stub",
+      titleEn: "Partial Certificate Stub",
+      titleFil: "Bahagyang Sertipiko",
+      descEn: "A partial certificate service record.",
+      descFil: "Bahagyang tala ng serbisyo ng sertipiko.",
+      office: "Local Civil Registrar",
+      keywords: ["certificate", "sertipiko", "stub"],
+      categoryNameEn: "Certificates & Vital Records",
+      categoryNameFil: "Mga Sertipiko at Vital Records",
+    };
+    const heroEntries = [partialEntry, ...searchEntries];
+
+    render(
+      <SearchModal
+        lang="en"
+        entries={heroEntries}
+        categories={categories}
+        triggerVariant="hero"
+      />,
+    );
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const input = screen.getByRole("textbox", {
+      name: /Search services/i,
+    });
+    await user.click(input);
+    await user.type(input, "certificate");
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    const resultTitles = screen
+      .getAllByRole("link")
+      .map((link) => link.textContent ?? "");
+    const birthIndex = resultTitles.findIndex((text) =>
+      /Birth Certificate/.test(text),
+    );
+    const partialIndex = resultTitles.findIndex((text) =>
+      /Partial Certificate Stub/.test(text),
+    );
+    expect(birthIndex).toBeGreaterThanOrEqual(0);
+    expect(partialIndex).toBeGreaterThan(birthIndex);
+
+    const clearButton = screen.getByRole("button", {
+      name: /Clear search/i,
+    });
+    await user.click(clearButton);
+    expect((input as HTMLInputElement).value).toBe("");
+    expect(screen.queryByRole("button", { name: /Clear search/i })).toBeNull();
+
+    const categorySelect = screen.getByRole("combobox", {
+      name: /Filter by category/i,
+    });
+    await user.selectOptions(categorySelect, "tax-payments");
+    expect(
+      await screen.findByRole("link", {
+        name: /Real Property Tax Billing/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole("link", { name: /Birth Certificate/i }),
     ).toBeNull();
   });
 

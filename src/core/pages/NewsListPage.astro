@@ -78,10 +78,7 @@ const sourceFilePath =
     </nav>
 
     <header class="mt-4 border-b border-border pb-6">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-        {tChrome(lang, "nav.news")}
-      </p>
-      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+      <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {tChrome(lang, "news.title")}
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -101,14 +98,14 @@ const sourceFilePath =
               <article class="flex h-full flex-col rounded-[var(--radius-container)] border border-border bg-surface p-5">
                 <div class="flex flex-wrap items-center gap-2">
                   {item.category && (
-                    <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
+                    <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-accent">
                       {item.category}
                     </span>
                   )}
                   {item.date && (
                     <time
                       datetime={item.date}
-                      class="font-mono text-[11px] tabular-nums text-ink-muted"
+                      class="font-mono text-xs tabular-nums text-ink-muted"
                     >
                       {item.date}
                     </time>

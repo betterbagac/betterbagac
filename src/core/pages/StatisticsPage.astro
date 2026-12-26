@@ -211,10 +211,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
     </nav>
 
     <header class="mt-4 border-b border-border pb-6">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-        {tChrome(lang, "nav.statistics")}
-      </p>
-      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+      <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {tChrome(lang, "statistics.title")}
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -239,7 +236,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
           <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {financeMetrics.map((metric) => (
               <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                   {metric.label}
                 </dt>
                 <dd class="mt-2">
@@ -268,7 +265,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
           <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {populationFact && (
               <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                   {populationLabel}
                 </dt>
                 <dd class="mt-2">
@@ -282,7 +279,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
             )}
             {barangaysCountFact && (
               <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                   {tChrome(lang, "statistics.barangaysCount")}
                 </dt>
                 <dd class="mt-2">
@@ -296,7 +293,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
             )}
             {areaFact && (
               <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                   {tChrome(lang, "statistics.area")}
                 </dt>
                 <dd class="mt-2">
@@ -310,7 +307,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
             )}
             {incomeClassFact && (
               <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                   {tChrome(lang, "statistics.incomeClass")}
                 </dt>
                 <dd class="mt-2">
@@ -341,19 +338,19 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
                     <tr>
                       <th
                         scope="col"
-                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.povertyYear")}
                       </th>
                       <th
                         scope="col"
-                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.povertyRate")}
                       </th>
                       <th
                         scope="col"
-                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.povertySource")}
                       </th>
@@ -393,7 +390,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
               <dl class="mt-3 grid gap-4 sm:grid-cols-3">
                 {statistics.economy.agriculturalLandKm2 !== undefined && (
                   <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                    <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                       {tChrome(lang, "statistics.economy.agriLand")}
                     </dt>
                     <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
@@ -407,7 +404,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
                 )}
                 {statistics.economy.riceProductionMt !== undefined && (
                   <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                    <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                       {tChrome(lang, "statistics.economy.rice")}
                     </dt>
                     <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
@@ -421,7 +418,7 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
                 )}
                 {statistics.economy.fishCatchMt !== undefined && (
                   <div class="rounded-[var(--radius-container)] border border-border bg-surface p-4">
-                    <dt class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                    <dt class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                       {tChrome(lang, "statistics.economy.fish")}
                     </dt>
                     <dd class="mt-1.5 font-body text-lg font-semibold tabular-nums text-ink">
@@ -457,19 +454,19 @@ const overallScore = cmci?.overall?.scores?.[years.length - 1];
                     <tr>
                       <th
                         scope="col"
-                        class="px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.cmciPillar")}
                       </th>
                       <th
                         scope="col"
-                        class="px-3 py-2 text-right font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 text-right font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.cmciScore")}
                       </th>
                       <th
                         scope="col"
-                        class="px-3 py-2 text-right font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-muted"
+                        class="px-3 py-2 text-right font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted"
                       >
                         {tChrome(lang, "statistics.cmciRank")}
                       </th>

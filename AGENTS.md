@@ -25,8 +25,14 @@ islands; it is our own product, not an official LGU system.
 - Executor: delegate-dsh
 - Model overlay: ~/.dsh/models/deepseek-v4.1-flash.yml
 - Delegate for: implementation plans, non-trivial edits/refactors, test-fix loops, and read-only diff/QA reviews (roles: general implementation, documentation sync, code review)
-- Keep native: planning, architecture, final git diff and build/lint verification, browser/visual inspection, live government-information web research (Gemini/Antigravity search_web and browser subagent), and Impeccable visual/asset agents (.github/agents/impeccable-*.agent.md)
+- Keep native: planning, architecture, final git diff and build/lint verification, browser/visual inspection, live government-information web research (Gemini/Antigravity search_web and browser subagent), and Impeccable visual/critique/document passes (`impeccable` skill and `.github/agents/impeccable-*.agent.md`)
 - Role rule: when delegating a project role (e.g., .agents/agents/<role>.md), instruct the executor to follow that role file directly and not delegate or invoke subagents.
+
+## UI & Design Craft (Impeccable)
+
+- **Default for all UI work.** Before creating or editing any `.astro` page, layout, component, motif, React island, or stylesheet, load the `impeccable` skill (at minimum `reference/craft-floor.md`) alongside `DESIGN.md` and `.agents/skills/astro-plaza-conventions/SKILL.md`.
+- **Executor delegation rule.** Headless `dsh` does not auto-load global Impeccable skills or `.github/hooks/`. Whenever delegating UI edits to `dsh`, instruct it to enforce the **Impeccable Craft Floor** checklist in `.agents/skills/astro-plaza-conventions/SKILL.md` (no eyebrow/kicker labels above headings, no `border-l-4` side stripes outside `OriginCard`, `>=12px` functional UI text, themed browser surfaces, restrained elevation shadows on overlays, `lucide-react` icons over raw Unicode, `>=44px` mobile touch targets, and no modal gate on a primary inline search task).
+- **Verification & sidecar sync.** After major UI changes or milestones, run a native Impeccable `critique`/`polish` pass (including `impeccable detect --json` against changed source and built `dist/` HTML) and keep `DESIGN.md` + `.impeccable/design.json` synchronized via `document`.
 
 ## Government & Civic Information Research Protocol
 

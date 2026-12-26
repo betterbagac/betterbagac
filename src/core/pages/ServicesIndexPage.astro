@@ -76,10 +76,7 @@ const intro = tChrome(lang, "services.intro");
       class="mt-4 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between"
     >
       <div class="min-w-0">
-        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-          {tChrome(lang, "services.eyebrow")}
-        </p>
-        <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+        <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
           {tChrome(lang, "services.title")}
         </h1>
         <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
@@ -130,7 +127,7 @@ const intro = tChrome(lang, "services.intro");
             {tChrome(lang, "services.onlineIntro")}
           </p>
         </div>
-        <span class="rounded-[var(--radius-stamp)] border border-border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+        <span class="rounded-[var(--radius-stamp)] border border-border px-2 py-1 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
           {tChrome(lang, "services.count", {
             count: externalServices.length,
           })}

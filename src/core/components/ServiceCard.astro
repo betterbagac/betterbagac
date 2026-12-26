@@ -19,7 +19,7 @@ const href = isExternal
   : localizePath(`/service-details/${resolved.slug}`, lang);
 
 const badgeBase =
-  "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em]";
+  "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em]";
 const onlineBadgeClass = `${badgeBase} border-accent text-accent`;
 const partialBadgeClass = `${badgeBase} border-[var(--status-warn)] text-[var(--status-warn)]`;
 
@@ -100,7 +100,7 @@ const hasMeta = showOffice || showFee || showTime;
     isExternal && (
       <span
         aria-hidden="true"
-        class="mt-3 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted transition-colors duration-150 group-hover:text-accent"
+        class="mt-3 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted transition-colors duration-150 group-hover:text-accent"
       >
         {tChrome(lang, "service.externalLink")}
         <span>↗</span>

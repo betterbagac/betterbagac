@@ -23,7 +23,7 @@ const resolvedEmptyTitle = emptyTitle ?? tChrome(lang, "legislative.emptyTitle")
 const resolvedEmptyBody = emptyBody ?? tChrome(lang, "legislative.emptyBody");
 
 const badgeBase =
-  "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em]";
+  "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em]";
 
 function payloadFor(item: LegislativeListItem): CivicFactPayload {
   const record = item.record;
@@ -50,7 +50,7 @@ function isOperative(status: string): boolean {
   items.length === 0 ? (
     <section
       aria-label={resolvedEmptyTitle}
-      class="rounded-[var(--radius-container)] border border-border border-l-4 border-l-[var(--status-warn)] bg-band/50 p-5 sm:p-6"
+      class="rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 p-5 sm:p-6"
     >
       <h3 class="font-display text-xl font-semibold text-ink">
         {resolvedEmptyTitle}
@@ -75,16 +75,16 @@ function isOperative(status: string): boolean {
           <li>
             <article class="rounded-[var(--radius-container)] border border-border bg-surface p-5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-accent">
+                <span class="rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-accent">
                   {kindLabel}
                 </span>
                 <span class={statusClass}>{record.status}</span>
-                <span class="font-mono text-[11px] tabular-nums text-ink-muted">
+                <span class="font-mono text-xs tabular-nums text-ink-muted">
                   {record.year}
                 </span>
               </div>
 
-              <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+              <p class="mt-3 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                 {record.number}
               </p>
               <h3 class="mt-1 font-display text-xl font-semibold leading-snug text-ink">

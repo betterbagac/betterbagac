@@ -30,7 +30,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={ref}
         className={cn(
-          "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-[11px] font-medium uppercase leading-none tracking-[0.08em]",
+          "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em]",
           variantClasses[variant],
           className,
         )}

@@ -212,11 +212,42 @@ describe("CivicFactPopover", () => {
     expect(second.innerHTML).not.toContain("fy2024.yaml");
   });
 
-  it("opens from keyboard focus/Enter and desktop hover, and dismisses on outside click", async () => {
+  it("exposes a selectable citation fallback when clipboard copy fails", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: vi
+          .fn()
+          .mockRejectedValue(new Error("Clipboard unavailable")),
+      },
+      configurable: true,
+    });
+    renderWithFacts("en");
+
+    await user.click(screen.getByRole("button", { name: /BLGF/i }));
+    const popover = await screen.findByRole("dialog");
+    await user.click(
+      within(popover).getByRole("button", { name: /Copy citation/i }),
+    );
+
+    const fallback = (await within(popover).findByRole("textbox", {
+      name: /Copy citation/i,
+    })) as HTMLInputElement;
+    expect(fallback.readOnly).toBe(true);
+    expect(fallback.value).toContain("BLGF");
+    expect(fallback.value).toContain("retrieved 2026-11-09");
+    expect(fallback.value).toContain(factA.sourceUrl);
+    expect(within(popover).getByText(/Could not copy citation/i)).toBeTruthy();
+  });
+
+  it("does not open on passive focus, but opens from Enter/Space/click/hover and dismisses on outside click or Escape", async () => {
     renderWithFacts("en");
     const factAButton = screen.getByRole("button", { name: /BLGF/i });
 
     fireEvent.focus(factAButton);
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    fireEvent.keyDown(factAButton, { key: "Enter" });
     expect(await screen.findByRole("dialog")).toBeTruthy();
 
     fireEvent.mouseDown(document.body);
@@ -224,10 +255,18 @@ describe("CivicFactPopover", () => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
 
-    fireEvent.keyDown(factAButton, { key: "Enter" });
+    fireEvent.keyDown(factAButton, { key: " " });
     expect(await screen.findByRole("dialog")).toBeTruthy();
 
     fireEvent.keyDown(document, { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    fireEvent.click(factAButton);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+
+    fireEvent.mouseDown(document.body);
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });

@@ -97,3 +97,31 @@ export function parseCivicFact(
 export function isUnverifiedLegacy(payload: CivicFactPayload): boolean {
   return payload.sourceTier === "unverified-legacy";
 }
+
+const COMPACT_SOURCE_NAME_MAX = 26;
+
+/**
+ * Shortens a source name for the inline provenance stamp without dropping the
+ * retrieval date that follows it. Parenthetical acronyms and leading agency
+ * acronyms win; longer names are trimmed at a word boundary.
+ */
+export function compactSourceName(sourceName: string): string {
+  const trimmed = sourceName.trim().replace(/\s+/g, " ");
+  if (!trimmed) return "";
+
+  const parentheticalAcronym = trimmed.match(/\(([A-Z][A-Z0-9&.-]{1,})\)/);
+  if (parentheticalAcronym) return parentheticalAcronym[1];
+
+  const leadingAcronym = trimmed.match(/^([A-Z]{2,}[A-Z0-9&.-]*)\s+\S/);
+  if (leadingAcronym) return leadingAcronym[1];
+
+  if (trimmed.length <= COMPACT_SOURCE_NAME_MAX) return trimmed;
+
+  const ellipsis = "…";
+  const candidate = trimmed.slice(0, COMPACT_SOURCE_NAME_MAX - ellipsis.length);
+  const lastSpace = candidate.lastIndexOf(" ");
+  const base = (lastSpace > 0 ? candidate.slice(0, lastSpace) : candidate)
+    .replace(/[\s,;:–—-]+$/u, "")
+    .trimEnd();
+  return `${base}${ellipsis}`;
+}

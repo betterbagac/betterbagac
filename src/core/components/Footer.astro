@@ -26,7 +26,7 @@ const headingClass =
   "font-display text-base font-semibold text-[var(--bg-surface)]";
 ---
 
-<footer class="mt-16 border-t border-ink-muted bg-[var(--ink)] text-[var(--bg-surface)]">
+<footer class="mt-0 border-t border-ink-muted bg-[var(--ink)] text-[var(--bg-surface)]">
   <div
     class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4"
   >
@@ -38,16 +38,14 @@ const headingClass =
         {tChrome(lang, "footer.about", { municipality, province })}
       </p>
       <p class="text-sm leading-relaxed text-[var(--bg-surface)]/80">
-        {tChrome(lang, "footer.volunteerInbox", {
-          email: siteConfig.project.volunteerEmail,
-        })}
+        {tChrome(lang, "footer.volunteerInboxLabel")}:
+        <a
+          href={`mailto:${siteConfig.project.volunteerEmail}`}
+          class={linkClass}
+        >
+          {siteConfig.project.volunteerEmail}
+        </a>
       </p>
-      <a
-        href={`mailto:${siteConfig.project.volunteerEmail}`}
-        class={linkClass}
-      >
-        {siteConfig.project.volunteerEmail}
-      </a>
       <p class="text-xs leading-relaxed text-[var(--bg-surface)]/65">
         {tChrome(lang, "footer.noAnalytics")}
       </p>
@@ -129,7 +127,7 @@ const headingClass =
           year: String(year),
         })}
       </p>
-      <p>{tChrome(lang, "site.independentNotice", { municipality, province })}</p>
+      <p>{tChrome(lang, "footer.legalSummary")}</p>
     </div>
   </div>
 </footer>

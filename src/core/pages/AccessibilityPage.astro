@@ -47,23 +47,20 @@ const bodyClass = "mt-2 space-y-3 text-sm leading-relaxed text-ink-muted";
     </nav>
 
     <header class="mt-4 border-b border-border pb-6">
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-        {tChrome(lang, "site.volunteerRun")}
-      </p>
-      <h1 class="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+      <h1 class="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {tChrome(lang, "accessibility.title")}
       </h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-muted">
         {description}
       </p>
-      <p class="mt-3 inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-warn)] px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--status-warn)]">
+      <p class="mt-3 inline-flex items-center rounded-[var(--radius-stamp)] border border-[var(--status-warn)] px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.06em] text-[var(--status-warn)]">
         {tChrome(lang, "accessibility.status")}
       </p>
     </header>
 
     <div class="mt-6 space-y-8">
       <section
-        class="rounded-[var(--radius-container)] border border-border border-l-4 border-l-accent bg-band/50 p-5"
+        class="rounded-[var(--radius-container)] border border-border bg-band/50 p-4"
         aria-labelledby="working-toward-heading"
       >
         <h2 id="working-toward-heading" class="font-display text-xl font-semibold text-ink">

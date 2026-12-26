@@ -95,7 +95,7 @@ export const siteConfig = MunicipalityConfigSchema.parse({
     officeOpen: "8:00 AM - 5:00 PM",
     lunchBreak: "12:00 PM - 1:00 PM",
     address: streetAddress,
-    hallAddress: `Municipal Hall, ${streetAddress.replace(` ${municipality.province} 2107`, "")}`,
+    hallAddress: `Municipal Hall, ${streetAddress}`,
   },
 
   geo: {
