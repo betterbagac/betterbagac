@@ -50,7 +50,6 @@ steps:
     description:
       en: Staff will direct you to the appropriate office.
       fil: Ituturo ka ng kawani sa tamang opisina.
-    isFinal: true
   - title:
       en: Submit Request
       fil: Isumite ang Kahilingan
