@@ -1,43 +1,20 @@
 # Agent instructions
 
-Start with `AGENTS.md` for delegation, government research protocol, non-negotiables,
-verification baseline, and human-review guardrails. Also read `PRODUCT.md` (product purpose and
-evidence), `DESIGN.md` (visual system and tokens), and `ARCHITECTURE.md` (verified routes, data
-flow, i18n, live queries, and dead files) before making changes.
+Start here, then read the linked source documents before making changes:
 
-## Core non-negotiables
+1. [AGENTS.md](../AGENTS.md) — operating rules, government/civic research protocol, commands,
+   and verification baseline.
+2. [.agents/skills/astro-plaza-conventions/SKILL.md](../.agents/skills/astro-plaza-conventions/SKILL.md)
+   — authoritative Astro 5 + Tailwind v4 + Plaza & Baldosa implementation conventions.
+3. [PRODUCT.md](../PRODUCT.md) — product purpose, users, evidence, and principles.
+4. [DESIGN.md](../DESIGN.md) — Plaza & Baldosa palette, typography, geometry, motifs, and
+   component rules.
+5. [ARCHITECTURE.md](../ARCHITECTURE.md) — verified static build, Content Collections, routing,
+   islands, provenance, deployment, and tests.
 
-- **This is our own product.** Upstream (`BetterSolano/bettersolano`, `react-typescript` branch)
-  is dormant since 2026-01-30. Never spend effort syncing from upstream; use it for inspiration
-  only.
-- **`transparency.betterbagac.org` is not this repo.** It is a separate config-only fork of
-  `bettergovph/transparency-portal`. Do not port its code here or merge the two.
-- **Stay independent and honest.** This is a volunteer-run portal, not an official LGU website.
-  Attribute LGU channels to the Municipality; the project inbox is `volunteer@betterbagac.org`.
-- **Style belongs in data, not templates.** Put branding, copy, and tokens in
-  `src/data/site.config.ts`, `public/assets/css/theme.local.css`, `src/data/i18n/`, and
-  `src/data/*.ts(x)`. Keep `src/components/` and `src/app/` generic and replaceable.
-- **Bilingual by default.** Every user-visible string goes through the custom
-  `LanguageContext` and `src/data/i18n/` with English and Filipino values. Known exceptions
-  (English-only legal bodies, `src/app/sitemap/page.tsx`, 29 missing catalog translations, and
-  search indexing) are documented in `AGENTS.md` / `ARCHITECTURE.md`.
-- **Service routes are internal.** `services.json.url` is either `/service-details/<slug>` or,
-  for the 5 Filipizen billing pages, an absolute URL that opens in a new tab. Never add a `.html`
-  path. Never invent steps, fees, office hours, counts, or Filipino legal translations; omit or
-  mark partial instead.
-- **Service catalog drift is real.** `services.json`, `categoriesContent.ts`, and
-  `serviceDetailsContent.ts` are parallel files; see `ARCHITECTURE.md` before editing them.
-
-## Checks before finishing
-
-```sh
-pnpm build
-pnpm lint    # Biome; current baseline is 12 errors and 10 warnings — do not add more
-```
-
-## Conventions
-
-- pnpm only. Node 20+.
-- Biome for lint and format (`pnpm fix` to autofix).
-- Path alias `@/` → `src/`.
-- No test runner or CI workflows exist yet.
+Core reminders: this is an independent volunteer-run portal (not an official LGU site); keep
+`src/core/` municipality-agnostic and put all Bagac identity/content in `src/site/`; source
+code is MIT and civic content/data is CC0 1.0; never fabricate civic facts or Filipino
+translations. Before finishing, run
+`ASTRO_TELEMETRY_DISABLED=1 pnpm build && pnpm test && pnpm lint` (Biome must stay at 0 errors
+and 0 warnings).

@@ -7,7 +7,7 @@ node_modules
 .astro
 .next
 out
-build
+/build
 dist
 
 # Debug

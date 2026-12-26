@@ -18,158 +18,209 @@ Two co-primary audiences, both residents-first:
    following DPWH contracts, the budget, statistics, and legislative records. They arrive
    skeptical and want to trace a figure back to a document or a published source.
 
-Filipino speakers are served throughout; the interface and copy are bilingual, not
-English-first with a translation bolt-on.
+Filipino speakers are served throughout; the interface and copy are bilingual at build time
+(English at `/`, Filipino at `/fil/...`), not English-first with a translation bolt-on.
 
 ## Product Purpose
 
 BetterBagac.org compiles the services, budgets, statistics, and public records of the
-Municipality of Bagac, Bataan into one resident-facing portal.
+Municipality of Bagac, Bataan into one resident-facing, statically built portal.
 
 It exists because that material is scattered across the LGU's own site, national agencies
 (DPWH, PSA, BLGF, DTI-CMCI), and third-party billing portals, and is published for compliance
 rather than for a resident trying to use it.
 
 Success means a resident reaches the right page for their task without calling the hall, and a
-figure on the site can be traced to a named source that says how current it is.
+figure on the site can be traced to a named source that says how current it is — inline, via a
+shared provenance popover, and publicly through `/data-sources`.
 
 ## Positioning
 
 Two claims a neighboring product could not truthfully copy:
 
-- **One index across otherwise separate record sets.** Services, DPWH contract rows,
-  population and competitiveness statistics, and legislative records are findable and
-  comparable in a single place, with the source named for each.
+- **One indexed, traceable civic record.** Services, DPWH contract rows, population and
+  competitiveness statistics, legislative records, and history are findable and comparable in a
+  single place, each carrying an inline `<CivicFact>` provenance stamp and a public
+  `/data-sources` ledger.
 - **Plain language in both languages.** The LGU publishes for compliance; BetterBagac explains
-  the same material so a resident can act on it, in English and Filipino.
+  the same material so a resident can act on it, in English and Filipino, on static pages that
+  ship zero JavaScript on reading routes.
 
 ## Operating Context
 
 - **Two hosts, one brand, two products.** `betterbagac.org` is this portal.
   `transparency.betterbagac.org` is a separate deployment (a config-only fork of
   `bettergovph/transparency-portal`) carrying the FY2027 budget record. They are deliberately
-  not merged; this repo links to the record host rather than absorbing it.
-- **Volunteer-run**, maintained outside LGU employment, on personal time.
-- **Snapshot content.** Data and news are static files in the repo, updated by hand. Anything
-  shown can be stale, so currency must be visible rather than assumed.
+  not merged; this repo links to the record host via a permanent `/transparency` redirect
+  rather than absorbing it.
+- **Volunteer-run**, maintained outside LGU employment, on personal time, at ₱0 hosting cost.
+- **Snapshot content with visible provenance.** Data and news are static files in
+  `src/site/content/` (Astro Content Collections) updated by hand and validated at build time
+  with Zod. Anything shown can be stale, so retrieval dates and source tiers must be visible.
 - **Billing happens elsewhere.** Five business/tax billing services are absolute Filipizen URLs
   that must open in a new tab; the portal never transacts or holds payments.
-- **Local work follows `pnpm dev`** (Next.js on port 3000); `pnpm build` and `pnpm lint` are the
-  gates. `AGENTS.md` holds agent operating rules, `ARCHITECTURE.md` the verified code/runtime
-  architecture, and `PROJECT.md` product decisions and the verified backlog.
+- **Local work follows `pnpm dev`** (Astro on `http://localhost:4321`); `pnpm build`,
+  `pnpm test`, and `pnpm lint` are the gates. `AGENTS.md` holds agent operating rules,
+  `.agents/skills/astro-plaza-conventions/SKILL.md` the implementation conventions,
+  `ARCHITECTURE.md` the verified architecture, and `PROJECT.md` the decisions and backlog.
 
 ## Capabilities and Constraints
 
 **Confirmed capabilities**
 
-- Service directory: 57 catalog entries — 52 internal `/service-details/<slug>` routes
-  (18 matched authored pages plus 34 partial catalog-backed pages rendered via
-  `buildServiceDetail()`; 3 orphaned duplicate slugs exist in `serviceDetailsContent.ts`:
-  `mswdo`, `municipal-civil-registrar`, `municipal-general-services`) plus 5 external
-  Filipizen billing pages.
-- Autocomplete search over municipal services.
-- Budget page: FY 2024 Statement of Receipts and Expenditures (SRE) summary metrics from
-  `src/data/finance.ts` and a category-filterable 118-row DPWH projects table
-  (`src/data/dpwh-projects.json`).
-- Statistics: population trends, barangay distribution, poverty estimates, FY 2024 finance
-  summary, and competitiveness pillar scores. Competitiveness values are currently rendered in
-  page/chart code; `public/data/competitive-index.json` is an unconsumed snapshot.
-- Homepage live widgets: Open-Meteo weather and Frankfurter USD→PHP exchange rate via TanStack
-  Query, plus an OpenStreetMap embed iframe. Static fallbacks (29°C / rate 64) currently mask
-  loading and error states — a known accuracy gap.
-- Bilingual i18n: custom `LanguageContext` across user-visible UI strings, with known
-  exceptions: English-only legal bodies (`/terms`, `/privacy`), English-only `/sitemap`,
-  29 catalog entries lacking Filipino copy, and English-only search indexing.
-- Legislative records: verified ordinances and resolutions with status and source URL
-  (`src/data/legislativeRecords.ts`), plus ordinance and resolution framework pages.
-- Supporting pages: government, news, FAQ, contact, accessibility statement, privacy, terms,
-  and two sitemap views.
+- **Unified service directory:** 10 canonical categories and 80 unified services — 19 full
+  authored guides and 61 partial entries, including 5 external Filipizen billing services
+  assigned to `business` and `tax-payments` and opened in a new tab. Legacy `/service-details`
+  routes cover the 75 internal services; zero orphaned slugs and zero `.html` routes remain.
+- **Static bilingual routes:** English at `/`, `/services`, `/services/[category]`,
+  `/service-details/[slug]`, `/government`, `/statistics`, `/budget`, `/legislative`, news,
+  legal, `/data-sources`, `/sitemap`, and FAQ/contact — each mirrored under `/fil/...` with
+  localized `<html lang>`, title, canonical, and `hreflang` alternates plus a tiny `?lang=fil`
+  compatibility bridge.
+- **Dual-language search:** build-time search index over English and Filipino titles,
+  descriptions, offices, categories, and keywords, surfaced through the keyboard-accessible
+  `SearchModal` island (Filipino queries such as `"sertipiko"` and `"amilyar"` match directly).
+- **Inline provenance and Wikipedia-style contribution links:** every verifiable fact uses a
+  `<CivicFact>` inline stamp that delegates to one shared `CivicFactPopover` island with source
+  tier, retrieval date, original source link, copy citation, edit-source, view-history, report-
+  issue GitHub URLs, and `volunteer@betterbagac.org` email fallback.
+- **Public `/data-sources` ledger (`/data-sources` and `/fil/data-sources`):** auto-generated
+  from all 9 Content Collections' provenance metadata, showing record counts, source tiers,
+  verification state, latest retrieval dates, the Discover → Stage → Human Check → Publish
+  methodology, and direct GitHub history links.
+- **Budget page:** FY 2024 Statement of Receipts and Expenditures (SRE) summary metrics from
+  the `finance` collection and a category-filterable, text-searchable 118-row DPWH projects
+  table (`DPWHTable` island) with filter tabs, tabular peso figures, per-row provenance, and
+  "Load more" pagination.
+- **Statistics:** population trends, barangay distribution, poverty estimates, FY 2024 finance
+  summary, and CMCI 2016–2024 pillar scores read from the `statistics` collection, with
+  Chart.js charts confined to the `StatsCharts` island.
+- **Honest live widgets:** `LiveStatusBar` fetches Open-Meteo weather and Frankfurter USD→PHP
+  rates with explicit `Loading…`, timestamped `Live`, and `Unavailable` + `Retry` states — no
+  silent static fallbacks. Homepage map is an OpenStreetMap embed iframe.
+- **Legislative records:** verified ordinances and resolutions from the `legislative`
+  collection, plus ordinance and resolution framework pages with honest empty states.
+- **News:** single `news` collection driving homepage teasers and `/news` cards; detail pages
+  `/news/[slug]` exist only when full body copy is present, avoiding dead links.
+- **History and local folklore:** `history` collection with timeline entries and the bilingual
+  *Lumbak + Tagak* / *Bakaw* `OriginCard`, explicitly stamped as local folklore / oral history.
+- **Supporting pages:** government officials, offices, and 14 barangays; FAQ; contact;
+  accessibility; privacy; terms; human-readable sitemap; and localized 404 (EN and FIL).
+- **Zero-JS reading pages:** static Astro `.astro` routes for legal, sitemap, 404,
+  government, and data-sources pages contain zero `<astro-island>` tags and no chart/table
+  bundles.
 
 **Constraints**
 
 - No invented content. Missing facts are omitted; a page shows less rather than guessing at
-  fees, office hours, steps, or counts.
-- Every record names its source and how current it is.
+  fees, office hours, steps, or counts. Unsourced migrated records use
+  `sourceTier: "unverified-legacy"` and display *"Source pending verification"*.
+- Every published record names its source tier and how current it is; newer tiers require
+  `retrievedAt` validated by Zod.
 - Service routes are internal `/service-details/<slug>` paths or the five absolute Filipizen
-  URLs. Never a `.html` path.
-- Branding, copy, and tokens live in data files (`src/data/site.config.ts`,
-  `public/assets/css/theme.local.css`, `src/data/i18n/`, `src/data/*.ts(x)`); components and
-  app routes stay generic and replaceable.
-- Stack: Next.js 14 App Router, TypeScript 5, React 18, Chart.js, TanStack Query,
-  OpenStreetMap embed, custom `LanguageContext` i18n, pnpm, Biome, Node 20+. Unused Leaflet and
-  i18next packages remain in `package.json`.
+  URLs. Never a `.html` path. Legacy `.html` category URLs permanently redirect (`308`).
+- **License contract:** source code is **MIT**; compiled civic content and data are **Public
+  Domain (CC0 1.0)**; third-party agency PDFs and marks retain their owners' rights.
+- Branding, copy, tokens, motifs, and content live only in `src/site/`; `src/core/` stays
+  municipality-agnostic and swappable.
+- **Stack:** Astro 5 (`output: "static"`), TypeScript 5 strict, Tailwind CSS v4 (`@tailwindcss/vite`),
+  React 18 with selective local shadcn/ui primitive style, Chart.js + `react-chartjs-2`,
+  `lucide-react`, self-hosted `@fontsource` fonts (Newsreader, IBM Plex Sans, IBM Plex Mono),
+  Vitest, Biome, pnpm, Node 20+, Vercel (`vercel.json`) + Cloudflare (`public/_redirects`).
+- **No analytics, no tracking, no accounts, no backend database, no server functions.**
 
-**Open or undecided**
+**Open or undecided / next roadmap**
 
-- Migration to **TanStack Start** is the intended target, to happen together with the service
-  rewrite rather than as a standalone port. Timing and scope are not decided.
-- No `app/robots.ts` or `app/sitemap.ts` exists; discoverability is an acknowledged gap.
-- News content is hardcoded and duplicated between `/news` and the homepage; a single source
-  has not been chosen.
-- The relationship between the 118 DPWH contract rows and the FY2027 appropriations on the
-  record host is correct but unexplained on-page; one clarifying sentence per page is planned.
-- Silent weather and currency fallbacks mask loading and error states on the homepage (see
-  Capabilities).
-- Shipped dead links remain: `/news/[id]`, `/government/officials`, `/services/online`, and
-  `/services/government`.
+- **Phase 2 — local dev-only `/_review` staging workbench:** a dev-guarded Astro workbench
+  (excluded from production `dist/`) that reads candidate records from
+  `src/site/content/_staging/`, shows target path, source tier, source URL, excerpt, retrieval
+  date, and a current-vs-proposed schema-validated inline diff/editor, and lets a human
+  approve/write or reject candidates before committing a clean `git diff`. Planned immediately
+  after Phase 1 cutover; not implemented on this branch.
+- **Incremental provenance backfilling:** migrate `unverified-legacy` services, statistics,
+  government, news, and history records to primary/official sources over time via research and
+  human review; partial services (61) gain authored steps and requirements only as verified
+  sources are found. Missing Filipino copy is filled through the Filipizen/GitHub contribution
+  flow, never fabricated.
+- **Cutover:** verify desktop/mobile visual and route parity on `feat/astro-plaza-baldosa`
+  before replacing `main` on Vercel.
 
 ## Brand Commitments
 
 - **Name:** BetterBagac / "Better Bagac". Domain `betterbagac.org`.
 - **Voice:** an independent, volunteer-run project speaking as a third party. It is **not** an
   official website of the Municipality of Bagac, and no copy may imply that it is an LGU office.
-- **Attribution rule:** LGU phone numbers, email, and office hours in `siteConfig.contact` are
-  channels *published by the LGU* and reproduced for residents — always attributed to the
-  Municipality, never described as the project's own. The project's inbox is
-  `volunteer@betterbagac.org`.
-- **License:** code MIT, content CC BY 4.0.
-- **Existing assets:** long-form logo and white variant, favicon, and Open Graph banner under
-  `public/assets/images/`.
+- **Attribution rule:** LGU phone numbers, email, and office hours in
+  `src/site/municipality.config.ts` are channels *published by the LGU* and reproduced for
+  residents — always attributed to the Municipality, never described as the project's own. The
+  project's inbox is `volunteer@betterbagac.org`.
+- **License:** code MIT; civic content and compiled data Public Domain (CC0 1.0).
+- **Design identity:** Plaza & Baldosa — the Las Casas Heritage Civic Reading Room (see
+  `DESIGN.md`), with self-hosted Newsreader, IBM Plex Sans, and IBM Plex Mono.
+- **Assets:** self-hosted logo and white variants, favicon, and warm Plaza & Baldosa Open Graph
+  banner under `public/assets/images/`.
 
 ## Evidence on Hand
 
 Real material future work must use rather than replace with invented content:
 
-- `src/data/services.json` — 57-entry service catalog with fee, processing time, and office
-  fields where known.
-- `src/data/serviceDetailsContent.ts` — 21 authored entries: 18 matched to catalog services and
-  3 orphaned duplicates (`mswdo`, `municipal-civil-registrar`, `municipal-general-services`).
-- `src/data/legislativeRecords.ts` — 2 verified records, explicitly "verified only", data as of
-  **October 25, 2026**, each with a named source and URL.
-- `src/data/dpwh-projects.json` — 118 DPWH contract rows.
-- `src/data/finance.ts` — BLGF FY 2024 Statement of Receipts and Expenditures (SRE), retrieved
-  **2026-11-09**; shared by `/budget` and `/statistics`.
-- `public/data/competitive-index.json` — an unconsumed competitiveness snapshot; current pillar
-  values are rendered from page/chart code.
-- `src/data/site.config.ts` — LGU contact details, official links, hotlines, geo coordinates.
+- `src/site/content/services/` — 80 YAML records: 19 full authored guides, 61 partial entries
+  (including 5 external Filipizen billing URLs in `business` and `tax-payments`), each with
+  provenance.
+- `src/site/content/categories/` — 10 bilingual canonical categories.
+- `src/site/content/finance/fy2024.yaml` — BLGF FY 2024 Statement of Receipts and Expenditures
+  (final), `sourceTier: primary-official`, retrieved **2026-11-09**; shared by `/budget`,
+  `/statistics`, and homepage ledger.
+- `src/site/content/dpwh/projects.json` — 118 DPWH contract rows
+  (`92 completed / 5 ongoing / 21 for procurement`) with primary-official provenance.
+- `src/site/content/legislative/` — 2 verified ordinances as of **2026-10-25**, each with a
+  named source and URL.
+- `src/site/content/statistics/bagac.yaml` — population, 14 barangays, poverty estimates, and
+  CMCI 2016–2024 pillar scores.
+- `src/site/content/government/bagac.yaml` — municipal officials, offices, and 14 barangays.
+- `src/site/content/news/` — 5 summary-only news items from the legacy portal (no body pages
+  fabricated).
+- `src/site/content/history/bagac.yaml` — 7 timeline entries plus bilingual *Lumbak + Tagak* /
+  *Bakaw* `originCard` tagged `folklore-historical`.
+- `src/site/municipality.config.ts` — LGU identity, channels, links, repo metadata, license,
+  chart palette, and geo coordinates.
 
-**Absences that must stay absent until real material exists:** steps and requirements for the
-34 catalog-backed services; Filipino titles and descriptions for 29 catalog entries; no
-testimonials, partner quotes, user counts, or press coverage exist. Do not fabricate any of
-these, and do not imply traffic, adoption, or endorsement figures.
+**Absences that must stay absent until real material exists:** verified steps and requirements
+for the 61 partial services; Filipino copy for services where only English exists (rendered
+honestly as a translation-missing fallback); no testimonials, partner quotes, user counts, or
+press coverage exist. Do not fabricate any of these, and do not imply traffic, adoption, or
+endorsement figures.
 
 ## Product Principles
 
 1. **Accuracy outranks completeness.** A shorter honest page beats a fuller guessed one. Omit,
    flag as partial, or link out — never fill a gap with a plausible value.
 2. **Traceability is the product.** Any claim about money, records, or officials should lead back
-   to a named source and a date. Currency is part of the claim.
+   to a named source, a source tier, and a date. Currency is part of the claim.
 3. **Design for the task, not the taxonomy.** A resident arrives knowing their errand, not our
    category tree. Navigation must reward "I need a business permit" over "I want the services
    index."
-4. **Two languages, equally.** Filipino is a first-class interface language, not a fallback.
-   Shipping English-only copy is a defect.
-5. **Separate the brand from the LGU.** Independence is the reason the project can be useful;
+4. **Two languages, equally.** Filipino is a first-class static route and interface language,
+   not a client-side fallback. Shipping English-only copy is a defect unless honestly marked
+   partial / translation-missing.
+5. **Open civic contribution.** Every fact and page exposes GitHub-native edit, history, and
+   issue-report paths plus an email fallback, so residents can correct the record without a
+   GitHub account.
+6. **Separate the brand from the LGU.** Independence is the reason the project can be useful;
    every attribution decision protects it.
 
 ## Accessibility & Inclusion
 
-- `/accessibility` displays a **WCAG 2.1 Level AA** conformance badge while framing
-  accessibility as ongoing work with known limitations. The claim covers keyboard operation,
-  screen-reader support, text resizing, contrast, responsive layout, and a time-limit-free
-  experience, but has not been backed by a completed audit.
-- Known limitations stated there and to be preserved honestly: third-party PDFs may not be
-  accessible, and external services (Filipizen, national agency portals) are outside the
-  project's control. Alternative access is offered through `volunteer@betterbagac.org`.
+- `/accessibility` frames accessibility honestly as **working toward WCAG 2.1 Level AA** with
+  known limitations, not as a completed conformance audit. No unverified "Conformant" badge is
+  displayed.
+- Implemented commitments: skip link, semantic landmarks, keyboard-navigable search dialog,
+  accessible FAQ accordion buttons, Escape dismissal and focus handling in the shared
+  provenance popover, visible 2px focus rings, text resizing, color contrast on the Plaza &
+  Baldosa palette, and responsive layouts sized for longer Filipino strings.
+- Known limitations stated there and preserved honestly: third-party PDFs may not be
+  accessible, the OpenStreetMap embed is external, and external services (Filipizen, national
+  agency portals) are outside the project's control. Alternative access is offered through
+  `volunteer@betterbagac.org`.
 - New work must not weaken these commitments, and must not upgrade the conformance claim
   without verification or an audit.

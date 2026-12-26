@@ -1,136 +1,291 @@
 # Architecture
 
-Verified against the current working tree. This document describes what the code actually does, including known drift, dead files, and deferred decisions.
+Verified against the current working tree on branch `feat/astro-plaza-baldosa`. This document
+describes the shipped Phase 1 Astro rewrite: static rendering, content collections, islands,
+bilingual routing, provenance, deployment, tests, and boundaries.
 
 ## Stack & Runtime Reality
 
-- **Framework:** Next.js `14.2.x` App Router, React `18.3.x`, TypeScript `5.4.x` (strict mode), pnpm, Node 20+.
-- **Path alias:** `@/` → `src/` (plus explicit `@/components/*`, `@/data/*`, `@/hooks/*`, `@/styles/*`, `@/types/*`, `@/utils/*` aliases in `tsconfig.json`).
-- **Lint/format:** Biome `2.6.x`; `pnpm lint` = `biome check`, `pnpm fix` = `biome check --write`. Current baseline: 12 errors, 10 warnings.
-- **Active dependencies:** `next`, `react`, `react-dom`, `@tanstack/react-query`, `chart.js`, `react-chartjs-2`.
-- **Unused dependencies:** `leaflet`, `react-leaflet`, `@types/leaflet` (the home page uses an OpenStreetMap iframe, not Leaflet), plus `i18next`, `next-i18next`, `react-i18next` (localization uses the custom `LanguageContext`).
-- **Stale config in `next.config.js`:** `eslint.ignoreDuringBuilds: true` (Biome is the linter; no ESLint setup) and `images.domains: ["betterbagac.org"]` (the code uses `<img>` rather than `next/image`). `next.config.js` also holds the `/transparency` redirect and 10 `/services/*.html` rewrites.
+- **Framework:** Astro `^5.0.0` with `output: "static"`; `@astrojs/react ^4.4.2`, React 18,
+  `@astrojs/sitemap ^3.7.8`.
+- **Language & tooling:** TypeScript `^5.7` (strict), Tailwind CSS v4 via `@tailwindcss/vite`,
+  Zod 3 + `js-yaml`, Vitest 4, Biome 2.6, pnpm only, Node 20+.
+- **Path aliases (`tsconfig.json`):** `@/*` → `src/*`, `@core/*` → `src/core/*`,
+  `@site/*` → `src/site/*`.
+- **Selective UI dependencies:** `chart.js` + `react-chartjs-2`, `lucide-react`, Radix
+  primitives (`@radix-ui/react-accordion`, `@radix-ui/react-dialog`,
+  `@radix-ui/react-popover`, `@radix-ui/react-tabs`), `clsx`, `tailwind-merge`. Local shadcn
+  primitives live in `src/core/islands/ui/`; `components.json` points aliases at `@core/*`.
+- **Self-hosted fonts:** `@fontsource-variable/newsreader`, `@fontsource/ibm-plex-sans`,
+  `@fontsource/ibm-plex-mono`, imported in `src/styles/global.css`.
+- **Runtime constraints:** no server runtime, no backend functions, no database, no auth, no
+  analytics or tracking. Billing is external (Filipizen links open in a new tab).
+- **Commands:** `pnpm dev` (Astro dev server, `http://localhost:4321`), `pnpm build`
+  (`astro check && astro build`), `pnpm preview`, `pnpm test` (`vitest run`), `pnpm lint`
+  (`biome check`), `pnpm fix` (`biome check --write`).
+- **Baseline:** Biome reports 0 errors / 0 warnings; Vitest passes 11 files / 99 tests
+  including the post-build `dist/` audit.
+
+## Modular Municipality Template Boundary
+
+Strict one-way boundary enforced by `tests/core/modularity-isolation.test.ts`:
+
+```text
+src/
+├── core/                       # 100% municipality-agnostic civic engine
+│   ├── components/             # 0-KB-JS .astro components (Header, Footer, CivicFact,
+│   │                           #   TenDoorsGrid, HistoryTimeline, LegislativeList,
+│   │                           #   DataSourcesTable, ServiceCard, WikiActionBar, HotlineBar)
+│   ├── i18n/                   # Generic EN/FIL chrome dictionary + route helpers
+│   ├── islands/                # Hydrated React islands + minimal ui/ primitives
+│   ├── layouts/                # BaseLayout.astro, PageShell.astro
+│   ├── lib/                    # github.ts, search.ts, services.ts, provenance.ts, civic-fact.ts, cn.ts
+│   ├── pages/                  # Shared page templates consumed by thin route wrappers
+│   └── schemas/                # Zod schemas for provenance, municipality, collections
+├── site/                       # ← municipality pack: swap this to re-skin/re-purpose
+│   ├── municipality.config.ts  # Identity, LGU channels, links, repo, license, chartPalette, geo
+│   ├── theme.css               # Semantic CSS variables mapped to Tailwind v4 + shadcn tokens
+│   ├── assets/                 # Logos, favicon, Open Graph banner
+│   ├── motifs/                 # HeaderCornice, SearchFrame, MotifDivider, OriginCard
+│   ├── slots/                  # Optional React island slots (default null for Bagac)
+│   └── content/                # Astro Content Collections (single source of truth)
+├── pages/                      # Thin Astro route wrappers → src/core/pages/*
+│   └── fil/                    # Mirrored /fil/... wrappers
+├── content.config.ts           # Astro 5 Content Layer registration
+└── styles/global.css           # Tailwind v4 import, fonts, theme binding, base layer
+```
+
+- `src/core/` must never contain `"Bagac"`, `betterbagac.org`, or Plaza & Baldosa hex
+  literals. All municipality copy, tokens, motifs, assets, and content live in `src/site/`.
+- `src/site/` owns `municipality.config.ts`, `theme.css`, `assets/`, `motifs/`, `slots/`, and
+  `content/`. Replacing `src/site/` (and its content) is the supported customisation path.
+- `src/site/municipality.config.ts` is validated with `MunicipalityConfigSchema` at build time;
+  it carries identity, LGU contact channels (attributed to the Municipality), links,
+  `repo: { owner: "betterbagac", name: "betterbagac", branch: "main" }`,
+  `license: { code: "MIT", content: "CC0 1.0" }`, `author: "BetterBagac Volunteers"`,
+  `project.volunteerEmail: "volunteer@betterbagac.org"`, geo + map bbox, hotlines, and
+  `chartPalette`.
+- **Slots:** `PageShell.astro` accepts named Astro slots (`hero`, `sidebar`, `motif-divider`,
+  `header-cornice`, `before-content`, `after-content`) and falls back to optional
+  `src/site/slots/index.ts` React components (`HeroCounterSlot`, `SidebarSlot`, both `null` for
+  Bagac) or clean neutral markup. Static motifs are imported from `src/site/motifs/index.ts`.
+
+## Astro 5 Content Layer (9 Collections)
+
+`src/content.config.ts` registers all collections with Astro 5 loaders (`glob()` from
+`astro/loaders`) and Zod schemas from `src/core/schemas/`. A directory without record files
+uses a silent empty loader so empty placeholders never emit build warnings. Never create the
+legacy `src/content/config.ts`.
+
+| Collection | Path | Records | Schema / notes |
+| --- | --- | --- | --- |
+| `categories` | `src/site/content/categories/*.yaml` | 10 | Canonical categories: `certificates`, `business`, `tax-payments`, `social-services`, `health`, `agriculture`, `infrastructure`, `education`, `public-safety`, `environment`; bilingual names/descriptions. |
+| `services` | `src/site/content/services/*.yaml` | 80 | One file per service. 19 full authored guides (`isPartial: false`) + 61 partial (`isPartial: true`), including 5 Filipizen `externalUrl` entries. 75 internal routes; 0 `.html` URLs; retired orphan slugs merged into canonical records. |
+| `finance` | `src/site/content/finance/fy2024.yaml` | 1 | FY 2024 BLGF Statement of Receipts and Expenditures (Final), primary-official, retrieved `2026-11-09`; shared by `/budget` and `/statistics`. |
+| `dpwh` | `src/site/content/dpwh/projects.json` | 1 dataset / 118 rows | 118 DPWH contract rows (`92 completed / 5 ongoing / 21 for procurement`). |
+| `statistics` | `src/site/content/statistics/bagac.yaml` | 1 | Population, 14 barangays, poverty estimates, economy, CMCI 2016–2024 pillar scores. |
+| `legislative` | `src/site/content/legislative/*.yaml` | 2 | Verified ordinances as of `2026-10-25`, with source URLs and provenance. |
+| `news` | `src/site/content/news/*.yaml` | 5 | Summary-only items from the legacy portal; `/news/[slug]` pages are generated only when `body` exists. |
+| `government` | `src/site/content/government/bagac.yaml` | 1 | Officials, offices, and 14 barangays. |
+| `history` | `src/site/content/history/bagac.yaml` | 1 | 7 timeline entries plus bilingual `originCard` (*Lumbak + Tagak* / *Bakaw*) with `folklore-historical` provenance. |
+
+Every `provenance` object validates against `ProvenanceSchema`: `sourceName`, optional
+`sourceUrl` (HTTP(S), no `.html`), `sourceTier` one of `primary-official`, `official-social`,
+`news-civic`, `folklore-historical`, `unverified-legacy`, optional `excerpt`, and `retrievedAt`
+(ISO `YYYY-MM-DD`, required for every tier except `unverified-legacy`). Bilingual fields are
+`{ en: string; fil?: string }` or a single string; missing Filipino copy falls back to English
+with an explicit `isTranslationMissing` / translation-missing indicator — never `undefined`.
 
 ## Rendering Model & Route Map
 
-- **Client-heavy App Router:** 23 of the 29 files under `src/app/` declare `"use client"`.
-- **Server components:** the root layout `src/app/layout.tsx`, `src/app/services/[category]/page.tsx` (with `generateStaticParams`/`generateMetadata`), `src/app/sitemap/page.tsx` (static `metadata`), and the metadata-only layouts `src/app/government/layout.tsx`, `src/app/legislative/ordinance-framework/layout.tsx`, and `src/app/legislative/resolution-framework/layout.tsx`.
-- Most route pages render in the client because they consume `useLanguage()`; the root layout still renders server-side metadata and `<html lang="en">`.
+All routes are statically pre-rendered. `src/pages/` and `src/pages/fil/` files are thin
+wrappers that call `getStaticPaths()` where needed and delegate to shared templates in
+`src/core/pages/`. The build emits 204 HTML pages: 102 English (including `404.html`) and 102
+`/fil/` counterparts (including `/fil/404/`).
 
-### Routes
-
-| Route | File | Notes |
+| Route (EN) | `/fil/` mirror | Template / notes |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Client; home, news teasers, live widgets |
-| `/accessibility` | `src/app/accessibility/page.tsx` | Client; page-level `accessibility.css` link |
-| `/budget` | `src/app/budget/page.tsx` | Client; FY2024 finance + DPWH table; `transparency-v2.css` |
-| `/contact` | `src/app/contact/page.tsx` | Client |
-| `/faq` | `src/app/faq/page.tsx` | Client; page-level `accessibility.css` link |
-| `/government` | `src/app/government/page.tsx` | Client; metadata from `government/layout.tsx` |
-| `/legislative` | `src/app/legislative/page.tsx` | Client; `legislative.css` |
-| `/legislative/ordinance-framework` | `src/app/legislative/ordinance-framework/page.tsx` | Client; metadata layout |
-| `/legislative/resolution-framework` | `src/app/legislative/resolution-framework/page.tsx` | Client; metadata layout |
-| `/news` | `src/app/news/page.tsx` | Client; hardcoded news list |
-| `/privacy` | `src/app/privacy/page.tsx` | Client; English-only body; `legal.css` |
-| `/service-details/[slug]` | `src/app/service-details/[slug]/page.tsx` | Client; authored content or catalog fallback; `<style jsx>` |
-| `/services` | `src/app/services/page.tsx` | Client; category cards + search |
-| `/services/[category]` | `src/app/services/[category]/page.tsx` | Server; only categories present in `categoriesContent.ts` |
-| `/sitemap` | `src/app/sitemap/page.tsx` | Server; human-readable, hardcoded English |
-| `/sitemap-page` | `src/app/sitemap-page/page.tsx` | Client; localized human-readable sitemap |
-| `/statistics` | `src/app/statistics/page.tsx` | Client; `statistics.css` |
-| `/terms` | `src/app/terms/page.tsx` | Client; English-only body; `legal.css` |
+| `/` | `/fil` | `HomePage.astro`: Capiz `SearchFrame` hero + `SearchModal`, verified Civic Ledger (`<CivicFact>`), `LiveStatusBar`, Ten Doors grid, latest news, `MotifDivider`, `HistoryTimeline` + `OriginCard`, OpenStreetMap iframe. |
+| `/services` | `/fil/services` | `ServicesIndexPage.astro`: 10-category directory, search, every service card linked. |
+| `/services/[category]` | `/fil/services/[category]` | `ServiceCategoryPage.astro`: 10 canonical categories only; internal `/service-details/<slug>` links and external Filipizen `target="_blank" rel="noopener noreferrer"` links. |
+| `/service-details/[slug]` | `/fil/service-details/[slug]` | `ServiceDetailPage.astro`: 75 internal services; full guide (steps, requirements, FAQs, quick stats) or honest partial notice; `WikiActionBar` links exact content file. External Filipizen records never generate internal pages. |
+| `/budget` | `/fil/budget` | `BudgetPage.astro`: FY 2024 SRE metrics wrapped in `<CivicFact>`, clarification separating 118 DPWH contract rows from FY 2027 record-host appropriations, `DPWHTable` island. |
+| `/statistics` | `/fil/statistics` | `StatisticsPage.astro`: FY 2024 finance summary, population/barangays/poverty/CMCI from `statistics` collection, `StatsCharts` island. |
+| `/government` | `/fil/government` | `GovernmentPage.astro`: officials, offices (cross-linked to services), 14 barangays; static 0-JS page. |
+| `/legislative` | `/fil/legislative` | `LegislativePage.astro`: verified ordinances + honest empty-state resolutions. |
+| `/legislative/ordinance-framework` | `/fil/legislative/ordinance-framework` | `OrdinanceFrameworkPage.astro`. |
+| `/legislative/resolution-framework` | `/fil/legislative/resolution-framework` | `ResolutionFrameworkPage.astro`. |
+| `/news` | `/fil/news` | `NewsListPage.astro`: self-contained summary cards; no dead "Read More". |
+| `/news/[slug]` | `/fil/news/[slug]` | `NewsDetailPage.astro`: generated only for records with a `body`; currently none of the 5 summary-only items emit a detail route. |
+| `/faq` | `/fil/faq` | `FaqPage.astro`: `ServiceFaqAccordion` island. |
+| `/contact` | `/fil/contact` | `ContactPage.astro`: Municipality channels attributed to the LGU vs. `volunteer@betterbagac.org`. |
+| `/data-sources` | `/fil/data-sources` | `DataSourcesPage.astro`: auto-generated provenance ledger from all collections, 4-stage methodology, GitHub history links; static 0-JS page. |
+| `/accessibility` | `/fil/accessibility` | `AccessibilityPage.astro`: honest *working toward WCAG 2.1 Level AA* framing, English body + Filipino notice. |
+| `/privacy` | `/fil/privacy` | `PrivacyPage.astro`: zero analytics/tracking statement; English body + Filipino notice. |
+| `/terms` | `/fil/terms` | `TermsPage.astro`: MIT code / CC0 1.0 civic content / third-party rights; English body + Filipino notice. |
+| `/sitemap` | `/fil/sitemap` | `SitemapPage.astro`: human-readable route + category directory linking only real routes. |
+| `/404` | `/fil/404` | `src/pages/404.astro` and `src/pages/fil/404.astro` → `NotFoundPage.astro`. |
 
-- Special files: `src/app/not-found.tsx` (client 404), `src/app/error.tsx` (client error boundary), `src/app/providers.tsx` (client QueryClient provider).
-- **Redirect:** `/transparency` → `https://transparency.betterbagac.org/`, permanent (`308`).
-- **Rewrites:** 10 legacy `.html` service URLs map to category routes:
-  `/services/certificates.html`, `/business.html`, `/tax-payments.html`, `/social-services.html`, `/health.html`, `/agriculture.html`, `/infrastructure.html`, `/education.html`, `/public-safety.html`, `/environment.html`.
-- **Missing metadata routes:** no `src/app/robots.ts` and no `src/app/sitemap.ts` (and no `public/robots.txt`/`sitemap.xml`). `/sitemap` and `/sitemap-page` are human pages only.
-- **Known broken links:**
-  - `/news/[id]` — `/news` links to `/news/${item.id}`, but no dynamic news route exists.
-  - `/government/officials` — linked from `/sitemap-page`, but only `/government` exists.
-  - `/services/online` and `/services/government` — generated by `/sitemap` from `serviceCategories`, but those IDs are absent from `categoriesContent.ts`, so the dynamic category page calls `notFound()`.
+- **SEO artifacts:** `@astrojs/sitemap` produces `dist/sitemap-index.xml` and
+  `dist/sitemap-0.xml`; `public/robots.txt` points to
+  `https://betterbagac.org/sitemap-index.xml`.
+- **Redirects (`vercel.json` + mirrored `public/_redirects`):**
+  - `/transparency` → `https://transparency.betterbagac.org/` (`308`)
+  - `/sitemap-page` → `/sitemap` (`308`)
+  - `/services/<category>.html` → `/services/<category>` (`308`) for all 10 categories.
+- **No dead routes:** the legacy `/news/[id]`, `/government/officials`, `/services/online`,
+  `/services/government`, and orphan service slug issues are resolved. `404.html` links to the
+  existing `/fil/404` route.
 
-## Data Flow & Source-of-Truth Matrix
+## Styling & Tailwind v4
 
-| Area | Source of truth | Consumers / behavior |
+- Tailwind v4 is wired through the `@tailwindcss/vite` plugin in `astro.config.mjs`. There is
+  no `tailwind.config.js` and no legacy `@tailwind` directives.
+- `src/styles/global.css` imports `tailwindcss`, self-hosted font CSS, and `../site/theme.css`,
+  then maps semantic variables into Tailwind v4 via `@theme inline` (colors, shadcn tokens,
+  fonts, radii) and adds a minimal base layer (`html`/`body` background/ink/body font headings
+  use `--font-display`, code uses `--font-mono`, focus-visible 2px accent outline).
+- `src/site/theme.css` defines every Plaza & Baldosa token (`--bg-ground: #F6F1E7`,
+  `--bg-band: #EAE0CE`, `--bg-surface: #FCF9F2`, `--ink: #2B1D14`, `--ink-muted: #5E4B3C`,
+  `--border: #D6C6AC`, `--accent: #9A3D24`, `--accent-hover: #7A2E1A`,
+  `--accent-brass: #B08D4F`, `--status-ok: #1F5E48`, `--status-warn: #8A4610`,
+  `--status-alert: #B82924`, radii `3px`/`2px`/`2px`, fonts) plus shadcn bindings
+  (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`,
+  `--muted`, `--destructive`, `--input`, `--ring`).
+- Components use Tailwind utilities referencing tokens, including arbitrary values like
+  `rounded-[var(--radius-control)]` and `bg-surface`. `src/core/` never hardcodes Bagac hex.
+
+## Islands & Hydration Model
+
+React 18 + shadcn-style primitives are strictly confined to focused islands mounted with
+explicit directives:
+
+| Island | Hydration | Where mounted |
 | --- | --- | --- |
-| Site identity, branding, LGU contact, links, geo, chart palette | `src/data/site.config.ts` | Layout metadata, header/footer, contact, hotlines, weather/map coordinates, charts. LGU channels are documented as published by the Municipality; project inbox is `volunteer@betterbagac.org`. |
-| Municipal finance | `src/data/finance.ts` | Shared by `/budget` and `/statistics`: FY2024 BLGF Statement of Receipts and Expenditures (local/external/total receipts, expenditure, net operating result, source URL + retrieved date). Balance-sheet items are intentionally absent. |
-| DPWH projects | `src/data/dpwh-projects.json` | Imported directly by `src/app/budget/DPWHProjectsTable.tsx` on `/budget`: 118 rows, summary counts 92 completed / 5 ongoing / 21 for procurement. |
-| Legislative records | `src/data/legislativeRecords.ts` | Consumed by `src/components/legislative/LegislativeRecords.tsx` on legislative routes: 2 verified ordinance records, data as of `October 25, 2026`, each with source name and URL. |
-| Service catalog | `src/data/services.json` | 57 entries: 52 internal `/service-details/<slug>` routes + 5 external Filipizen billing URLs (opened in a new tab). Feeds search, service detail routing, and `buildServiceDetail()`. |
-| Category content | `src/data/categoriesContent.ts` | 10 hand-authored category pages with 60 service cards and office cards. Not derived from `services.json`; `src/data/services.ts` separately defines 12 `serviceCategories` including `online` and `government`. |
-| Service detail content | `src/data/serviceDetailsContent.ts` + `src/data/i18n/content/serviceDetailsFil.ts` + `serviceDetailsBodyFil.ts` | 21 authored detail pages. `getServiceDetail()` is checked first; missing catalog entries fall back to `buildServiceDetail()` in `src/data/services.ts`, which sets `isPartial` and shows only held fields (fee, processing time, office, trunkline). |
-| Filipino catalog overlays | `src/data/i18n/content/categoriesFil.ts` | Translates category cards and matches catalog results by English title; 29 catalog entries still lack Filipino copy. |
-| News | `src/app/page.tsx` + `src/app/news/page.tsx` | Duplicated: homepage has 3 hardcoded teasers; `/news` has a separate 5-item hardcoded array. No shared data source. |
-| Population/CMCI charts | `src/components/charts/Charts.tsx` | Population, barangay, and CMCI series are hardcoded in the component. `public/data/competitive-index.json` is not imported. |
+| `SearchModal` | `client:load` | Homepage hero, `/services`, `/services/[category]` |
+| `LiveStatusBar` | `client:load` | Homepage |
+| `DPWHTable` | `client:visible` | `/budget` |
+| `StatsCharts` | `client:visible` | `/statistics` |
+| `ServiceFaqAccordion` | `client:visible` | `/faq`, full service detail pages |
+| `CivicFactPopover` | `client:idle` | Mounted once per `PageShell` (disabled on reading-only legal/404/sitemap/accessibility pages) |
 
-### Service Catalog Drift (Important)
+- `CivicFactPopover.tsx` delegates events on `[data-civic-fact]` triggers across the page,
+  opening one shared popover with keyboard (focus/Enter/Space), hover, tap, Escape, and
+  outside-click behavior; rapid focus changes replace state immediately with no stale URLs.
+- `DPWHTable.tsx` adds category tabs, text filtering, tabular peso formatting, per-row
+  provenance triggers, and "Load more" pagination.
+- `StatsCharts.tsx` registers only needed Chart.js controllers and renders bar/line charts from
+  `statistics` collection data and `siteConfig.chartPalette`.
+- `LiveStatusBar.tsx` fetches Open-Meteo (`temperature_2m`, `relative_humidity_2m`,
+  `wind_speed_10m`, `weather_code`) and Frankfurter (`latest?base=USD&symbols=PHP`) with
+  `AbortController` + 10s timeout. States are `loading`, `live` (with observed/published
+  timestamps), and `error` (`Unavailable` + working `Retry`). No static fallback values are
+  ever rendered as live readings.
+- `ServiceFaqAccordion.tsx` uses accessible button triggers with keyboard Enter/Space support.
+- Static reading pages (`/terms`, `/privacy`, `/accessibility`, `/sitemap`, `/404`) render zero
+  `<astro-island>` tags and zero chart/table bundles; `/government` and `/data-sources` carry
+  only the shared idle provenance popover and no heavy chart/table chunks. Enforced by
+  `tests/build/dist-audit.test.ts`.
 
-- `services.json`, `categoriesContent.ts`, and `serviceDetailsContent.ts` are parallel, non-generated files and currently drift.
-- Authored detail slugs not present in the catalog (orphaned duplicates): `mswdo`, `municipal-civil-registrar`, `municipal-general-services`.
-- 34 internal catalog entries have no authored detail page and render as partial pages through `buildServiceDetail()`; 18 authored pages correspond to catalog entries (21 authored total minus the 3 orphans).
-- Never add `.html` URLs to service data. Internal links are `/service-details/<slug>`; the 5 Filipizen URLs stay absolute and open in a new tab.
+## Bilingual Routing & Search
 
-## i18n Lifecycle
+- **Static routes:** English is unprefixed (`/`), Filipino is mirrored under `/fil` (`/fil`,
+  `/fil/services`, `/fil/service-details/<slug>`, etc.). `astro.config.mjs` sets
+  `i18n.defaultLocale: "en"`, `locales: ["en", "fil"]`,
+  `routing.prefixDefaultLocale: false`.
+- **`BaseLayout.astro`** sets localized `<html lang>`, `<title>`, description, canonical,
+  `hreflang="en"`, `hreflang="fil"`, `hreflang="x-default"`, Open Graph/Twitter metadata,
+  `author: BetterBagac Volunteers`, and a tiny inline head script that handles legacy
+  `?lang=fil` / `?lang=en` links: it stores the preference in `localStorage` under
+  `portal-lang` and redirects to the matching static route (e.g.
+  `/service-details/<slug>?lang=fil` → `/fil/service-details/<slug>`).
+- **`src/core/i18n/routes.ts`** provides `localizePath`, `stripLocalePrefix`,
+  `getAlternatePaths`, and `resolveLegacyLangRedirect`.
+- **Language toggle:** `Header.astro` renders static `<a href>` links for `EN` and `FIL` on
+  both desktop and mobile, so switching works with JavaScript disabled.
+- **Chrome dictionary:** `src/core/i18n/chrome.ts` holds generic EN/FIL strings with
+  `{param}` interpolation (`tChrome`), including provenance tiers, live states, and legal/partial
+  notices. No municipality literals.
+- **Content localization:** `resolveLocalizedText` / `resolveLocalizedService` in
+  `src/core/lib/services.ts` return Filipino when present and fall back to English otherwise,
+  setting `isTranslationMissing` for a visible translation-missing hint. Legal page bodies
+  (`/terms`, `/privacy`) and `/accessibility` keep English body text with a clear Filipino
+  notice while remaining mirrored at `/fil/...`.
+- **Dual-language search:** `src/core/lib/search.ts` builds a build-time search index
+  (`buildSearchIndex`) containing both EN and FIL titles, descriptions, offices, category
+  names, and keywords, with accent-folded token matching (`searchServices`). Filipino queries
+  (e.g. `"sertipiko"`, `"amilyar"`) match in `SearchModal`, and external Filipizen entries
+  render with `target="_blank" rel="noopener noreferrer"`.
 
-- **Implementation:** custom `LanguageContext` in `src/contexts/LanguageContext.tsx`; i18next packages are unused.
-- **Supported languages:** `en` and `fil`. Initial client state is `en`; server-rendered HTML/metadata are English.
-- **Persistence and URL sync:**
-  - Reads `?lang=` first, then `localStorage` key `betterbagac-lang`, then legacy key `betterbagac_lang`.
-  - Writes `betterbagac-lang`, removes the legacy key, and updates the URL with `history.replaceState` (`?lang=fil`; removes `?lang` for English).
-  - Sets `document.documentElement.lang` after mount. There is no SSR language switching.
-- **Dictionary merge:** `src/data/translations.ts` merges a base dictionary with page dictionaries from `src/data/i18n/` via `Object.assign`; missing keys fall back to English, then the key itself. Supports `{name}` interpolation.
-- **Service-localization overlays:** `categoriesFil.ts` localizes category cards and detail fallback copy; `serviceDetailsFil.ts` + `serviceDetailsBodyFil.ts` localize authored detail headers and bodies. Missing overlays fall back to English.
-- **Known exceptions:**
-  - Legal bodies on `/terms` and `/privacy` stay English-only by design until an official Filipino text exists; only page chrome is localized.
-  - `src/app/sitemap/page.tsx` is English-only and hardcoded.
-  - 29 catalog entries still lack Filipino title/description translations.
-  - Search indexing is English-only: `src/hooks/useSearch.ts` tokenizes/scans `services.json` English fields; Filipino copy is applied only to displayed results in `SearchAutocomplete.tsx` via `localizeServiceCopy()`.
+## Provenance, `<CivicFact>` & GitHub Contribution Flow
 
-## External Dependencies & Live Queries
+- `ProvenanceSchema` (Zod) enforces source metadata; `CivicFactPayload` (`src/core/lib/civic-fact.ts`)
+  extends it with `filePath`, `recordId`, `label`, `value`, and optional `stampLabel`.
+- `CivicFact.astro` renders a static inline `<button data-civic-fact='<JSON>'>` stamp with a
+  status dot and mono label (`BLGF · 2026-11-09` or `Source pending verification`). It ships no
+  JavaScript by itself.
+- `CivicFactPopover.tsx` (one shared island) parses the payload and renders tier badge,
+  publisher, retrieval date, "Verify original source" link, copy citation, "Report issue" URL,
+  "Edit source file" URL, "View history" URL, and a `mailto:volunteer@betterbagac.org`
+  fallback for users without GitHub accounts.
+- `src/core/lib/github.ts` builds deterministic GitHub URLs from `siteConfig.repo` and the
+  exact record path: `/edit/<branch>/<path>`, `/commits/<branch>/<path>`, and
+  `/issues/new?template=<template>&record=&page=&current=&proposed=&source=`.
+- `.github/ISSUE_TEMPLATE/` ships three GitHub Issue Forms matching those query parameters:
+  `data-correction.yml`, `missing-service-info.yml`, and `filipino-translation.yml`.
+- `WikiActionBar.astro` puts the page-level `Read · Edit this page · View history · Report
+  issue` strip at the top of content pages, linking to the exact source file.
+- **`/data-sources`:** `src/core/lib/provenance.ts` (`buildProvenanceDatasets`,
+  `buildProvenanceSummary`) aggregates record counts, verified vs. `unverified-legacy` counts,
+  partial counts, per-tier totals, and latest retrieval dates across all 9 collections.
+  `DataSourcesPage.astro` and `DataSourcesTable.astro` render the read-only ledger, the
+  Discover → Stage → Human Check → Publish methodology, and GitHub history links. Tested by
+  `tests/pages/provenance-ledger.test.ts`.
 
-- **TanStack Query:** `src/app/providers.tsx` wraps the app in `QueryClientProvider` (defaults: `staleTime: 60_000`, `retry: 3`, exponential `retryDelay` capped at 30s, `refetchOnWindowFocus: false`).
-- **API helper:** `src/utils/api.ts` exports `ApiError` (message, URL, optional status/info) and `fetcher<T>` (adds `Accept: application/json`, rethrows aborts, wraps network/non-OK responses in `ApiError`).
-- **Weather:** `src/hooks/useWeather.ts` queries Open-Meteo `https://api.open-meteo.com/v1/forecast` for `siteConfig.geo` coordinates (`current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`, `timezone=Asia%2FManila`), with 10-minute `staleTime`/`refetchInterval` and WMO code mapping.
-  - **Silent static fallback:** temperature **29°C**, humidity 65%, wind 12 km/h, description "Mainly clear", location from `siteConfig.geo.label`. Used via `placeholderData` and `data ?? FALLBACK`; `InfoBar` and `WeatherMap` render fallback silently on error.
-- **Currency:** `src/hooks/useCurrency.ts` queries Frankfurter `https://api.frankfurter.dev/v1/latest?base=USD&symbols=PHP` (quote defaults to `PHP`), 1-hour `staleTime`/`refetchInterval`.
-  - **Silent static fallback:** exchange rate **64** (`FALLBACK_RATE`), used whenever data is absent/error. `InfoBar` ignores the returned error and displays `1 USD = ₱ 64.00`.
-- **Map:** `src/components/home/WeatherMap.tsx` embeds OpenStreetMap via iframe `https://www.openstreetmap.org/export/embed.html` using `siteConfig.geo.mapBbox` and marker coordinates; no Leaflet runtime.
-- **External CDNs:** Google Fonts (Inter), Bootstrap Icons `1.11.1`, and Leaflet CSS `1.9.4` (loaded in `layout.tsx` even though Leaflet is unused).
+## Testing & Verification Gates
 
-## Styling & CSS Layering
+- **Vitest suites (`tests/`):** 11 files / 99 tests:
+  - `tests/schemas/provenance-and-collections.test.ts` — Zod schemas, provenance rules, Bagac
+    config/license contract.
+  - `tests/config/redirects.test.ts` — `vercel.json` + `public/_redirects` 308 parity.
+  - `tests/content/integrity.test.ts` — 10 categories, 80 services, 5 Filipizen URLs, retired
+    orphan slugs, finance/DPWH/legislative/statistics/history data checks.
+  - `tests/core/i18n-github-search.test.ts` — routes, `?lang=fil` bridge, GitHub URL builders,
+    dual-language search.
+  - `tests/core/modularity-isolation.test.ts` — `src/core/` isolation, motif exports, slot
+    registry defaults.
+  - `tests/pages/services-fallback.test.ts` — EN fallback indicator and internal-only route
+    filtering.
+  - `tests/pages/provenance-ledger.test.ts` — `/data-sources` aggregation.
+  - `tests/islands/*.test.tsx` — `CivicFactPopover`, `LiveStatusBar`, `SearchModal`, `DPWHTable`,
+    `ServiceFaqAccordion` behavior and accessibility.
+  - `tests/build/dist-audit.test.ts` — post-build audit of `dist/` (skips with a clear message
+    if `dist/` is missing): every internal `<a href="/...">` resolves (excluding external URLs,
+    `mailto:`, `tel:`, `#`, and `/transparency`), every EN route has a `/fil/` counterpart with
+    `<html lang="fil">` and `hreflang="en"`, sitemap/robots/_redirects exist and are non-empty,
+    static reading pages have zero islands and no heavy chart/table references, `/government`
+    and `/data-sources` have no StatsCharts/DPWHTable/chart.js, and zero `"Ramon Logan Jr."` or
+    `"Google Analytics"` strings appear anywhere in generated HTML.
+- **Quality gates:** `pnpm build` runs `astro check` then `astro build`; `pnpm test` runs
+  Vitest; `pnpm lint` runs Biome (0 errors / 0 warnings baseline). Run all three before
+  finishing.
 
-- **Global load order in `src/app/layout.tsx`:**
-  `style.css` → `responsive.css` → `accessibility.css` → `footer.css` → `theme.local.css`.
-  External `<link>` tags for Google Fonts, Bootstrap Icons, and Leaflet CSS load before these.
-- **Local brand layer:** `public/assets/css/theme.local.css` loads last to override `:root` tokens (current Sea Navy / warm paper palette) and home hero/search styles.
-- **Route-level stylesheets (raw `<link>` elements):**
-  - `/accessibility` and `/faq`: `accessibility.css`
-  - `/privacy` and `/terms`: `legal.css`
-  - `/budget`: `transparency-v2.css`
-  - `/statistics`: `statistics.css`
-  - `/legislative`: `legislative.css`
-- **Component-scoped styles:** `<style jsx>` appears in `src/app/service-details/[slug]/page.tsx` and `src/components/home/History.tsx`.
-- **Legacy palette debt:** `#0032a0` / `rgba(0, 50, 160, ...)` hardcodes remain in `public/assets/css/style.css`, `public/assets/css/transparency-v2.css`, and `public/assets/css/statistics.css` (plus some tinted shadows in other stylesheets), so the token layer does not fully control every surface.
-- **Unbuilt design spec:** `.impeccable/surfaces/src-app-page-tsx.md` is a proposed home-page concept only; it is not implemented in source.
+## Architectural Boundaries & Phase 2
 
-## Dead/Duplicated Files Registry
-
-| File(s) | Status | Details |
-| --- | --- | --- |
-| `src/app/budget/BudgetCharts.tsx` | Dead | Unused wrapper for `IncomeSourcesChart`/`ExpenditureChart`; nothing imports it. |
-| `src/app/statistics/StatisticsCharts.tsx` | Dead | Unused chart section wrapper; `/statistics` imports chart components directly. |
-| `src/data/navigation.ts` | Dead | `mainNavigation`/`hotlines` are not imported; header/footer hardcode links and use i18n/hotline UI elsewhere. |
-| `public/data/dpwh-projects.json` | Duplicate / dead | Same 118-project dataset as `src/data/dpwh-projects.json` (only trailing newline differs); `/budget` imports the `src/data` copy. |
-| `public/data/competitive-index.json` | Dead | Not imported or fetched; CMCI values are hardcoded in `src/components/charts/Charts.tsx`. `/statistics` only uses the matching DOM id `competitive-index`. |
-| `public/assets/js/*` | Dead | Legacy `dpwh-projects.js`, `statistics-new.js`, and `transparency-v2.js` are not loaded by the app; `transparency-v2.js` still contains old FY2025 demo data. |
-| `public/assets/css/transparency.css` | Dead | No route references it; `/budget` loads `transparency-v2.css`. |
-| Defaults in `src/components/charts/Charts.tsx` | Obsolete / stale | `IncomeSourcesChart` defaults (`88.85`, `69.62`, `158.47`) and `ExpenditureChart` defaults (`42.76`, `13.33`, `11.07`, `0.35`, `67.51`) are legacy FY2025-style values; active budget/statistics pages do not render these charts. |
-
-## Architectural Boundaries & Deferred Decisions
-
-- **Two hosts, two products:** `betterbagac.org` (this repo) is the resident portal. `transparency.betterbagac.org` is a separate config-only fork of `bettergovph/transparency-portal` carrying the FY2027 budget record. The portal links out via `/transparency` (permanent redirect) and navigation links; it must not absorb or merge the record host.
-- **Dormant upstream:** `BetterSolano/bettersolano` (`react-typescript`) is dormant since 2026-01-30. This repo is maintained as its own product; no upstream sync effort is planned.
-- **Deferred platform migration:** migration to **TanStack Start** is the intended target, to be done together with the service-catalog rewrite/unification rather than as a standalone port. Timing and scope remain undecided.
-- **Related unresolved work:** unify the three service catalog files and retire the 3 orphan authored slugs; consolidate duplicated news into one data source; add `app/robots.ts` and `app/sitemap.ts`; resolve the human-review guardrails in `AGENTS.md`.
+- **Two hosts, two products:** `betterbagac.org` (this repo, resident portal) and
+  `transparency.betterbagac.org` (separate config-only fork of `bettergovph/transparency-portal`
+  carrying the FY2027 budget record). `/transparency` permanently redirects to the separate
+  host; never merge or port that code here.
+- **Dormant upstream:** `BetterSolano/bettersolano` (`react-typescript`) is dormant since
+  2026-01-30; this repository is maintained as its own product.
+- **License boundary:** source code MIT; compiled civic content/data CC0 1.0; third-party
+  agency PDFs and marks retain owners' rights.
+- **Phase 2 — `/_review` workbench (not yet implemented):** a local dev-only Astro workbench
+  guarded by `import.meta.env.DEV` and excluded from production `dist/`. It will read staged
+  candidate records from `src/site/content/_staging/`, show target path, source tier, source
+  URL, excerpt, retrieval date, current-vs-proposed diff, and a schema-validated whole-file
+  editor, and write approved records into `src/site/content/` via a dev-only endpoint for a
+  clean `git diff`. Phase 1 ships without `/_review` or `_staging`; all new records require
+  human review via PR until Phase 2 lands.
+- **Backlog:** incrementally verify `unverified-legacy` records with primary sources and fill
+  missing Filipino copy through human-reviewed contributions.

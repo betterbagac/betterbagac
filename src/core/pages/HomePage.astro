@@ -262,8 +262,8 @@ const sourceFilePath =
                   <dt class="text-sm text-ink-muted">
                     {tChrome(lang, "home.population")}
                   </dt>
-                  <dd class="text-right">
-                    <CivicFact payload={populationFact} lang={lang}>
+                  <dd class="min-w-0 max-w-full text-right">
+                    <CivicFact payload={populationFact} lang={lang} class="justify-end">
                       <span class="font-body text-2xl font-semibold tabular-nums text-ink">
                         {populationValue}
                       </span>
@@ -276,8 +276,8 @@ const sourceFilePath =
               revenueFact && (
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                   <dt class="text-sm text-ink-muted">{revenueLabel}</dt>
-                  <dd class="text-right">
-                    <CivicFact payload={revenueFact} lang={lang}>
+                  <dd class="min-w-0 max-w-full text-right">
+                    <CivicFact payload={revenueFact} lang={lang} class="justify-end">
                       <span class="font-body text-2xl font-semibold tabular-nums text-ink">
                         {revenueValue}
                       </span>
@@ -292,8 +292,8 @@ const sourceFilePath =
                   <dt class="text-sm text-ink-muted">
                     {tChrome(lang, "home.dpwhContracts")}
                   </dt>
-                  <dd class="text-right">
-                    <CivicFact payload={contractsFact} lang={lang}>
+                  <dd class="min-w-0 max-w-full text-right">
+                    <CivicFact payload={contractsFact} lang={lang} class="justify-end">
                       <span class="font-body text-2xl font-semibold tabular-nums text-ink">
                         {contractsValue}
                       </span>

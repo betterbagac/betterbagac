@@ -1,61 +1,51 @@
 ---
 name: BetterBagac
-description: A resident-facing civic reading room for the Municipality of Bagac, Bataan, built on a coastal Bagac palette.
+description: A resident-facing civic reading room for the Municipality of Bagac, Bataan, built on the Plaza & Baldosa Las Casas heritage palette.
 colors:
-  sea-navy: "#0a3d5c"
-  sea-navy-dark: "#062a41"
-  sea-mid: "#0f5375"
-  sea-deep: "#06364f"
-  sea-glass: "#7eb8b0"
-  flag-yellow: "#fcd116"
-  flag-ink: "#6b5000"
-  narra: "#5b3a24"
-  verified-green: "#0A7C5E"
-  alert-red: "#D62828"
-  reference-blue: "#0B5C8F"
-  marker-amber: "#F77F00"
-  marker-amber-ink: "#9A4E00"
-  reading-white: "#FFFFFF"
-  shore: "#f7f2e8"
-  shore-edge: "#e8dcc6"
-  hairline: "#e7e1d6"
-  ink: "#1A1A1A"
-  ink-muted: "#666666"
-  night-watch: "#052a3d"
-  slate-footer: "#1A1A1A"
+  lime-plaster: "#F6F1E7"
+  piedra-stone: "#EAE0CE"
+  warm-paper: "#FCF9F2"
+  narra: "#2B1D14"
+  stone-muted: "#5E4B3C"
+  stone-rule: "#D6C6AC"
+  baldosa-terracotta: "#9A3D24"
+  baldosa-press: "#7A2E1A"
+  aged-brass: "#B08D4F"
+  herb-verified: "#1F5E48"
+  toasted-ochre: "#8A4610"
+  alert-vermilion: "#B82924"
 typography:
   display:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "'Newsreader Variable', Georgia, serif"
     fontSize: "2.5rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "'Newsreader Variable', Georgia, serif"
     fontSize: "2rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "'Newsreader Variable', Georgia, serif"
     fontSize: "1.5rem"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontWeight: 600
+    lineHeight: 1.3
   body:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "'IBM Plex Sans', sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "'IBM Plex Sans', sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.05em"
 rounded:
-  container: "6px"
-  control: "4px"
-  chip: "2px"
+  container: "3px"
+  control: "2px"
+  stamp: "2px"
   circle: "50%"
 spacing:
   xs: "8px"
@@ -63,389 +53,320 @@ spacing:
   md: "24px"
   lg: "32px"
   xl: "48px"
-  container: "1200px"
+  container: "72rem"
 components:
   button-primary:
-    backgroundColor: "{colors.sea-navy}"
-    textColor: "{colors.reading-white}"
+    backgroundColor: "{colors.baldosa-terracotta}"
+    textColor: "{colors.warm-paper}"
     rounded: "{rounded.control}"
-    padding: "11px 22px"
+    padding: "10px 18px"
   button-primary-hover:
-    backgroundColor: "{colors.sea-navy-dark}"
-    textColor: "{colors.reading-white}"
+    backgroundColor: "{colors.baldosa-press}"
+    textColor: "{colors.warm-paper}"
     rounded: "{rounded.control}"
-    padding: "11px 22px"
-  button-secondary:
-    backgroundColor: "{colors.reading-white}"
-    textColor: "{colors.sea-navy}"
-    rounded: "{rounded.control}"
-    padding: "11px 22px"
+    padding: "10px 18px"
   card:
-    backgroundColor: "{colors.reading-white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.warm-paper}"
+    textColor: "{colors.narra}"
     rounded: "{rounded.container}"
     padding: "24px"
   input:
-    backgroundColor: "{colors.reading-white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.warm-paper}"
+    textColor: "{colors.narra}"
     rounded: "{rounded.control}"
-    padding: "12px"
+    padding: "10px 12px"
   badge:
-    backgroundColor: "{colors.shore}"
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.chip}"
+    backgroundColor: "{colors.piedra-stone}"
+    textColor: "{colors.stone-muted}"
+    rounded: "{rounded.stamp}"
     padding: "4px 8px"
-  chip:
-    backgroundColor: "{colors.shore}"
-    textColor: "{colors.sea-navy}"
-    rounded: "{rounded.chip}"
-    padding: "6px 12px"
+  civic-fact-stamp:
+    backgroundColor: "{colors.piedra-stone}"
+    textColor: "{colors.stone-muted}"
+    rounded: "{rounded.stamp}"
+    padding: "2px 6px"
 ---
 
-# Design System: BetterBagac
+# Design System: BetterBagac — Plaza & Baldosa
 
 ## Overview
 
-**Creative North Star: "The Municipal Reading Room."**
-**Brand direction: "Coast leads, Las Casas supports."**
+**Creative North Star: "Las Casas Heritage Civic Reading Room."**
+**Brand direction: "Plaza & Baldosa" — warm plaster and stone underfoot, Narra timber ink,
+Baldosa terracotta and Aged Brass accents.**
 
-BetterBagac is a reading room, not a storefront. The system treats every page as a counter where
-a resident can sit down with one thing — a service, a contract row, an ordinance, a figure — and
-leave knowing where it came from. The active brand layer is `public/assets/css/theme.local.css`,
-loaded after the base stylesheets, paired with the palette and configuration in
-`src/data/site.config.ts`. The Bagac coast leads: Sea Navy and Sea Deep carry structure, Sea
-Glass draws faded contour lines, and a warm Shore ground carries reading. Las Casas supports
-rather than replaces that coastal civic system: a plaster-like Shore wall and a Narra timber eave
-sit inside the reading room instead of becoming a separate historical theme.
+BetterBagac is a reading room, not a storefront and not a resort brochure. The system borrows
+the material calm of Bagac's Las Casas Filipinas de Acuzar heritage streetscape — lime plaster
+walls, piedra stone banding, terracotta floor tiles, Narra timber, and capiz-shell window
+patterns — and lowers it into a quiet civic desk where a resident can sit with one service, one
+contract row, one ordinance, or one figure and leave knowing where it came from. Bagac's local
+*Lumbak + Tagak* (twin coastal hills and white herons) and *Bakaw* mangrove folklore are used as
+restrained engraved motifs, never as spectacle.
 
-The voice is plain and neighborly. Type is one family at honest sizes, never decoratively
-scaled; spacing is tight within a group and generous between them, so a section reads as a
-paragraph rather than a card grid. Flag Yellow is used the way a librarian uses a highlighter:
-a small mark that points at one thing, never a surface, never a paragraph. Narra is timber trim,
-not text. Nothing is glossy, nothing floats, and nothing is animated for its own sake — the room
-is already loud enough with the material it holds.
-
-Bilingualism is a visual constraint, not a feature: Filipino strings run longer than English
-ones, so components are sized for the longer language first, and no headline, chip, or button
-may depend on English word lengths.
+The palette and typography are declared once in `src/site/theme.css`, mapped into Tailwind CSS
+v4 through `@theme inline` in `src/styles/global.css`, and bound to the local shadcn/ui tokens
+used inside interactive islands. `src/core/` consumes only semantic variables and never
+contains Bagac copy or hex literals; the Plaza & Baldosa expressions live in `src/site/`. The
+voice is plain and neighborly. Bilingualism is a visual constraint: Filipino strings run longer
+than English, so components are sized for the longer language first, and no headline, chip, or
+button depends on English word lengths.
 
 **Key Characteristics:**
-- Coast-led palette: Sea Navy family for structure, warm Shore paper for reading, Sea Glass for
-  contour and chart accents, Flag Yellow as a mark only, Narra as timber trim.
-- Flat at rest across standard content, with one shipped exception: the home hero search panel
-  is a Shore plaster wall under a Narra timber eave with an elevated shadow on desktop,
-  collapsing below 768px.
-- Three corner steps only — container, control, chip — plus true circles.
-- One type family in five roles; hierarchy from weight and size, never a second face.
+- Warm lime-plaster ground with alternating Piedra Stone and Warm Paper surfaces.
+- Baldosa Terracotta as the single active accent; Aged Brass as decorative trim only.
+- Three type families with strict jobs: Newsreader (headings), IBM Plex Sans (body/UI),
+  IBM Plex Mono (IDs, fiscal years, dates, provenance stamps).
+- Architectural precision at 3px / 2px corners plus true 50% circles; zero resting shadows on
+  content cards.
+- Minimal engraved motifs from `src/site/motifs/`: 4px terracotta cornice, Capiz search frame,
+  *Lumbak + Tagak* divider, and the *OriginCard* folklore marginalia.
 - Every surface legible at 4.5:1 for text, before any aesthetic question is asked.
 
 ## Colors
 
-A coastal civic palette: cool Sea Navy for structure, warm Shore paper for the reading ground,
-Sea Glass for contour and chart accents, Flag Yellow as a decorative mark, and Narra as heritage
-timber trim. `theme.local.css` overrides the base `:root` tokens for the active brand; tertiary
-status colors are inherited from `style.css`.
+The active palette lives in `src/site/theme.css` (`--bg-ground`, `--bg-band`, `--bg-surface`,
+`--ink`, `--ink-muted`, `--border`, `--accent`, `--accent-hover`, `--accent-brass`,
+`--status-ok`, `--status-warn`, `--status-alert`) and is mirrored into the
+`src/site/municipality.config.ts` chart palette.
 
 ### Primary
-- **Sea Navy** (`#0a3d5c`, `--color-primary`): the structural color. Site title, links, table
-  headers, icon color, primary buttons, and focus borders. It carries large areas such as table
-  heads and structural bands without losing its authority.
-- **Sea Navy Dark** (`#062a41`, `--color-primary-dark`): the pressed state of Sea Navy. Hover on
-  primary buttons and active links. Never a resting color.
-- **Sea Mid** (`#0f5375`, `--color-secondary`): the second structural stop. Used alongside Sea
-  Navy in pairings and charts, and on secondary structural surfaces.
-- **Sea Deep** (`#06364f`, `--sea-deep`): the home hero's water band. Deeper than Sea Navy so
-  the hero reads as a distinct coastal stage rather than another page header.
-- **Sea Glass** (`#7eb8b0`, `--sea-glass`): faded contour lines along the foot of the hero and a
-  chart series color. An illustrative accent, not body text.
 
-### Accent / Heritage Marks
-- **Flag Yellow** (`#fcd116`, `--flag`): a decorative mark, never body text. The shipped use is
-  the 40px × 3px underline under `.home-section-header h2`. It may cover a small decorative
-  element — a badge, rail, underline, or icon — and never a card, band, or paragraph.
-- **Flag Ink** (`#6b5000`, `--flag-ink`): readable yellow-brown text on light paper when a
-  yellow accent must carry words.
-- **Narra** (`#5b3a24`, `--narra`): the timber eave accent above the home hero search wall, and
-  the source of the warm `rgba(91, 58, 36, ...)` tints on the hero's quick-link tags. Heritage
-  trim, not body copy.
+- **Lime Plaster** (`#F6F1E7`, `--bg-ground`): the primary reading ground and page background.
+  Warm, paper-like, easy on long reading sessions.
+- **Piedra Stone** (`#EAE0CE`, `--bg-band`): alternating section bands, the hero ground, the
+  sticky header's active/hover fills, and quiet inset panels.
+- **Warm Paper** (`#FCF9F2`, `--bg-surface`): cards, tables, popovers, forms, and the reading
+  surface that sits on the ground.
+- **Narra** (`#2B1D14`, `--ink`): primary ink for headings, body copy, table text, and the
+  footer ground. A dark timber, never pure black.
+- **Stone Muted** (`#5E4B3C`, `--ink-muted`): secondary text, captions, breadcrumbs, metadata,
+  dates, and labels.
+- **Stone Rule** (`#D6C6AC`, `--border`): 1px structural hairlines for cards, tables, and
+  dividers.
 
-### Tertiary Status (inherited from style.css)
-- **Verified Green** (`#0A7C5E`): confirmation and completion — verified records, open offices,
-  completed process steps, progress fills. Deep enough to hold white text at 4.5:1.
-- **Alert Red** (`#D62828`): emergency and destructive context only — hotline bar, required-field
-  marks, download formats. Never used for brand emphasis.
-- **Reference Blue** (`#0B5C8F`): informational metadata — source notes, dates, neutral badges.
-  Cooler and quieter than Sea Navy so it reads as annotation rather than structure.
-- **Legacy Marker Amber** (`#F77F00`) and **Marker Amber Ink** (`#9A4E00`): base tokens
-  (`--color-accent`, `--color-accent-ink`) that remain unoverridden in `style.css`. Use them
-  only where legacy components still reference them; new brand emphasis uses Flag Yellow / Flag
-  Ink or Sea Navy.
+### Accent & Heritage Marks
 
-### Neutral
-- **Reading White** (`#FFFFFF`): the page itself and every standard card surface.
-- **Shore** (`#f7f2e8`, `--color-bg-alt` / `--shore`): the warm paper ground. Alternating
-  section bands, table row hover, inset panels, and the resting fill for chips and badges. It is
-  also the plaster-wall color of the home hero search panel. Depth here comes from tone, not
-  shadow.
-- **Shore Edge** (`#e8dcc6`, `--shore-edge`): the 1px outline of the hero's plaster search wall.
-- **Hairline** (`#e7e1d6`, `--color-hairline`): the 1px border that separates a card from the
-  page.
-- **Ink** (`#1A1A1A`): body text and headings inside content. Never pure black.
-- **Ink Muted** (`#666666`): secondary text — descriptions, captions, breadcrumbs, timestamps.
-  The floor of the neutral scale; nothing lighter carries body copy.
-- **Night Watch** (`#052a3d`, `--color-night-watch`): the live information strip under the
-  header (rates, weather, date/time). Darker than the hero so the strip reads as instrumentation,
-  not content.
-- **Slate Footer** (`#1A1A1A`): the footer ground, with white at 50–80% opacity for its text.
+- **Baldosa Terracotta** (`#9A3D24`, `--accent`): the single primary accent — primary
+  buttons, active controls, link hover, focus borders, and the 4px header cornice.
+- **Baldosa Press** (`#7A2E1A`, `--accent-hover`): pressed and hover state for terracotta
+  actions. Never a resting color.
+- **Aged Brass** (`#B08D4F`, `--accent-brass`): decorative engraved motif strokes, fine
+  cornice accents, and the OriginCard corner ring. Never body text.
+
+### Status
+
+- **Herb Verified** (`#1F5E48`, `--status-ok`): verified provenance dots, completed DPWH
+  projects, and confirmed records.
+- **Toasted Ochre** (`#8A4610`, `--status-warn`): ongoing projects, partial-service notices,
+  and records awaiting verification.
+- **Alert Vermilion** (`#B82924`, `--status-alert`): emergency hotline strip, destructive
+  states, and error alerts only. Never brand emphasis.
 
 ### Chart Palette
-`src/data/site.config.ts` owns `chartPalette`, the categorical series colors in draw order:
 
-1. Sea Navy `#0A3D5C`
-2. Flag Yellow `#FCD116`
-3. Verified Green `#0A7C5E`
-4. Reference Blue `#0B5C8F`
-5. Sea Mid `#0F5375`
-6. Sea Glass `#7EB8B0`
-7. Narra `#5B3A24`
-8. Flag Yellow, deep `#C9A227`
-9. Reference Blue, light `#8CACF3`
-10. Flag Ink `#9A4E00`
+`src/site/municipality.config.ts` owns `chartPalette` in draw order so charts stay aligned
+with the Plaza & Baldosa palette:
 
-Charts render to a canvas, so they cannot read CSS custom properties; keeping the ramp in
-`site.config.ts` is what keeps a fork's charts aligned with the CSS palette.
+1. Baldosa Terracotta `#9A3D24`
+2. Narra `#2B1D14`
+3. Herb Verified `#1F5E48`
+4. Aged Brass `#B08D4F`
+5. Civic Slate `#3D5A6C`
+6. Clay `#C26D3A`
+7. Stone Muted `#5E4B3C`
+8. Sage `#7A8C6E`
 
 ### Named Rules
-**The Flag Rule.** Flag Yellow is a mark, not a surface or body text. It may appear as a small
-decorative element such as the 40px section-heading underline, never as a card, band, or
-paragraph. If yellow has to carry words, the words are set in Flag Ink. Narra is timber trim,
-not reading copy.
 
-**The Two-Temperature Rule.** Structure is always cool Sea Navy; the reading ground is always
-warm Shore. Attention marks use the Flag Yellow / Flag Ink family; status greens and reds
-describe a record's state, never the brand's mood.
+**The Single Accent Rule.** Baldosa Terracotta is the only active brand accent. Aged Brass is
+trim and motif stroke only; status colors describe a record's state, never the brand's mood.
+Never scatter raw hex values in components — consume the semantic variables.
+
+**The Flat-at-Rest Rule.** Content cards, tables, and panels rest flat on Warm Paper with a 1px
+Stone Rule border. Depth comes from Lime Plaster / Piedra Stone banding and 2px Narra rule
+dividers, not resting shadows.
 
 ## Typography
 
-**Display Font:** Inter (with `sans-serif`)
-**Body Font:** Inter (with `sans-serif`)
+Self-hosted via `@fontsource`, imported in `src/styles/global.css`:
 
-**Character:** one family, five roles, no exceptions. Inter's tall x-height keeps Filipino and
-English copy equally readable at 14–16px, and its tabular figures keep a 118-row contract table
-from wobbling. Hierarchy is built by weight and size — 700 for headings, 600 for controls and
-labels, 400 for reading — never by a second typeface.
+- **Display — Newsreader** (`@fontsource-variable/newsreader`, `--font-display`): headings
+  only (`h1`–`h3`, card titles, section titles). An editorial serif with optical size; never
+  paired with a second serif.
+- **Body & UI — IBM Plex Sans** (`@fontsource/ibm-plex-sans`, `--font-body`): body copy,
+  navigation, controls, tables, and labels. Use `font-variant-numeric: tabular-nums`
+  (`tabular-nums`) for figures, fees, populations, fiscal amounts, and peso columns so values
+  do not wobble.
+- **Identifiers & Stamps — IBM Plex Mono** (`@fontsource/ibm-plex-mono`, `--font-mono`):
+  record IDs, contract IDs, fiscal years, dates, eyebrow micro-labels, and provenance stamps
+  (`BLGF · 2026-11-09`, `Source pending verification`). Never used for reading paragraphs.
 
 ### Hierarchy
-- **Display** (700, `2.5rem`/40px, 1.2, −0.02em): page and hero headlines. Centered only inside
-  the hero band; left-aligned everywhere else.
-- **Headline** (700, `2rem`/32px, 1.2): section headings and page-header titles.
-- **Title** (700, `1.5rem`/24px, 1.2): card titles, subsection headings.
-- **Body** (400, `1rem`/16px, 1.6): all reading copy, capped near 70ch inside `.container`.
-- **Label** (600, `0.75rem`/12px, 0.05em tracking, uppercase): badges, overline labels, table
-  column headers, stat captions. Uppercase is reserved for labels and never used for sentences.
+
+- **Display** (Newsreader 600, `2.5rem`–`3rem`/40–48px tight): homepage hero and major page
+  titles.
+- **Headline** (Newsreader 600, `1.5rem`–`2rem`): section headings and card group titles.
+- **Title** (Newsreader 600, `1.125rem`–`1.5rem`): card titles and subsection headings.
+- **Body** (IBM Plex Sans 400, `1rem`/16px, 1.6): reading copy, capped near 70ch.
+- **Label** (IBM Plex Sans 600 or IBM Plex Mono 500, `10–12px`, uppercase with `0.08em`–
+  `0.16em` tracking): badges, stamps, overline labels, table column headers. Uppercase is
+  reserved for labels and never used for sentences.
 
 ### Named Rules
-**The Single Voice Rule.** One family carries every role, in both languages. A second face — a
-serif for headings, a mono for numbers — is out of scope for this system; if hierarchy is not
-reading clearly, fix the size and weight steps.
 
-**The Honest Figure Rule.** Numbers that a resident may compare (fees, populations, contract
-amounts, dates) are set in tabular figures and never letter-spaced.
+**The Three-Face Rule.** Newsreader for headings, IBM Plex Sans for reading and UI, IBM Plex
+Mono for identifiers/dates/stamps. No other typeface is introduced.
+
+**The Honest Figure Rule.** Every comparable number (fees, populations, contract amounts,
+dates) is set in tabular figures and paired with its source or provenance stamp.
 
 ## Layout
 
-A single 1200px reading column (`.container`) with 24px gutters, centered, on every page. Content
-inside it either runs full width (prose, tables) or splits into an auto-fitting grid — 2-up from
-300px, 3-up from 250px, 4-up from 200px — so cards reflow without a bespoke breakpoint per page.
+A centered reading column (`max-w-6xl`, 72rem / 1152px) with `16px` (`px-4`) gutters on
+mobile. Prose is capped near `max-w-3xl` / `max-w-prose` for legibility. Interior layouts use
+CSS grid: a main column with an optional `18rem` sidebar from `lg`, 2-up from `sm`, and
+single-column fallback on narrow screens. Vertical rhythm follows an 8 / 16 / 24 / 32 / 48px
+scale: sections use `py-8`–`py-10`, cards use `p-4`–`p-6`, related fields are `8px` apart and
+separated from the next group by `24px`.
 
-Vertical rhythm comes from a five-step spacing scale: 8 / 16 / 24 / 32 / 48px. A section is 48px
-of padding above and below its band; a card is 24px internally; a group of related fields is 8px
-apart and 24px from the next group. Space above a heading always exceeds the space below it, so a
-heading binds to its paragraph rather than floating between blocks.
-
-Bands alternate Reading White and Shore to carry the page's structure without adding rules or
-shadows. The header is sticky (white, hairline shadow), the live information strip sits below it
-in Night Watch, and the footer closes the page in Slate Footer.
-
-Responsive behavior is compositional, not merely narrower: the service sidebar drops from 2/1
-columns to a single column below 991px, and multi-column card grids fall to one column below
-768px. Type steps down at 575px rather than shrinking uniformly.
+A sticky header sits over the page with a 4px Baldosa cornice band beneath it. The header
+carries the logo, desktop navigation, a Transparency `<details>` menu (Budget overview +
+external Public record ↗), and an always-visible `EN | FIL` static language toggle. On small
+screens, navigation collapses into a CSS-only `<details>` menu while `EN | FIL` stays visible.
+Bands alternate Lime Plaster, Piedra Stone, and Warm Paper to carry structure without rules
+or shadows.
 
 ## Elevation & Depth
 
-Flat at rest across standard content, lifted on interaction. Interior cards are Reading White or
-Shore rectangles separated by a single Hairline border; depth comes first from tone and border
-weight. Shadows respond to a pointer, focus, or sticky chrome over scrolling content, and should
-be tinted with Sea Navy rather than neutral black where updated.
+Flat at rest across all content. Cards are Warm Paper rectangles with a single 1px Stone Rule
+border; depth comes from tonal banding (Lime Plaster, Piedra Stone, Warm Paper) and 2px Narra
+rules. Hover lifts interactivity with a border swap to Baldosa Terracotta (`#9A3D24`) and
+subtle fill movement toward `#FFFFFF`, not a drop shadow. Overlays (popovers, search dialog)
+use a border and a restrained shadow only because they must detach from the page they cover.
 
-### Shipped Hero Treatment
-The home hero is the one composed exception, defined in `public/assets/css/theme.local.css`:
-
-- **Water band:** `.home-hero-v2` uses Sea Deep (`--sea-deep`) as its ground.
-- **Contour lines:** `.home-hero-v2::before` lays faded Sea Glass contour lines along the bottom
-  190px of the hero, drawn from a Sea Glass data-URI SVG at 0.1–0.32 stroke opacity and masked
-  to fade upward.
-- **Plaster wall:** on desktop, `.home-hero-v2-search` is a Shore (`--shore`) panel with a 1px
-  Shore Edge border, a 2px chip radius, 32px internal padding, and an elevated shadow
-  (`0 24px 48px rgba(3, 24, 36, 0.32)`). The search box inside the wall removes its own shadow.
-- **Timber eave:** `.home-hero-v2-search::before` places a Narra timber eave across the top of
-  the wall (10px tall, top −2px, overhanging 18px each side) with its own shadow
-  (`0 8px 18px rgba(3, 24, 36, 0.4)`).
-- **Mobile collapse:** below 768px, the wall drops to a transparent, borderless panel with no
-  shadow and zero padding, while the Narra eave stays as a shorter 8px strip with a smaller
-  shadow.
-- **Section mark:** `.home-section-header h2` carries a 40px × 3px Flag Yellow underline mark
-  offset 10px below the heading text.
-
-### Shadow Vocabulary
-- **Hairline rest** (`box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05)`): the sticky header only. The
-  smallest shadow in the system.
-- **Panel rest** (`box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1)`): dropdown menus and overlays that
-  must detach from the page because they cover it.
-- **Card lift** (`box-shadow: 0 4px 16px rgba(0, 50, 160, 0.1)`): hover on a clickable card,
-  paired with a 2–4px translate. The base stylesheet still carries a legacy blue tint; the
-  intended direction is a Sea Navy tint (see Known Drift).
-- **Focus ring** (`box-shadow: 0 0 0 3px rgba(0, 50, 160, 0.1)`): focus on inputs together with
-  a Sea Navy border. The tint is still legacy blue in the base stylesheet.
-- **Hero wall** (`box-shadow: 0 24px 48px rgba(3, 24, 36, 0.32)`): desktop home search panel
-  only.
-- **Hero eave** (`box-shadow: 0 8px 18px rgba(3, 24, 36, 0.4)`; `0 6px 12px rgba(3, 24, 36, 0.35)`
-  on mobile): the Narra timber eave only.
-
-### Named Rules
-**The Flat-at-Rest Rule.** Except for the shipped home hero plaster wall and Narra eave, a
-surface at rest has a border, not a shadow. If depth is needed without interaction, use a Shore
-fill or a 1px Hairline — never a resting drop shadow.
-
-**The One Lift Rule.** Hover may raise a card by 2–4px and deepen its shadow; nothing else moves.
-No parallax, no scale, no shadow that appears on content the pointer is not over. The hero's
-resting shadow belongs to the hero composition, not to interior cards.
-
-**The Hero Exception Rule.** The Sea Deep water band, Sea Glass contour lines, Shore plaster
-wall, and Narra timber eave are hero-only treatments. They do not spread to page headers or
-interior cards.
+Focus rings are a crisp `2px` Baldosa Terracotta outline with `2px` offset, or
+`ring-2 ring-[var(--accent)] ring-offset-2`. Transitions are short (`duration-150` / 120ms)
+color and border changes. There are no scroll-hiding reveal animations, parallax effects, or
+glassmorphism.
 
 ## Shapes
 
-Three corner steps, no exceptions: containers and cards at 6px, controls (buttons, inputs,
-selects) at 4px, chips and badges at 2px. Perfect circles (50%) are reserved for genuinely round
-objects — step numbers, icon buttons, status dots, avatars. The hero search wall uses the 2px
-chip step.
+**The Three-Step Rule.** Corners stay on three steps, with 50% reserved for true circles:
 
-The tightening is deliberate: the room reads as printed material rather than as an app.
-Rectangles with a slight soften hold dense tables and long list rows better than 12–16px cards,
-and the smaller step keeps nested shapes from looking inflated. Nested elements take the same
-step as their role, not a smaller one: a badge inside a card is still 2px.
+- **Containers / cards:** `3px` (`--radius-container`)
+- **Controls (buttons, inputs, tabs) and stamps/badges:** `2px` (`--radius-control` /
+  `--radius-stamp`)
+- **Circles:** `50%` only for true round objects — status dots, step numbers, decorative rings
 
-Borders are 1px Hairlines or Sea Navy at focus. A 2px border is reserved for the outline button
-family, and no surface uses a colored side stripe as its identity — state is carried by fill,
-border color, or a leading icon.
+Nested elements take the same step as their role, not a smaller one. Borders are 1px Stone Rule
+or 2px/4px accent rules where specified. Colored side stripes above 1px never stand in for
+category or state except the specified OriginCard 4px terracotta rule and the 4px header
+cornice.
 
-### Named Rules
-**The Three-Step Rule.** 6 container, 4 control, 2 chip, plus true circles. If a value is not on
-this list, it is a defect, not a variation.
+## Motifs & Components
 
-**The No-Stripe Rule.** A colored left or right border above 1px never stands in for state or
-category. Use the fill, the border color, or the icon.
+### Bagac Motif Pack (`src/site/motifs/`)
 
-## Components
+- **HeaderCornice.astro** — the 4px Baldosa Terracotta cornice band beneath the sticky header,
+  with a fine Aged Brass repeating tick pattern; rendered by `Header.astro` (enabled by
+  `showCornice`).
+- **SearchFrame.astro** — a subtle Capiz-shell window-lattice backdrop (SVG geometric lattice
+  in low-opacity Stone Rule and Aged Brass) framing only the homepage errand counter search
+  area.
+- **MotifDivider.astro** — a minimal single-line engraving of *Lumbak* (twin coastal hills
+  curving around Bagac Bay) and *Tagak* (white herons in flight), drawn in Narra, Terracotta,
+  and Brass with an optional mono caption. Used as a quiet section divider on the homepage.
+- **OriginCard.astro** — the bilingual "Why It's Called Bagac" marginalia card rendered from
+  the `history` collection's `originCard`: Warm Paper, 3px container radius, 4px terracotta left
+  rule, brief corner ring, body copy in Stone Muted, and a mono stamp reading
+  `Local Folklore · Oral History` / `Lokal na Kuwentong-Bayan · Oral na Kasaysayan`.
 
 ### Buttons
-- **Shape:** 4px control radius, 2px transparent border that becomes the outline color, 11px/22px
-  padding, 14px label at 600 weight, 8px icon gap.
-- **Primary:** Sea Navy fill with Reading White text; hover presses to Sea Navy Dark, lifts 2px,
-  and deepens the blue-tinted shadow. Always a single primary action per view.
-- **Secondary:** Reading White fill, Sea Navy text, 20%-opacity Sea Navy border; hover adds a 4%
-  Sea Navy wash and a full-strength border.
-- **Small:** 7px/14px padding at 13px when a button sits inside a card or a table row.
-- **Disabled:** 45% opacity, `not-allowed` cursor, no lift, no shadow.
 
-### Chips (hotline and quick-link pills)
-- **Style:** translucent white on the red hotline bar, Shore on white, 2px radius, 4–6px vertical
-  padding, one leading icon at 12px, white or Sea Navy text. Inside the hero plaster wall, the
-  quick-link tags use a warm Narra tint (`rgba(91, 58, 36, 0.07)`) with Sea Navy text.
-- **State:** hover raises the translucent fill and lightens the text; hero quick links deepen
-  the warm tint to 0.13 and add a 0.2 Narra border. Chips are never selected toggles — they are
-  destinations.
+- **Primary:** Baldosa Terracotta fill with Warm Paper text, 2px control radius, 2px
+  transparent border, padding ~`10px 18px`, 14px label at 500/600 weight. Hover/press swaps to
+  Baldosa Press (`#7A2E1A`).
+- **Secondary/outline:** Warm Paper fill, Narra/ink text, 1px Stone Rule border; hover borders
+  Baldosa Terracotta and text turns terracotta.
+- **Focus:** visible 2px terracotta ring with offset; disabled states use reduced opacity and
+  `not-allowed`.
 
-### Cards / Containers
-- **Corner Style:** 6px.
-- **Background:** Reading White on white or on Shore bands.
-- **Shadow Strategy:** none at rest (see Elevation & Depth).
-- **Border:** 1px Hairline; hover swaps the border to Sea Navy on clickable cards.
-- **Internal Padding:** 24px at rest, 16px when a card sits in a dense list.
+### Cards & Stamps
 
-### Inputs / Fields
-- **Style:** Reading White, 1px Hairline border, 4px radius, 12px padding, 16px text, Ink color;
-  placeholders in Ink Muted (never a lighter grey).
-- **Focus:** Sea Navy border plus a 3px Sea Navy 10%-opacity ring; the outline is removed only
-  because the ring replaces it. Inside the hero plaster wall, the search box uses a
-  Narra-tinted border (`rgba(91, 58, 36, 0.18)`, focus 0.4) and no shadow.
-- **Error / Disabled:** a disabled field drops to Shore with Ink Muted text and `not-allowed`
-  cursor; the required marker is Alert Red and is never the only signal.
+- **Cards:** Warm Paper, 3px radius, 1px Stone Rule, `16–24px` padding, no resting shadow;
+  clickable cards hover to a terracotta border.
+- **Service cards:** show bilingual title/description, category/office, and an explicit
+  `Online / Filipizen ↗` stamp for external billing services; internal cards link to
+  `/service-details/<slug>`.
+- **CivicFact stamp:** a quiet inline mono pill on Piedra Stone with a 1.5px status dot (Herb
+  Verified for sourced facts, Toasted Ochre for pending/unverified-legacy), 2px stamp radius,
+  and terracotta hover. Clicking/tapping opens the one shared `CivicFactPopover` island.
+- **Online / status badges:** 2px radius, 10–12px uppercase mono/sans label, on a soft tint of
+  their own hue; never a solid bright chip.
 
-### Navigation
-- **Header:** white, sticky, 16px vertical padding, hairline shadow. Site title in Sea Navy at
-  24px/700 with the logo to its left, tagline beneath in Ink Muted at 14px.
-- **Links:** Ink at 500 weight, 24px gaps, hover and active both resolve to Sea Navy; the
-  current section is state, not decoration, so no underline or bar is added.
-- **Dropdowns:** white panel, 6px radius, 4px/8px shadow, 220px minimum width, Shore hover row.
-  Open on hover and on focus-within so keyboard users reach the same items.
-- **Mobile:** a single menu toggle replaces the row; the language selector stays visible because
-  switching language is a primary action, not a settings detail.
+### Navigation & Wiki Action Bar
 
-### Data Tables
-- **Style:** full-width, collapsed borders, Sea Navy header row with Reading White 600-weight
-  labels, 16px cell padding, hairline row dividers, Shore row hover. Numbers align right in
-  tabular figures; text stays left.
+- **Header:** Lime Plaster ground, 1px Stone Rule bottom border, sticky, logo at left,
+  primary links (`Services`, `Government`, `Statistics`), Transparency `<details>` dropdown,
+  secondary links (`Legislative`, `Data sources`, `Contact`), and static `EN | FIL` toggle.
+  Active pages use a Piedra Stone fill with terracotta text; no underline decoration.
+- **WikiActionBar:** compact Piedra Stone strip at the top of content pages with
+  `Read · Edit this page · View history · Report issue`, linking to GitHub blob/edit/history/
+  issue URLs built from the record's exact file path.
+- **Mobile menu:** CSS-only `<details>` with full-width stacked links; language toggle remains
+  visible outside the menu.
 
-### Badges
-- **Style:** 2px radius, 12px uppercase 600 label, 4px/8px padding, on a 10%-strength tint of its
-  own hue (green on green, amber on amber, blue on blue). Text is always the ink variant of that
-  hue, never the mid-tone.
+### Data Tables & Charts
+
+- **Tables:** full-width, Warm Paper surface, mono uppercase column headers in Stone Muted,
+  right-aligned tabular figures, 1px Stone Rule row dividers, Piedra Stone row hover. Status
+  cells use the Herb Verified / Toasted Ochre / outline badge system.
+- **DPWH table island:** shadcn-style Tabs (`All`, `Roads & Bridges`, `Flood Control`,
+  `Buildings`, `Water Supply`), text filter input, tabular peso cost column, per-row
+  `<CivicFact>` provenance trigger, and "Load more" pagination.
+- **Charts (`StatsCharts` island):** Chart.js bar/line charts using the 8-color chart palette,
+  visible axes in Stone Muted tones, tabular tooltips, and no hardcoded fallback values.
+- **LiveStatusBar island:** honest `Loading…`, timestamped `Live`, and `Unavailable` + `Retry`
+  states for Open-Meteo weather and Frankfurter USD→PHP.
+
+### Ten Doors Grid
+
+Homepage and `/services` present the 10 canonical categories in a 5×2 grid with Roman numerals
+(`I`–`X`), category name in Newsreader, count stamp in mono, and a 1px Stone Rule lattice.
+Every cell links to its category page; no dead cells.
+
+### OriginCard / Folklore Card
+
+The OriginCard is the one wide terracotta left-rule exception. It explicitly stamps the content
+as local folklore and oral history, never presenting *Lumbak + Tagak* or *Bakaw* etymology as
+official record.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep one structural Sea Navy family and let Shore bands create separation.
-- **Do** keep every corner on the 6 / 4 / 2 scale, with 50% only for true circles.
+
+- **Do** consume tokens from `src/site/theme.css` through Tailwind utilities and shadcn
+  variables rather than scattering hex values.
+- **Do** keep `src/core/` free of Bagac copy, Bagac hex literals, and cultural imagery; put all
+  municipality expression in `src/site/`.
+- **Do** keep corners on the 3px / 2px / 50% scale and keep content cards flat at rest.
 - **Do** size components for the longer Filipino string, then check English.
-- **Do** give every figure a visible source and a date near it; the type system supports
-  annotation, so use it.
-- **Do** keep text at 4.5:1 and placeholder text at 4.5:1 — placeholders are text.
-- **Do** reserve the Sea Deep water band, Sea Glass contour lines, Shore plaster wall, and Narra
-  eave for the home hero, and keep Flag Yellow to small marks.
+- **Do** give every figure a visible source/provenance stamp and date near it.
+- **Do** keep text contrast at 4.5:1 and make focus rings clearly visible.
+- **Do** keep static reading pages 0-KB-JS and hydrate only the focused React islands.
 
 ### Don't:
-- **Don't** use Flag Yellow as a surface, a band, or body text; use Flag Ink when yellow must
-  carry words.
-- **Don't** add a colored side stripe (border-left/right above 1px) to a card, list item, or
-  alert.
-- **Don't** put a resting drop shadow on an interior card, and don't make a shadow neutral grey
-  when it does appear — tint it with Sea Navy. The shipped hero wall and eave are the only
-  resting-shadow exceptions.
-- **Don't** introduce gradient text, glass panels, or blur as decoration; the home hero is a Sea
-  Deep water band with contour lines and a Shore plaster wall, not a glassmorphic panel.
-- **Don't** build a second typeface or use monospace as a "technical" costume — tabular figures
-  handle numbers. Barlow and the bahay na bato direction belong to an unbuilt exploratory brief,
-  not this system.
-- **Don't** stack cards inside cards; a card in a Shore section is the deepest container.
-- **Don't** add new uses of the legacy Marker Amber tokens or hardcode the old Bataan Deep
-  palette; migrate remaining legacy surfaces instead.
 
-## Known Drift & Exploratory Artifacts
-
-- **Legacy palette hardcoding.** Base and page stylesheets (`public/assets/css/style.css`,
-  `public/assets/css/transparency-v2.css`, and `public/assets/css/statistics.css`) still hardcode
-  legacy `#0032a0` / `rgba(0, 50, 160, ...)` values, and the legacy Marker Amber tokens remain
-  unoverridden. The Sea Navy token layer is the active brand, but it does not yet control every
-  surface.
-- **Off-scale inline radii.** A few components use inline radii outside the 6 / 4 / 2 scale:
-  `12px` in `src/app/statistics/StatisticsCharts.tsx` and `50px` pills in
-  `src/app/government/page.tsx`. Treat these as drift to remove, not part of the system.
-- **Pre-rebrand sidecar.** `.impeccable/design.json` reflects the pre-rebrand Bataan Deep
-  palette and may contradict this document.
-- **Unbuilt exploratory concept.** `.impeccable/surfaces/src-app-page-tsx.md` is an exploratory,
-  unbuilt homepage concept (bahay na bato / Barlow) and is **not** the active design system.
-  The shipped system is this document, `public/assets/css/theme.local.css`, and
-  `src/data/site.config.ts`.
+- **Don't** imply affiliation with the Municipality of Bagac, the LGU, or Las Casas Filipinas
+  de Acuzar; this is an independent volunteer reading room.
+- **Don't** add resting shadows to interior cards or use glassmorphism/gradient text as
+  decoration.
+- **Don't** introduce a second serif, a fourth typeface, or use IBM Plex Mono as body copy.
+- **Don't** use Aged Brass or status colors as body text or brand fills; keep them to trim,
+  motifs, and states.
+- **Don't** use Alert Vermilion except for emergency hotlines, errors, and destructive actions.
+- **Don't** add scroll-hiding reveal animations or animate for its own sake.
+- **Don't** wrap static reading pages in React roots or ship Chart.js / DPWH table bundles to
+  legal, accessibility, sitemap, government, or data-sources pages.
+- **Don't** fabricate civic facts, Filipino translations, or folklore claims; mark partial or
+  pending verification instead.

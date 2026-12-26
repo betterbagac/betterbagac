@@ -1,34 +1,81 @@
 # PROJECT.md
 
-Working notes for this repository. Read this before making changes, alongside `AGENTS.md`
-(agent operating rules), `PRODUCT.md` (product truth), `DESIGN.md` (design system), and
+Working notes for this repository. Read this before making changes, alongside
+`AGENTS.md` (agent operating rules), `.agents/skills/astro-plaza-conventions/SKILL.md`
+(implementation conventions), `PRODUCT.md` (product truth), `DESIGN.md` (design system), and
 `ARCHITECTURE.md` (verified code/runtime architecture).
 
 ## What this is
 
 `betterbagac.org` — a resident-facing portal for the Municipality of Bagac, Bataan: services
-directory, budget/transparency, statistics, legislative records. Next.js 14 App Router,
-TypeScript, React 18, pnpm.
+directory, budget/transparency, statistics, legislative records, news, government, and a public
+provenance ledger. Astro 5 static output, Tailwind CSS v4, TypeScript strict, selective React
+18 + shadcn/ui islands, pnpm.
 
-It is **not an official government website**. See "Identity conflict" below.
+It is **not an official government website**. See "Two properties, two jobs" and the trust
+guardrails below.
+
+## Current status — Phase 1 complete on branch
+
+**Branch:** `feat/astro-plaza-baldosa` (based on `main`). The Phase 1 Astro 5 + Plaza &
+Baldosa rewrite is **complete on this branch** and ready for final parent-session diff/visual
+verification and cutover. `main` stays on the legacy Next.js deployment until that verification
+passes.
+
+What shipped in Phase 1:
+
+- **Astro 5 static rewrite** (`output: "static"`) with Tailwind CSS v4 (`@tailwindcss/vite`),
+  self-hosted `@fontsource` typography, `@astrojs/sitemap`, and Vercel parity.
+- **Modular `src/core/` + `src/site/` template boundary**, enforced by
+  `tests/core/modularity-isolation.test.ts`: `src/core/` is municipality-agnostic; all Bagac
+  identity, tokens, motifs, slots, assets, and content live in `src/site/`.
+- **Unified Zod-validated Content Collections** in `src/site/content/` across 9 collections:
+  10 canonical categories, 80 services (19 full + 61 partial including 5 external Filipizen),
+  FY 2024 BLGF finance, 118 DPWH contract rows, statistics + CMCI, 2 verified ordinances,
+  5 summary-only news items, government officials/offices/14 barangays, and history with the
+  *Lumbak + Tagak* / *Bakaw* `originCard`. Legacy catalog drift and 3 orphan slugs are retired.
+- **True static bilingual routes:** English at `/`, mirrored Filipino at `/fil/...` including
+  localized 404 and `?lang=fil` bridge (`portal-lang` localStorage); dual-language build-time
+  search index; legal/accessibility English bodies with Filipino notice.
+- **Plaza & Baldosa design system:** Lime Plaster/Piedra Stone/Warm Paper palette, Narra ink,
+  Baldosa Terracotta + Aged Brass accents, Newsreader + IBM Plex Sans + IBM Plex Mono,
+  3px/2px/50% radii, zero resting shadows, 4px terracotta cornice, Capiz search frame,
+  *Lumbak + Tagak* motif divider, and OriginCard.
+- **Selective React islands:** `SearchModal`, `LiveStatusBar` (honest Loading/Live/Unavailable +
+  Retry), `DPWHTable`, `StatsCharts`, `ServiceFaqAccordion`, and one shared `CivicFactPopover`.
+  Static reading pages (terms, privacy, accessibility, sitemap, 404) ship zero islands; legal
+  and data-sources pages stay free of heavy chart/table bundles.
+- **Inline `<CivicFact>` provenance** plus Wikipedia-style GitHub Edit/History/Issue links,
+  three GitHub Issue Forms, and the public `/data-sources` & `/fil/data-sources` provenance
+  ledger.
+- **Resolved trust guardrails:** source code MIT / civic content CC0 1.0; zero analytics
+  (privacy page corrected); accessibility framed honestly as *working toward WCAG 2.1 Level AA*;
+  author metadata `BetterBagac Volunteers`.
+- **Verification gates:** 11 Vitest files / 99 tests including post-build `dist/` audit; Biome
+  0 errors / 0 warnings; `astro check && astro build` green at 204 HTML pages.
 
 ## Two properties, two jobs
 
 | Host | What it is | Repo |
 | --- | --- | --- |
-| `betterbagac.org` | Resident portal. The product. | this repo |
+| `betterbagac.org` | Resident portal (this Astro static build). The product. | this repo |
 | `transparency.betterbagac.org` | The FY2027 budget record. | separate Vite/React deploy |
 
 **Decision: do not merge them.** Two products, one brand.
 
-- The record host is a **config-only fork** of `bettergovph/transparency-portal` (active upstream).
-  Its only changed file is `portal.config.ts`. Uniformity with upstream is the feature.
-  Update it by re-pulling upstream and restoring that one file. Do not add features there.
-- The portal (this repo) is finished as its own product.
+- The record host is a **config-only fork** of `bettergovph/transparency-portal` (active
+  upstream). Its only changed file is `portal.config.ts`. Uniformity with upstream is the
+  feature. Update it by re-pulling upstream and restoring that one file. Do not add features
+  there.
+- The portal (this repo) links out via `/transparency` (`308` to
+  `https://transparency.betterbagac.org/`) and navigation links; it never absorbs or merges the
+  record host.
+- `/budget` notes the distinction between 118 DPWH contract rows and the FY 2027 appropriations
+  on the record host.
 
 ## Upstream status
 
-Forked from `BetterSolano/bettersolano`, branch `react-typescript`, `react-app/`.
+Forked originally from `BetterSolano/bettersolano`, branch `react-typescript`, `react-app/`.
 
 **That branch is dormant since 2026-01-30**, and the parent repo moved to a static HTML site.
 There are no upstream updates to receive. Treat this as our own product — upstream is
@@ -36,109 +83,80 @@ inspiration only, not a sync target.
 
 ## The "own style" rule
 
-Style lives in these layers, not in edits to template files:
+Municipality expression lives in these layers, not in edits to `src/core/`:
 
-- `src/data/site.config.ts` — name, title, contact, links, tokens, `chartPalette`
-- `public/assets/css/theme.local.css` — active per-LGU Bagac brand layer loaded after the base
-  stylesheets; "Coast leads, Las Casas supports"
-- `src/data/i18n/` — all copy, both languages
-- `src/data/services.json`, `serviceDetailsContent.ts`, `categoriesContent.ts`, `legislativeRecords.ts` — content
+- `src/site/municipality.config.ts` — name, identity, LGU channels, links, repo, license,
+  geo, `chartPalette`
+- `src/site/theme.css` — semantic color, radius, and font tokens mapped into Tailwind v4 and
+  shadcn variables
+- `src/site/motifs/` — `HeaderCornice`, `SearchFrame`, `MotifDivider`, `OriginCard`
+- `src/site/slots/` — optional React island slots (`HeroCounterSlot`, `SidebarSlot`; `null`
+  for Bagac)
+- `src/site/assets/` — logos, favicon, social banner
+- `src/site/content/` — all Zod-validated Content Collections
+- `src/core/i18n/chrome.ts` — generic EN/FIL chrome copy (no municipality literals)
 
-That layer is what makes the code replaceable. Keep template components generic.
+Swapping `src/site/` re-skins and re-populates the whole portal without editing `src/core/`.
+That layer is what makes the engine replaceable. Keep `src/core/` generic and municipality-free.
 
-## Completed milestones
+## Priority backlog (next work)
 
-- Nav: "Transparency" is a dropdown → *Budget overview* (`/budget`) + *Public record ↗* (subdomain)
-- Footer: public record link under Resources
-- `/transparency` → 308 redirect to the subdomain (`next.config.js`)
-- Service routes: all 57 catalog entries resolve (52 internal, 5 Filipizen), external results
-  open in a new tab, `/services/...` links verified; 18 matched authored detail pages and 34
-  partial catalog-backed pages
-- Config/i18n keys added; build passes; no new lint errors beyond the recorded baseline
-- **FY 2023/2024 mismatch resolved (2026-11-09):** `/budget` and `/statistics` both read
-  `src/data/finance.ts` (FY 2024 BLGF Statement of Receipts and Expenditures, final;
-  retrieved 2026-11-09), so the old 2023 copy/2024 cards mismatch is gone
+### P0 — Phase 2: local dev-only `/_review` staging workbench
 
-## Priority backlog
+Planned immediately after Phase 1 cutover; **not implemented on this branch**.
 
-### P0 — service routes (done)
+- Dev-only Astro route/workbench guarded by `import.meta.env.DEV` and excluded from production
+  `dist/`.
+- Reads candidate records placed in `src/site/content/_staging/` by Gemini/Antigravity research
+  or scraping sessions (each candidate includes target path, `sourceTier`, `sourceUrl`,
+  `excerpt`, `retrievedAt`).
+- Shows target path, source tier, source URL, excerpt, retrieval date, current-vs-proposed diff,
+  and a schema-validated whole-file inline editor.
+- **Approve & Write** calls a dev-only local endpoint (`/_review/api`) that validates against the
+  target Zod schema, writes the record to `src/site/content/...`, and removes/archives the
+  staged file — leaving a clean `git diff` for maintainer review and commit. **Reject** discards
+  the candidate.
+- Until Phase 2 lands, new or corrected records are staged in PRs for human review.
 
-Every service now has a destination. Nothing under `/services` links to a `.html` path.
+### P1 — Incremental provenance backfilling & content completion
 
-- All 52 internal entries in `services.json` point at `/service-details/<slug>`. The 5 remaining
-  absolute URLs are Filipizen billing pages and are intentional external links; the search
-  dropdown opens those in a new tab instead of pushing them as an app route.
-- `/service-details/[slug]` resolves from `serviceDetailsContent.ts` first. That file holds 21
-  authored entries: **18 match catalog slugs** and **3 are orphaned duplicate entries** not
-  referenced by the catalog (`mswdo`, `municipal-civil-registrar`, `municipal-general-services`).
-  The 34 catalog services with no matched authored content are assembled by
-  `buildServiceDetail()` in `src/data/services.ts`, which sets `isPartial` so the page shows a
-  "still documenting" notice and hides the empty process/requirements sections rather than
-  showing blanks.
-- Only fields we actually hold are shown on those pages: fee, processing time, office, and the
-  municipal trunkline. Office hours and street location are omitted instead of guessed.
-- Localization: the notice, stat labels, and sidebar are i18n'd; category labels come from
-  `categoriesFil.ts`. Service titles and descriptions are still English for the 29 catalog entries
-  whose title has no Filipino copy in `categoriesFil.ts`.
+- Research and replace `unverified-legacy` provenance with primary/official sources across
+  services, statistics, government, news, and history records (each change human-reviewed with
+  source URL, excerpt, retrieval date, and tier).
+- Write verified steps, requirements, fees, and FAQs for the 61 partial services; never invent
+  missing fields — keep `isPartial: true` until a real source exists.
+- Fill missing Filipino titles/descriptions/body copy through the GitHub translation issue flow
+  as verified translations are contributed; keep the translation-missing fallback honest until
+  then.
+- Optionally add full `body` copy to selected news items to enable `/news/[slug]` pages.
 
-Remaining content work (not a routing bug): write steps and requirements for the 34
-catalog-backed services, and add Filipino copy for the service titles/descriptions that lack it.
+### P2 — Discoverability & polish
 
-**Known shipped dead links (open, outside the 57 service routes):**
-
-- `/news/<id>` — `/news` cards link to `/news/${item.id}`, but no `/news/[id]` route exists.
-- `/government/officials` — linked from `/sitemap-page`, but only `/government` exists.
-- `/services/online` and `/services/government` — `/sitemap` renders every `serviceCategories`
-  entry, but `categoriesContent` (and therefore `/services/[category]`) covers only 10 of the 12
-  categories.
-
-### P1 — discoverability
-
-- No `robots.txt` and no `sitemap.xml` on either host. `src/app/sitemap/` and
-  `src/app/sitemap-page/` are human-readable pages, not metadata routes. Add
-  `app/robots.ts` and `app/sitemap.ts`.
-- On the record host every path returns `200 text/html` (SPA rewrite), so crawlers see exactly one
-  page. That is upstream's behavior; decide whether to accept it.
-
-### P2 — accuracy
-
-- **Content is a snapshot.** News is hardcoded in `src/app/news/page.tsx` and duplicated on the
-  homepage. Either drive both from one data file or make the date visible so staleness is honest.
-- **Homepage live widgets hide failure states.** Weather (Open-Meteo) and USD→PHP (Frankfurter)
-  fetch through TanStack Query, but static fallbacks render while loading and on error, masking
-  loading/error states. Expose those states instead of showing fallback values as current.
-- **Fiscal year mismatch (resolved 2026-11-09):** both `/budget` and `/statistics` read
-  `src/data/finance.ts` for FY 2024 SRE figures. Keep one source of truth; do not reintroduce
-  hardcoded fiscal-year labels.
-- **Identity conflict (resolved 2026-11-08):** the title was `… | Official Portal` while
-  `README.md` says "not an official website". The title, tagline, hero, footer, contact page and
-  accessibility page now state that BetterBagac is an independent, volunteer-run project, and
-  LGU channels are attributed to the Municipality. Keep it that way: no copy may imply the site
-  is an LGU office.
-- **Two project counts.** `/budget` lists 118 DPWH contract rows
-  (`src/data/dpwh-projects.json`); the public record reports FY2027 appropriations. Both are
-  correct and they are not the same thing — add one sentence on each page saying which is which.
-
-### P3 — maintenance
-
-- **Biome baseline:** `pnpm lint` currently reports **12 errors and 10 warnings** across 81 files
-  (checked 2026-12-26), including `noArrayIndexKey` and `useSemanticElements`. Do not introduce
-  new errors or warnings; clear the baseline separately.
+- Keep `@astrojs/sitemap` output, `public/robots.txt`, and per-page `hreflang` metadata in sync
+  with any new route.
+- Verify `pnpm preview` desktop/mobile rendering and keyboard popover behavior before cutover.
+- Consider adding CI workflow running `pnpm build && pnpm test && pnpm lint` on PRs.
+- Decide whether the record host (`transparency.betterbagac.org`) SPA rewrite behavior needs
+  changes; that is upstream-owned and separate from this repo.
 
 ## Stack plan
 
-**TanStack Start** is the target (stable, Vite, matches the rest of the stack). Migrate it *as part
-of* the 57-page service rewrite — not as a standalone port. A separate port would spend the effort
-and still leave the dead links. Keep pnpm.
+**Astro 5 + Tailwind v4 + selective React islands** is the shipped stack for the portal.
+The earlier TanStack Start migration idea is superseded and retired. Phase 2 adds only the
+local dev-only `/_review` workbench on the same Astro stack; no backend, database, auth, or
+analytics runtime is introduced. Keep pnpm and Node 20+.
 
 ## Commands
 
 ```sh
 pnpm install
-pnpm dev       # http://localhost:3000
-pnpm build
-pnpm lint      # Biome (lint + format check)
+pnpm dev       # Astro dev server at http://localhost:4321
+pnpm build     # astro check && astro build → dist/
+pnpm preview   # preview production build
+pnpm test      # Vitest (includes dist/ audit after a build)
+pnpm lint      # Biome (lint + format, 0 errors / 0 warnings)
 pnpm fix       # Biome autofix
 ```
 
-Node 20+, pnpm via `corepack enable`.
+Node 20+, pnpm via `corepack enable`. Run `ASTRO_TELEMETRY_DISABLED=1 pnpm build && pnpm test &&
+pnpm lint` before finishing.
