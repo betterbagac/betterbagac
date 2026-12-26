@@ -21,7 +21,7 @@ import {
   formatCitation,
   type RepoRef,
 } from "@core/lib/github";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
 import * as React from "react";
 
 export interface CivicFactPopoverProps {
@@ -49,7 +49,7 @@ interface AnchorPosition {
 const HOVER_CLOSE_DELAY_MS = 180;
 
 const linkClasses =
-  "inline-flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-transparent px-2.5 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
+  "inline-flex min-h-[40px] items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-transparent px-3 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
 const compactLinkClasses =
   "inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-transparent px-2 py-1 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
@@ -120,6 +120,19 @@ export function CivicFactPopover({
   const lastTriggerRef = React.useRef<HTMLElement | null>(null);
   const closeTimerRef = React.useRef<number | null>(null);
   const pointerDownTriggerRef = React.useRef<HTMLElement | null>(null);
+  const popoverId = React.useId();
+
+  const syncTriggerAttributes = React.useCallback(
+    (trigger: HTMLElement, expanded: boolean) => {
+      trigger.setAttribute("aria-expanded", expanded ? "true" : "false");
+      if (expanded) {
+        trigger.setAttribute("aria-controls", popoverId);
+      } else {
+        trigger.removeAttribute("aria-controls");
+      }
+    },
+    [popoverId],
+  );
 
   const cancelScheduledClose = React.useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -140,13 +153,17 @@ export function CivicFactPopover({
 
   const clearActive = React.useCallback(() => {
     cancelScheduledClose();
+    const current = activeRef.current;
+    if (current) {
+      syncTriggerAttributes(current.trigger, false);
+    }
     activeRef.current = null;
     setActive(null);
     openRef.current = false;
     setOpen(false);
     openedByRef.current = null;
     setCopyStatus("idle");
-  }, [cancelScheduledClose]);
+  }, [cancelScheduledClose, syncTriggerAttributes]);
 
   const closePopover = React.useCallback(() => {
     clearActive();
@@ -160,6 +177,9 @@ export function CivicFactPopover({
       cancelScheduledClose();
       const previous = activeRef.current;
       const sameTrigger = previous?.trigger === trigger;
+      if (previous && !sameTrigger) {
+        syncTriggerAttributes(previous.trigger, false);
+      }
       if (!sameTrigger) {
         setCopyStatus("idle");
       }
@@ -171,11 +191,12 @@ export function CivicFactPopover({
       if (!openRef.current || !sameTrigger) {
         openedByRef.current = source;
       }
+      syncTriggerAttributes(trigger, true);
       openRef.current = true;
       setOpen(true);
       updatePosition(trigger);
     },
-    [cancelScheduledClose, updatePosition],
+    [cancelScheduledClose, syncTriggerAttributes, updatePosition],
   );
 
   const scheduleHoverClose = React.useCallback(() => {
@@ -437,10 +458,11 @@ export function CivicFactPopover({
 
       {open && payload ? (
         <PopoverContent
+          id={popoverId}
           role="dialog"
           aria-label={tChrome(lang, "civicFact.source")}
           data-civic-fact-popover="true"
-          collisionPadding={8}
+          collisionPadding={{ top: 84, right: 12, bottom: 12, left: 12 }}
           onOpenAutoFocus={(event) => {
             if (openedByRef.current === "hover") {
               event.preventDefault();
@@ -500,7 +522,7 @@ export function CivicFactPopover({
               </p>
             ) : null}
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-stretch gap-2">
               {payload.sourceUrl ? (
                 <a
                   href={payload.sourceUrl}
@@ -521,7 +543,7 @@ export function CivicFactPopover({
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 justify-between"
+                className="h-auto min-h-[40px] flex-1 justify-between px-3 py-2"
                 onClick={handleCopyCitation}
               >
                 <span>{copyLabel}</span>
@@ -543,85 +565,100 @@ export function CivicFactPopover({
               />
             ) : null}
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-              <a
-                href={reportIssueUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={compactLinkClasses}
-                title={tChrome(lang, "wiki.reportOnGitHub")}
-              >
-                <span>{tChrome(lang, "civicFact.reportIssue")}</span>
-                <ExternalLink
+            <details
+              key={`${payload.recordId ?? ""}:${payload.filePath ?? ""}:${payload.sourceName}`}
+              className="group border-t border-border pt-2.5"
+            >
+              <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 rounded-[var(--radius-control)] px-1 text-xs font-medium text-ink transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] [&::-webkit-details-marker]:hidden">
+                <span>{tChrome(lang, "civicFact.contributeToggle")}</span>
+                <ChevronDown
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0"
+                  className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-open:rotate-180"
                 />
-                <span className="sr-only">{openInNewTabLabel}</span>
-              </a>
+              </summary>
 
-              {editUrl ? (
-                <a
-                  href={editUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={compactLinkClasses}
-                  title={tChrome(lang, "wiki.editOnGitHub")}
-                >
-                  <span>{tChrome(lang, "civicFact.editSource")}</span>
-                  <ExternalLink
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 shrink-0"
-                  />
-                  <span className="sr-only">{openInNewTabLabel}</span>
-                </a>
-              ) : null}
+              <div className="mt-2 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={reportIssueUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={compactLinkClasses}
+                    title={tChrome(lang, "wiki.reportOnGitHub")}
+                  >
+                    <span>{tChrome(lang, "civicFact.reportIssue")}</span>
+                    <ExternalLink
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 shrink-0"
+                    />
+                    <span className="sr-only">{openInNewTabLabel}</span>
+                  </a>
 
-              {historyUrl ? (
-                <a
-                  href={historyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={compactLinkClasses}
-                  title={tChrome(lang, "wiki.viewHistoryOnGitHub")}
-                >
-                  <span>{tChrome(lang, "civicFact.viewHistory")}</span>
-                  <ExternalLink
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 shrink-0"
-                  />
-                  <span className="sr-only">{openInNewTabLabel}</span>
-                </a>
-              ) : null}
-            </div>
+                  {editUrl ? (
+                    <a
+                      href={editUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={compactLinkClasses}
+                      title={tChrome(lang, "wiki.editOnGitHub")}
+                    >
+                      <span>{tChrome(lang, "civicFact.editSource")}</span>
+                      <ExternalLink
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0"
+                      />
+                      <span className="sr-only">{openInNewTabLabel}</span>
+                    </a>
+                  ) : null}
 
-            <div className="space-y-1 border-t border-border pt-3 text-xs">
-              <a
-                href={mailtoUrl}
-                className="inline-flex items-center gap-1 font-medium text-ink-muted underline-offset-2 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
-              >
-                {tChrome(lang, "civicFact.emailFallback", {
-                  email: volunteerEmail,
-                })}
-              </a>
-              <p className="leading-relaxed text-ink-muted">
-                {tChrome(lang, "civicFact.emailFallbackHint", {
-                  email: volunteerEmail,
-                })}
-              </p>
-            </div>
+                  {historyUrl ? (
+                    <a
+                      href={historyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={compactLinkClasses}
+                      title={tChrome(lang, "wiki.viewHistoryOnGitHub")}
+                    >
+                      <span>{tChrome(lang, "civicFact.viewHistory")}</span>
+                      <ExternalLink
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0"
+                      />
+                      <span className="sr-only">{openInNewTabLabel}</span>
+                    </a>
+                  ) : null}
+                </div>
 
-            {payload.filePath ? (
-              <p
-                className="truncate font-mono text-xs leading-relaxed text-ink-muted"
-                title={tChrome(lang, "wiki.sourceFile", {
-                  path: payload.filePath,
-                })}
-              >
-                {tChrome(lang, "wiki.sourceFile", {
-                  path: payload.filePath,
-                })}
-              </p>
-            ) : null}
+                <div className="space-y-1 text-xs">
+                  <a
+                    href={mailtoUrl}
+                    className="inline-flex items-center gap-1 font-medium text-ink-muted underline-offset-2 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+                  >
+                    {tChrome(lang, "civicFact.emailFallback", {
+                      email: volunteerEmail,
+                    })}
+                  </a>
+                  <p className="leading-relaxed text-ink-muted">
+                    {tChrome(lang, "civicFact.emailFallbackHint", {
+                      email: volunteerEmail,
+                    })}
+                  </p>
+                </div>
+
+                {payload.filePath ? (
+                  <p
+                    className="truncate font-mono text-xs leading-relaxed text-ink-muted"
+                    title={tChrome(lang, "wiki.sourceFile", {
+                      path: payload.filePath,
+                    })}
+                  >
+                    {tChrome(lang, "wiki.sourceFile", {
+                      path: payload.filePath,
+                    })}
+                  </p>
+                ) : null}
+              </div>
+            </details>
           </div>
         </PopoverContent>
       ) : null}

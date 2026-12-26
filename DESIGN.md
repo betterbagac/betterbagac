@@ -339,8 +339,8 @@ cornice.
 
 ### Ten Doors Grid
 
-Homepage and `/services` present the 10 canonical categories in a 5×2 grid with Roman numerals
-(`I`–`X`), category name in Newsreader, count stamp in mono, and a 1px Stone Rule lattice.
+Homepage and `/services` present the 10 canonical categories in a 5×2 grid with category
+name in Newsreader, count stamp in mono aligned with the heading, and a 1px Stone Rule lattice.
 Every cell links to its category page; no dead cells.
 
 ### OriginCard / Folklore Card

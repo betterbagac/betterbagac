@@ -44,6 +44,7 @@ const enMessages = {
     "Third-party documents and marks retain their owners' rights.",
   "footer.volunteerInbox": "Volunteer inbox: {email}",
   "footer.volunteerInboxLabel": "Volunteer inbox",
+  "footer.emailLabel": "Email",
   "footer.municipalityAttribution":
     "LGU contact channels belong to the Municipality of {municipality}.",
   "footer.legal": "Legal & privacy",
@@ -73,6 +74,7 @@ const enMessages = {
   "civicFact.retrieved": "Retrieved {date}",
   "civicFact.noDate": "Date not recorded",
   "civicFact.verifySource": "Verify original source",
+  "civicFact.contributeToggle": "Suggest a correction / Contribute",
   "civicFact.reportIssue": "Report issue",
   "civicFact.editSource": "Edit source file",
   "civicFact.viewHistory": "View history",
@@ -184,6 +186,9 @@ const enMessages = {
   "home.hallAttribution":
     "Municipal Hall address · Municipality of {municipality}, {province}",
   "home.viewOnOsm": "Open larger map",
+  "home.loadMap": "Load interactive map",
+  "home.mapPrivacyHint":
+    "External OpenStreetMap tiles load only when requested.",
   "home.officeHoursLabel": "Office hours",
 
   "services.eyebrow": "Municipal service directory",
@@ -605,7 +610,7 @@ const filMessages = {
   "nav.legislative": "Lehislatibo",
   "nav.news": "Balita",
   "nav.transparency": "Transparensiya",
-  "nav.dataSources": "Mga Pinagmulan ng Datos",
+  "nav.dataSources": "Pinagmulan",
   "nav.contact": "Makipag-ugnayan",
   "nav.faq": "Mga Karaniwang Tanong",
   "nav.sitemap": "Mapa ng Site",
@@ -627,6 +632,7 @@ const filMessages = {
     "Ang mga third-party na dokumento at marka ay pinananatili ang karapatan ng kanilang mga may-ari.",
   "footer.volunteerInbox": "Volunteer inbox: {email}",
   "footer.volunteerInboxLabel": "Inbox ng mga boluntaryo",
+  "footer.emailLabel": "Email",
   "footer.municipalityAttribution":
     "Ang mga channel ng ugnayan ng LGU ay pag-aari ng Munisipalidad ng {municipality}.",
   "footer.legal": "Legal at privacy",
@@ -657,6 +663,7 @@ const filMessages = {
   "civicFact.retrieved": "Nakuha noong {date}",
   "civicFact.noDate": "Walang naitalang petsa",
   "civicFact.verifySource": "I-verify ang orihinal na pinagmulan",
+  "civicFact.contributeToggle": "Magmungkahi ng pagwawasto / Mag-ambag",
   "civicFact.reportIssue": "Mag-ulat ng isyu",
   "civicFact.editSource": "I-edit ang file ng pinagmulan",
   "civicFact.viewHistory": "Tingnan ang kasaysayan",
@@ -769,6 +776,9 @@ const filMessages = {
   "home.hallAttribution":
     "Tirahan ng Munisipyo · Munisipalidad ng {municipality}, {province}",
   "home.viewOnOsm": "Buksan ang mas malaking mapa",
+  "home.loadMap": "I-load ang interaktibong mapa",
+  "home.mapPrivacyHint":
+    "Maglo-load lamang ang mapa ng OpenStreetMap kapag pinindot.",
   "home.officeHoursLabel": "Oras ng opisina",
 
   "services.eyebrow": "Direktoryo ng serbisyo ng munisipalidad",

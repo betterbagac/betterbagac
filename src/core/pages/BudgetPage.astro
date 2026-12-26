@@ -1,5 +1,6 @@
 ---
 import CivicFact from "@core/components/CivicFact.astro";
+import Icon from "@core/components/Icon.astro";
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { localizePath } from "@core/i18n/routes";
 import DPWHTable from "@core/islands/DPWHTable";
@@ -268,7 +269,7 @@ const dpwhFact: CivicFactPayload | null = dpwh
             class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-sm font-medium text-accent underline-offset-2 hover:text-[var(--accent-hover)] hover:underline"
           >
             {tChrome(lang, "budget.publicRecordLink")}
-            <span aria-hidden="true">↗</span>
+            <Icon name="external-link" />
             <span class="sr-only">
               {tChrome(lang, "common.openInNewTab")}
             </span>

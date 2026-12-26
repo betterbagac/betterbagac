@@ -27,8 +27,8 @@ type LiveState =
   | { status: "loading" }
   | {
       status: "live";
-      weather: WeatherReading;
-      exchange: ExchangeReading;
+      weather: WeatherReading | null;
+      exchange: ExchangeReading | null;
     }
   | { status: "error" };
 
@@ -220,31 +220,56 @@ export function LiveStatusBar({
           "https://api.frankfurter.dev/v1/latest" +
           `?base=USD&symbols=${encodeURIComponent(normalizedQuote)}`;
 
-        const [weatherResponse, exchangeResponse] = await Promise.race([
-          Promise.all([
-            fetch(weatherUrl, { signal: controller.signal }),
-            fetch(exchangeUrl, { signal: controller.signal }),
-          ]),
+        const weatherRequest = (async (): Promise<WeatherReading> => {
+          const response = await fetch(weatherUrl, {
+            signal: controller.signal,
+          });
+          if (!responseIsOk(response)) {
+            throw new Error("Weather request failed");
+          }
+          const weather = parseWeather(
+            (await response.json()) as unknown,
+            lang,
+          );
+          if (!weather) {
+            throw new Error("Weather response was not recognized");
+          }
+          return weather;
+        })();
+
+        const exchangeRequest = (async (): Promise<ExchangeReading> => {
+          const response = await fetch(exchangeUrl, {
+            signal: controller.signal,
+          });
+          if (!responseIsOk(response)) {
+            throw new Error("Exchange request failed");
+          }
+          const exchange = parseExchange(
+            (await response.json()) as unknown,
+            normalizedQuote,
+          );
+          if (!exchange) {
+            throw new Error("Exchange response was not recognized");
+          }
+          return exchange;
+        })();
+
+        const [weatherResult, exchangeResult] = await Promise.race([
+          Promise.allSettled([weatherRequest, exchangeRequest]),
           timeoutPromise,
         ]);
 
-        if (!responseIsOk(weatherResponse) || !responseIsOk(exchangeResponse)) {
-          throw new Error("Live data request failed");
-        }
-
-        const [weatherJson, exchangeJson] = await Promise.all([
-          weatherResponse.json() as Promise<unknown>,
-          exchangeResponse.json() as Promise<unknown>,
-        ]);
-
-        const weather = parseWeather(weatherJson, lang);
-        const exchange = parseExchange(exchangeJson, normalizedQuote);
-        if (!weather || !exchange) {
-          throw new Error("Live data response was not recognized");
-        }
+        const weather =
+          weatherResult.status === "fulfilled" ? weatherResult.value : null;
+        const exchange =
+          exchangeResult.status === "fulfilled" ? exchangeResult.value : null;
 
         if (isCurrent()) {
-          setState({ status: "live", weather, exchange });
+          if (!weather && !exchange) {
+            setState({ status: "error" });
+          } else {
+            setState({ status: "live", weather, exchange });
+          }
         }
       } catch {
         if (isCurrent()) {
@@ -286,12 +311,17 @@ export function LiveStatusBar({
         <h2 className="font-display text-base font-semibold text-ink">
           {tChrome(lang, "live.title")}
         </h2>
-        <span className="font-mono text-xs text-ink-muted">
-          {locationLabel}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-xs text-ink-muted">
+            {locationLabel}
+          </span>
+          {state.status === "live" ? (
+            <Badge variant="verified">{tChrome(lang, "live.live")}</Badge>
+          ) : null}
+        </div>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-3 min-h-[7rem]">
         {state.status === "loading" ? (
           <p
             role="status"
@@ -308,7 +338,12 @@ export function LiveStatusBar({
               <p className="text-sm font-semibold text-[var(--status-alert)]">
                 {tChrome(lang, "live.unavailable")}
               </p>
-              <Button variant="outline" size="sm" onClick={() => startFetch()}>
+              <Button
+                variant="outline"
+                size="sm"
+                className="min-h-[36px]"
+                onClick={() => startFetch()}
+              >
                 {tChrome(lang, "live.retry")}
               </Button>
             </div>
@@ -328,49 +363,89 @@ export function LiveStatusBar({
               <p className="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                 {tChrome(lang, "live.weather")}
               </p>
-              <div className="mt-1 flex flex-wrap items-baseline gap-2">
-                <span className="font-display text-2xl font-semibold tabular-nums text-ink">
-                  {tChrome(lang, "live.temperature", {
-                    temp: Math.round(state.weather.temperatureC),
-                  })}
-                </span>
-                <span className="text-sm text-ink-muted">
-                  {state.weather.condition}
-                </span>
-              </div>
-              {state.weather.observedAt ? (
-                <p className="mt-1 font-mono text-xs text-ink-muted">
-                  <time dateTime={state.weather.observedAt.replace(" ", "T")}>
-                    {tChrome(lang, "live.observedAt", {
-                      time: state.weather.observedAt,
-                    })}
-                  </time>
-                </p>
-              ) : null}
+              {state.weather ? (
+                <>
+                  <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                    <span className="font-display text-2xl font-semibold tabular-nums text-ink">
+                      {tChrome(lang, "live.temperature", {
+                        temp: Math.round(state.weather.temperatureC),
+                      })}
+                    </span>
+                    <span className="text-sm text-ink-muted">
+                      {state.weather.condition}
+                    </span>
+                  </div>
+                  {state.weather.observedAt ? (
+                    <p className="mt-1 font-mono text-xs text-ink-muted">
+                      <time
+                        dateTime={state.weather.observedAt.replace(" ", "T")}
+                      >
+                        {tChrome(lang, "live.observedAt", {
+                          time: state.weather.observedAt,
+                        })}
+                      </time>
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <div role="alert" className="mt-2 space-y-2">
+                  <p className="text-sm font-semibold text-[var(--status-alert)]">
+                    {tChrome(lang, "live.unavailable")}
+                  </p>
+                  <p className="text-xs leading-relaxed text-ink-muted">
+                    {tChrome(lang, "live.weatherError")}
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="min-h-[36px]"
+                    onClick={() => startFetch()}
+                  >
+                    {tChrome(lang, "live.retry")}
+                  </Button>
+                </div>
+              )}
             </div>
 
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
                 {tChrome(lang, "live.currency")}
               </p>
-              <p className="mt-1 font-display text-xl font-semibold tabular-nums text-ink">
-                {tChrome(lang, "live.rate", {
-                  rate: formatRate(state.exchange.rate),
-                })}
-              </p>
-              {state.exchange.publishedAt ? (
-                <p className="mt-1 font-mono text-xs text-ink-muted">
-                  <time dateTime={state.exchange.publishedAt}>
-                    {tChrome(lang, "live.updatedAt", {
-                      time: state.exchange.publishedAt,
+              {state.exchange ? (
+                <>
+                  <p className="mt-1 font-display text-xl font-semibold tabular-nums text-ink">
+                    {tChrome(lang, "live.rate", {
+                      rate: formatRate(state.exchange.rate),
                     })}
-                  </time>
-                </p>
-              ) : null}
-            </div>
-
-            <div className="sm:col-span-2">
-              <Badge variant="verified">{tChrome(lang, "live.live")}</Badge>
+                  </p>
+                  {state.exchange.publishedAt ? (
+                    <p className="mt-1 font-mono text-xs text-ink-muted">
+                      <time dateTime={state.exchange.publishedAt}>
+                        {tChrome(lang, "live.updatedAt", {
+                          time: state.exchange.publishedAt,
+                        })}
+                      </time>
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <div role="alert" className="mt-2 space-y-2">
+                  <p className="text-sm font-semibold text-[var(--status-alert)]">
+                    {tChrome(lang, "live.unavailable")}
+                  </p>
+                  <p className="text-xs leading-relaxed text-ink-muted">
+                    {tChrome(lang, "live.currencyError")}
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="min-h-[36px]"
+                    onClick={() => startFetch()}
+                  >
+                    {tChrome(lang, "live.retry")}
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         ) : null}

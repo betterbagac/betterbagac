@@ -211,6 +211,51 @@ describe("LiveStatusBar", () => {
     expect(screen.getByText("Halos maaliwalas")).toBeTruthy();
     expect(screen.queryByText("Mainly clear")).toBeNull();
   });
+
+  it("renders the live feed alongside inline Unavailable and Retry when one API fails", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("open-meteo")) {
+        return {
+          ok: true,
+          json: async () => ({
+            current: {
+              time: "2026-12-27T09:30",
+              temperature_2m: 31.4,
+              weather_code: 1,
+            },
+          }),
+        } as Response;
+      }
+      if (url.includes("frankfurter")) {
+        return {
+          ok: false,
+          status: 500,
+          json: async () => ({}),
+        } as Response;
+      }
+      throw new Error(`Unexpected fetch URL: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <LiveStatusBar
+        lang="en"
+        latitude={14.5951}
+        longitude={120.3918}
+        locationLabel="Bagac, Bataan"
+        quoteCurrency="PHP"
+      />,
+    );
+
+    expect(await screen.findByText("31°C")).toBeTruthy();
+    expect(screen.getByText("Mainly clear")).toBeTruthy();
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+    const retry = screen.getByRole("button", { name: /Retry/i });
+    expect(retry.className).toContain("min-h-[36px]");
+    expect(document.body.textContent).not.toContain("per USD");
+    expect(document.body.textContent).not.toContain("₱64");
+  });
 });
 
 describe("SearchModal", () => {
@@ -261,7 +306,7 @@ describe("SearchModal", () => {
     ).toBeNull();
   });
 
-  it("renders the hero variant inline, filters by category, clears inline, and ranks complete entries ahead of partial stubs", async () => {
+  it("renders the hero variant inline with combobox/listbox semantics, clean focus behavior, category filtering, clear-to-close, and result ranking", async () => {
     const user = userEvent.setup();
     const partialEntry: SearchEntry = {
       slug: "partial-certificate-stub",
@@ -291,12 +336,28 @@ describe("SearchModal", () => {
     );
 
     expect(screen.queryByRole("dialog")).toBeNull();
-    const input = screen.getByRole("textbox", {
+    expect(screen.queryByRole("listbox")).toBeNull();
+    const input = screen.getByRole("combobox", {
       name: /Search services/i,
     });
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+
+    // Bare empty focus does not open the dropdown.
     await user.click(input);
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+
+    // Typing opens the listbox and wires the WAI-ARIA combobox option ids.
     await user.type(input, "certificate");
     expect(screen.queryByRole("dialog")).toBeNull();
+    const listbox = await screen.findByRole("listbox");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(input.getAttribute("aria-controls")).toBe(listbox.id);
+    const options = within(listbox).getAllByRole("option");
+    expect(options.length).toBeGreaterThan(0);
+    expect(options[0]?.id).toBeTruthy();
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[0]?.id);
+    expect(options[0]?.getAttribute("aria-selected")).toBe("true");
 
     const resultTitles = screen
       .getAllByRole("link")
@@ -310,24 +371,41 @@ describe("SearchModal", () => {
     expect(birthIndex).toBeGreaterThanOrEqual(0);
     expect(partialIndex).toBeGreaterThan(birthIndex);
 
+    // Clear resets the query and closes the dropdown without reopening on focus.
     const clearButton = screen.getByRole("button", {
       name: /Clear search/i,
     });
     await user.click(clearButton);
     expect((input as HTMLInputElement).value).toBe("");
     expect(screen.queryByRole("button", { name: /Clear search/i })).toBeNull();
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(input.getAttribute("aria-expanded")).toBe("false");
 
+    // ArrowDown explicitly opens the dropdown even with an empty query.
+    await user.keyboard("{ArrowDown}");
+    const arrowListbox = await screen.findByRole("listbox");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(input.getAttribute("aria-controls")).toBe(arrowListbox.id);
+    expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+
+    // Escape closes it; choosing a category opens filtered results again.
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("listbox")).toBeNull();
     const categorySelect = screen.getByRole("combobox", {
       name: /Filter by category/i,
     });
     await user.selectOptions(categorySelect, "tax-payments");
+    const filteredListbox = await screen.findByRole("listbox");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
     expect(
-      await screen.findByRole("link", {
+      await within(filteredListbox).findByRole("link", {
         name: /Real Property Tax Billing/i,
       }),
     ).toBeTruthy();
     expect(
-      screen.queryByRole("link", { name: /Birth Certificate/i }),
+      within(filteredListbox).queryByRole("link", {
+        name: /Birth Certificate/i,
+      }),
     ).toBeNull();
   });
 

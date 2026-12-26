@@ -1,5 +1,6 @@
 ---
 import DataSourcesTable from "@core/components/DataSourcesTable.astro";
+import Icon from "@core/components/Icon.astro";
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { localizePath } from "@core/i18n/routes";
 import PageShell from "@core/layouts/PageShell.astro";
@@ -166,9 +167,11 @@ const repoUrl = `https://github.com/${siteConfig.repo.owner}/${siteConfig.repo.n
           </li>
         ))}
       </ol>
-      <p class="mt-4 max-w-3xl rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 p-4 text-xs leading-relaxed text-ink-muted">
-        {tChrome(lang, "dataSources.methodologyNote")}
-      </p>
+      <div class="mt-4 rounded-[var(--radius-container)] border border-[var(--status-warn)]/40 bg-band/50 p-4 text-xs leading-relaxed text-ink-muted">
+        <p class="max-w-prose">
+          {tChrome(lang, "dataSources.methodologyNote")}
+        </p>
+      </div>
     </section>
 
     <div class="mt-10">
@@ -183,7 +186,7 @@ const repoUrl = `https://github.com/${siteConfig.repo.owner}/${siteConfig.repo.n
         class="inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
       >
         {tChrome(lang, "dataSources.repoLink")}
-        <span aria-hidden="true">↗</span>
+        <Icon name="external-link" />
         <span class="sr-only">{tChrome(lang, "common.openInNewTab")}</span>
       </a>
     </p>

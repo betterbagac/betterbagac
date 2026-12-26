@@ -66,6 +66,20 @@ function renderWithFacts(lang: "en" | "fil" = "en") {
   );
 }
 
+async function openContributorDetails(
+  user: ReturnType<typeof userEvent.setup>,
+  popover: HTMLElement,
+) {
+  const details = popover.querySelector("details");
+  expect(details).toBeTruthy();
+  expect(details?.open).toBe(false);
+  const summary = popover.querySelector("summary");
+  expect(summary).toBeTruthy();
+  if (!summary) throw new Error("Expected contributor summary");
+  await user.click(summary);
+  expect(details?.open).toBe(true);
+}
+
 beforeAll(() => {
   if (typeof globalThis.ResizeObserver === "undefined") {
     class ResizeObserverStub {
@@ -93,9 +107,13 @@ describe("CivicFactPopover", () => {
     });
     renderWithFacts("en");
 
-    await user.click(screen.getByRole("button", { name: /BLGF/i }));
+    const trigger = screen.getByRole("button", { name: /BLGF/i });
+    await user.click(trigger);
 
     const popover = await screen.findByRole("dialog");
+    expect(popover.id).toBeTruthy();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-controls")).toBe(popover.id);
     expect(popover.textContent).toContain("Primary Official");
     expect(popover.textContent).toContain("BLGF");
     expect(popover.textContent).toContain("2026-11-09");
@@ -104,6 +122,11 @@ describe("CivicFactPopover", () => {
       name: /Verify original source/i,
     });
     expect(verify.getAttribute("href")).toBe(factA.sourceUrl);
+
+    expect(
+      within(popover).getByText(/Suggest a correction \/ Contribute/i),
+    ).toBeTruthy();
+    await openContributorDetails(user, popover);
 
     const report = within(popover).getByRole("link", {
       name: /Report issue/i,
@@ -156,22 +179,31 @@ describe("CivicFactPopover", () => {
     const user = userEvent.setup();
     renderWithFacts("en");
 
-    await user.click(screen.getByRole("button", { name: /BLGF/i }));
-    expect(await screen.findByRole("dialog")).toBeTruthy();
+    const trigger = screen.getByRole("button", { name: /BLGF/i });
+    await user.click(trigger);
+    const dialog = await screen.findByRole("dialog");
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-controls")).toBe(dialog.id);
 
     await user.keyboard("{Escape}");
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(trigger.hasAttribute("aria-controls")).toBe(false);
   });
 
   it("replaces Fact A with Fact B immediately with no stale provenance URLs", async () => {
     const user = userEvent.setup();
     renderWithFacts("en");
 
-    await user.click(screen.getByRole("button", { name: /BLGF/i }));
+    const factAButton = screen.getByRole("button", { name: /BLGF/i });
+    await user.click(factAButton);
     const first = await screen.findByRole("dialog");
+    expect(factAButton.getAttribute("aria-expanded")).toBe("true");
+    expect(factAButton.getAttribute("aria-controls")).toBe(first.id);
     expect(first.textContent).toContain("Primary Official");
+    await openContributorDetails(user, first);
     expect(
       within(first)
         .getByRole("link", { name: /Edit source file/i })
@@ -186,9 +218,14 @@ describe("CivicFactPopover", () => {
     fireEvent.click(factBButton);
 
     const second = await screen.findByRole("dialog");
+    expect(factAButton.getAttribute("aria-expanded")).toBe("false");
+    expect(factAButton.hasAttribute("aria-controls")).toBe(false);
+    expect(factBButton.getAttribute("aria-expanded")).toBe("true");
+    expect(factBButton.getAttribute("aria-controls")).toBe(second.id);
     expect(second.textContent).toContain("Source pending verification");
     expect(second.textContent).not.toContain("Primary Official");
     expect(second.textContent).not.toContain("2026-11-09");
+    await openContributorDetails(user, second);
 
     expect(
       within(second)
@@ -298,6 +335,10 @@ describe("CivicFactPopover", () => {
       }),
     ).toBeTruthy();
     expect(
+      within(popover).getByText(/Magmungkahi ng pagwawasto \/ Mag-ambag/i),
+    ).toBeTruthy();
+    await openContributorDetails(user, popover);
+    expect(
       within(popover).getByRole("link", {
         name: /Mag-ulat ng isyu/i,
       }),
@@ -328,6 +369,7 @@ describe("CivicFactPopover", () => {
     expect(pending.textContent).toContain(
       "Hinihintay ang pagpapatunay ng pinagmulan",
     );
+    await openContributorDetails(user, pending);
     expect(pending.textContent).toContain(
       "src/site/content/services/barangay-clearance.yaml",
     );

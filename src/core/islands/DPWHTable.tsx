@@ -202,8 +202,8 @@ export function DPWHTable({
           </div>
         ) : (
           <div className="overflow-x-auto rounded-[var(--radius-container)] border border-border bg-card">
-            <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
-              <thead className="border-b border-border bg-band/60">
+            <table className="block w-full border-collapse text-left text-sm md:table md:min-w-[56rem]">
+              <thead className="hidden border-b border-border bg-band/60 md:table-header-group">
                 <tr>
                   <th
                     scope="col"
@@ -243,7 +243,7 @@ export function DPWHTable({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="block space-y-3 md:table-row-group md:space-y-0 md:divide-y md:divide-border">
                 {visibleProjects.map((project) => {
                   const statusKind = resolveStatus(project);
                   const statusLabel = tChrome(
@@ -263,9 +263,12 @@ export function DPWHTable({
                   return (
                     <tr
                       key={project.id}
-                      className="align-top transition-colors duration-150 hover:bg-band/30"
+                      className="block rounded-[var(--radius-container)] border border-border bg-surface p-4 align-top transition-colors duration-150 hover:bg-band/30 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0"
                     >
-                      <td className="px-3 py-3">
+                      <td className="block px-0 py-2 md:table-cell md:px-3 md:py-3">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.project")}
+                        </div>
                         <span className="block font-mono text-xs text-ink-muted">
                           {project.id}
                         </span>
@@ -273,24 +276,33 @@ export function DPWHTable({
                           {project.name}
                         </span>
                       </td>
-                      <td className="px-3 py-3 text-xs leading-relaxed text-ink-muted">
+                      <td className="block px-0 py-2 text-xs leading-relaxed text-ink-muted md:table-cell md:px-3 md:py-3">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.location")}
+                        </div>
                         {project.location ?? notListedLabel}
                       </td>
-                      <td className="px-3 py-3 text-xs leading-relaxed text-ink-muted">
+                      <td className="block px-0 py-2 text-xs leading-relaxed text-ink-muted md:table-cell md:px-3 md:py-3">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.contractor")}
+                        </div>
                         {project.contractor ?? notListedLabel}
                       </td>
-                      <td className="px-3 py-3 text-right font-mono text-xs tabular-nums text-ink">
-                        <span className="block whitespace-nowrap text-right tabular-nums">
+                      <td className="block px-0 py-2 font-mono text-xs tabular-nums text-ink md:table-cell md:px-3 md:py-3 md:text-right">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.cost")}
+                        </div>
+                        <span className="block whitespace-nowrap text-left tabular-nums md:text-right">
                           {cost}
                         </span>
-                        <span className="mt-1 flex justify-end">
+                        <span className="mt-1 flex justify-start md:justify-end">
                           <button
                             type="button"
                             data-civic-fact={payload}
                             aria-label={sourceLabel}
                             aria-haspopup="dialog"
                             title={sourceLabel}
-                            className="inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-stamp)] border border-border bg-band/70 px-1.5 py-0.5 font-mono text-xs leading-tight text-ink-muted transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+                            className="relative inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-stamp)] border border-border bg-band/70 px-1.5 py-0.5 font-mono text-xs leading-tight text-ink-muted transition-colors duration-150 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
                           >
                             <span
                               aria-hidden="true"
@@ -304,12 +316,18 @@ export function DPWHTable({
                           </button>
                         </span>
                       </td>
-                      <td className="px-3 py-3">
+                      <td className="block px-0 py-2 md:table-cell md:px-3 md:py-3">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.status")}
+                        </div>
                         <Badge variant={STATUS_VARIANTS[statusKind]}>
                           {statusLabel}
                         </Badge>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3 font-mono text-xs text-ink-muted">
+                      <td className="block whitespace-nowrap px-0 py-2 font-mono text-xs text-ink-muted md:table-cell md:px-3 md:py-3">
+                        <div className="mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden">
+                          {tChrome(lang, "dpwh.column.date")}
+                        </div>
                         {project.date ?? pendingLabel}
                       </td>
                     </tr>

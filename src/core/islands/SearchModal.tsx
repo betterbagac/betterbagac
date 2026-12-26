@@ -63,6 +63,7 @@ export function SearchModal({
   const inputRef = React.useRef<HTMLInputElement>(null);
   const heroContainerRef = React.useRef<HTMLDivElement>(null);
   const resultRefs = React.useRef<Array<HTMLAnchorElement | null>>([]);
+  const suppressFocusOpenRef = React.useRef(false);
 
   const resolvedPlaceholder =
     placeholder ?? tChrome(lang, "search.placeholder");
@@ -77,6 +78,17 @@ export function SearchModal({
     [activeCategory, entries, query],
   );
   const visibleResults = isHero ? results.slice(0, heroResultLimit) : results;
+  const resultsListId = isHero
+    ? "hero-search-results"
+    : "search-dialog-results";
+  const activeOptionIndex =
+    visibleResults.length === 0
+      ? 0
+      : Math.min(activeIndex, visibleResults.length - 1);
+  const activeOptionId =
+    isHero && panelOpen && visibleResults.length > 0
+      ? `${resultsListId}-option-${activeOptionIndex}`
+      : undefined;
 
   React.useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -92,7 +104,6 @@ export function SearchModal({
       event.preventDefault();
       if (isHero) {
         inputRef.current?.focus();
-        setPanelOpen(true);
       } else {
         setOpen(true);
       }
@@ -145,15 +156,19 @@ export function SearchModal({
     }
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      if (isHero) setPanelOpen(true);
-      setActiveIndex((index) =>
-        visibleResults.length === 0 ? 0 : (index + 1) % visibleResults.length,
-      );
+      if (isHero && !panelOpen) {
+        setPanelOpen(true);
+        setActiveIndex(0);
+      } else {
+        setActiveIndex((index) =>
+          visibleResults.length === 0 ? 0 : (index + 1) % visibleResults.length,
+        );
+      }
       return;
     }
     if (event.key === "ArrowUp") {
+      if (isHero && !panelOpen) return;
       event.preventDefault();
-      if (isHero) setPanelOpen(true);
       setActiveIndex((index) =>
         visibleResults.length === 0
           ? 0
@@ -163,7 +178,7 @@ export function SearchModal({
     }
     if (event.key === "Enter" && visibleResults.length > 0) {
       event.preventDefault();
-      resultRefs.current[activeIndex]?.click();
+      resultRefs.current[activeOptionIndex]?.click();
     }
   };
 
@@ -187,6 +202,10 @@ export function SearchModal({
       </div>
     ) : (
       <ul
+        id={resultsListId}
+        // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA listbox pattern for the search results list.
+        role="listbox"
+        aria-label={tChrome(lang, "search.title")}
         className={cn(
           "space-y-1.5",
           !isHero && "max-h-80 overflow-y-auto pr-1",
@@ -199,12 +218,20 @@ export function SearchModal({
             : lang === "fil"
               ? entry.hrefFil
               : entry.hrefEn;
-          const isActive = index === activeIndex;
+          const isActive = index === activeOptionIndex;
+          const optionId = `${resultsListId}-option-${index}`;
           const title = localizedEntryText(entry, lang, "title");
           const description = localizedEntryText(entry, lang, "desc");
 
           return (
-            <li key={`${entry.slug}-${entry.categoryId}`}>
+            // biome-ignore lint/a11y/useFocusableInteractive: Combobox options are navigated via aria-activedescendant.
+            <li
+              key={`${entry.slug}-${entry.categoryId}`}
+              id={optionId}
+              // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA option inside the results listbox.
+              role="option"
+              aria-selected={isActive}
+            >
               <a
                 ref={(node) => {
                   resultRefs.current[index] = node;
@@ -290,21 +317,38 @@ export function SearchModal({
             <Input
               ref={inputRef}
               value={query}
+              role="combobox"
               onChange={(event) => {
-                setQuery(event.target.value);
+                const nextQuery = event.target.value;
+                setQuery(nextQuery);
                 setActiveIndex(0);
-                setPanelOpen(true);
+                setPanelOpen(
+                  nextQuery.trim().length > 0 || activeCategory !== "all",
+                );
               }}
-              onFocus={() => setPanelOpen(true)}
-              onClick={() => setPanelOpen(true)}
+              onFocus={() => {
+                if (suppressFocusOpenRef.current) return;
+                if (query.trim().length > 0 || activeCategory !== "all") {
+                  setPanelOpen(true);
+                }
+              }}
+              onClick={() => {
+                if (query.trim().length > 0 || activeCategory !== "all") {
+                  setPanelOpen(true);
+                }
+              }}
               onKeyDown={handleInputKeyDown}
               placeholder={resolvedPlaceholder}
               aria-label={tChrome(lang, "search.ariaLabel")}
               aria-expanded={panelOpen}
-              aria-controls="hero-search-results"
+              aria-controls={resultsListId}
+              aria-activedescendant={activeOptionId}
               aria-autocomplete="list"
               autoComplete="off"
-              className="min-h-[44px] pl-9 pr-14 text-base sm:text-sm"
+              className={cn(
+                "min-h-[44px] pl-9 text-base sm:text-sm",
+                query ? "pr-11" : "pr-3 sm:pr-14",
+              )}
             />
             {query ? (
               <button
@@ -313,15 +357,17 @@ export function SearchModal({
                 onClick={() => {
                   setQuery("");
                   setActiveIndex(0);
-                  setPanelOpen(true);
+                  setPanelOpen(false);
+                  suppressFocusOpenRef.current = true;
                   inputRef.current?.focus();
+                  suppressFocusOpenRef.current = false;
                 }}
-                className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[var(--radius-control)] text-ink-muted transition-colors duration-150 hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+                className="absolute right-1.5 top-1/2 inline-flex min-h-[40px] min-w-[40px] -translate-y-1/2 items-center justify-center rounded-[var(--radius-control)] text-ink-muted transition-colors duration-150 hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
             ) : (
-              <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-[var(--radius-stamp)] border border-border bg-surface px-1.5 py-0.5 font-mono text-xs text-ink-muted">
+              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 items-center rounded-[var(--radius-stamp)] border border-border bg-surface px-1.5 py-0.5 font-mono text-xs text-ink-muted sm:inline-flex">
                 /
               </kbd>
             )}
@@ -329,9 +375,10 @@ export function SearchModal({
           <select
             value={activeCategory}
             onChange={(event) => {
-              setActiveCategory(event.target.value);
+              const nextCategory = event.target.value;
+              setActiveCategory(nextCategory);
               setActiveIndex(0);
-              setPanelOpen(true);
+              setPanelOpen(query.trim().length > 0 || nextCategory !== "all");
             }}
             aria-label={tChrome(lang, "search.categoryFilter")}
             className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-border bg-card px-3 py-2 text-sm text-foreground transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:w-auto"
@@ -347,7 +394,6 @@ export function SearchModal({
 
         {panelOpen ? (
           <section
-            id="hero-search-results"
             aria-label={tChrome(lang, "search.title")}
             className="absolute left-0 right-0 top-[calc(100%+0.375rem)] z-40 max-h-[min(75vh,28rem)] overflow-y-auto rounded-[var(--radius-container)] border border-border bg-popover p-3 shadow-[var(--shadow-overlay)]"
           >
