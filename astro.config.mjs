@@ -20,6 +20,20 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "@radix-ui/react-accordion",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-tabs",
+        "lucide-react",
+        "chart.js",
+        "react-chartjs-2",
+      ],
+    },
   },
   i18n: {
     defaultLocale: "en",
