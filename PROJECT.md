@@ -1,6 +1,8 @@
 # PROJECT.md
 
-Working notes for this repository. Read this before making changes.
+Working notes for this repository. Read this before making changes, alongside `AGENTS.md`
+(agent operating rules), `PRODUCT.md` (product truth), `DESIGN.md` (design system), and
+`ARCHITECTURE.md` (verified code/runtime architecture).
 
 ## What this is
 
@@ -36,23 +38,26 @@ inspiration only, not a sync target.
 
 Style lives in these layers, not in edits to template files:
 
-- `src/data/site.config.ts` — name, title, contact, links, tokens
-- `public/assets/css/theme.local.css` — per-LGU CSS variable overrides (currently commented out)
+- `src/data/site.config.ts` — name, title, contact, links, tokens, `chartPalette`
+- `public/assets/css/theme.local.css` — active per-LGU Bagac brand layer loaded after the base
+  stylesheets; "Coast leads, Las Casas supports"
 - `src/data/i18n/` — all copy, both languages
 - `src/data/services.json`, `serviceDetailsContent.ts`, `categoriesContent.ts`, `legislativeRecords.ts` — content
 
 That layer is what makes the code replaceable. Keep template components generic.
 
-## Current state (uncommitted)
+## Completed milestones
 
 - Nav: "Transparency" is a dropdown → *Budget overview* (`/budget`) + *Public record ↗* (subdomain)
 - Footer: public record link under Resources
 - `/transparency` → 308 redirect to the subdomain (`next.config.js`)
-- Service routes: all 57 catalog entries resolve (52 internal, 5 Filipizen), 34 render as partial
-  pages, external results open in a new tab, `/services/...` links all verified
-- Config/i18n keys added; build passes; no new lint errors
-
-**Commit this before switching branches or starting the rewrite.**
+- Service routes: all 57 catalog entries resolve (52 internal, 5 Filipizen), external results
+  open in a new tab, `/services/...` links verified; 18 matched authored detail pages and 34
+  partial catalog-backed pages
+- Config/i18n keys added; build passes; no new lint errors beyond the recorded baseline
+- **FY 2023/2024 mismatch resolved (2026-11-09):** `/budget` and `/statistics` both read
+  `src/data/finance.ts` (FY 2024 BLGF Statement of Receipts and Expenditures, final;
+  retrieved 2026-11-09), so the old 2023 copy/2024 cards mismatch is gone
 
 ## Priority backlog
 
@@ -63,10 +68,13 @@ Every service now has a destination. Nothing under `/services` links to a `.html
 - All 52 internal entries in `services.json` point at `/service-details/<slug>`. The 5 remaining
   absolute URLs are Filipizen billing pages and are intentional external links; the search
   dropdown opens those in a new tab instead of pushing them as an app route.
-- `/service-details/[slug]` resolves from `serviceDetailsContent.ts` first. The 34 services with no
-  hand-written content are assembled from the catalog by `buildServiceDetail()` in
-  `src/data/services.ts`, which sets `isPartial` so the page shows a "still documenting" notice and
-  hides the empty process/requirements sections rather than showing blanks.
+- `/service-details/[slug]` resolves from `serviceDetailsContent.ts` first. That file holds 21
+  authored entries: **18 match catalog slugs** and **3 are orphaned duplicate entries** not
+  referenced by the catalog (`mswdo`, `municipal-civil-registrar`, `municipal-general-services`).
+  The 34 catalog services with no matched authored content are assembled by
+  `buildServiceDetail()` in `src/data/services.ts`, which sets `isPartial` so the page shows a
+  "still documenting" notice and hides the empty process/requirements sections rather than
+  showing blanks.
 - Only fields we actually hold are shown on those pages: fee, processing time, office, and the
   municipal trunkline. Office hours and street location are omitted instead of guessed.
 - Localization: the notice, stat labels, and sidebar are i18n'd; category labels come from
@@ -75,6 +83,14 @@ Every service now has a destination. Nothing under `/services` links to a `.html
 
 Remaining content work (not a routing bug): write steps and requirements for the 34
 catalog-backed services, and add Filipino copy for the service titles/descriptions that lack it.
+
+**Known shipped dead links (open, outside the 57 service routes):**
+
+- `/news/<id>` — `/news` cards link to `/news/${item.id}`, but no `/news/[id]` route exists.
+- `/government/officials` — linked from `/sitemap-page`, but only `/government` exists.
+- `/services/online` and `/services/government` — `/sitemap` renders every `serviceCategories`
+  entry, but `categoriesContent` (and therefore `/services/[category]`) covers only 10 of the 12
+  categories.
 
 ### P1 — discoverability
 
@@ -88,9 +104,12 @@ catalog-backed services, and add Filipino copy for the service titles/descriptio
 
 - **Content is a snapshot.** News is hardcoded in `src/app/news/page.tsx` and duplicated on the
   homepage. Either drive both from one data file or make the date visible so staleness is honest.
-- **Fiscal year mismatch** on `/statistics`: `stats-finance-subtitle` says "fiscal year 2023"
-  (`src/data/i18n/statisticsPage.ts:27`, Filipino at `:127`) while the finance cards say FY 2024
-  (`src/app/statistics/page.tsx:135`, `:143`). Pick FY 2024.
+- **Homepage live widgets hide failure states.** Weather (Open-Meteo) and USD→PHP (Frankfurter)
+  fetch through TanStack Query, but static fallbacks render while loading and on error, masking
+  loading/error states. Expose those states instead of showing fallback values as current.
+- **Fiscal year mismatch (resolved 2026-11-09):** both `/budget` and `/statistics` read
+  `src/data/finance.ts` for FY 2024 SRE figures. Keep one source of truth; do not reintroduce
+  hardcoded fiscal-year labels.
 - **Identity conflict (resolved 2026-11-08):** the title was `… | Official Portal` while
   `README.md` says "not an official website". The title, tagline, hero, footer, contact page and
   accessibility page now state that BetterBagac is an independent, volunteer-run project, and
@@ -99,6 +118,12 @@ catalog-backed services, and add Filipino copy for the service titles/descriptio
 - **Two project counts.** `/budget` lists 118 DPWH contract rows
   (`src/data/dpwh-projects.json`); the public record reports FY2027 appropriations. Both are
   correct and they are not the same thing — add one sentence on each page saying which is which.
+
+### P3 — maintenance
+
+- **Biome baseline:** `pnpm lint` currently reports **12 errors and 10 warnings** across 81 files
+  (checked 2026-12-26), including `noArrayIndexKey` and `useSemanticElements`. Do not introduce
+  new errors or warnings; clear the baseline separately.
 
 ## Stack plan
 

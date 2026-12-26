@@ -55,27 +55,35 @@ Two claims a neighboring product could not truthfully copy:
 - **Billing happens elsewhere.** Five business/tax billing services are absolute Filipizen URLs
   that must open in a new tab; the portal never transacts or holds payments.
 - **Local work follows `pnpm dev`** (Next.js on port 3000); `pnpm build` and `pnpm lint` are the
-  gates. `PROJECT.md` holds product decisions and the verified backlog.
+  gates. `AGENTS.md` holds agent operating rules, `ARCHITECTURE.md` the verified code/runtime
+  architecture, and `PROJECT.md` product decisions and the verified backlog.
 
 ## Capabilities and Constraints
 
 **Confirmed capabilities**
 
-- Service directory: 57 catalog entries — 52 internal routes at `/service-details/<slug>` plus
-  5 external Filipizen billing pages. 21 services have authored detail content; the other 34
-  render as partial pages via `buildServiceDetail()` in `src/data/services.ts`, showing only
-  held fields (fee, processing time, office, trunkline) and an honest "still documenting"
-  notice.
+- Service directory: 57 catalog entries — 52 internal `/service-details/<slug>` routes
+  (18 matched authored pages plus 34 partial catalog-backed pages rendered via
+  `buildServiceDetail()`; 3 orphaned duplicate slugs exist in `serviceDetailsContent.ts`:
+  `mswdo`, `municipal-civil-registrar`, `municipal-general-services`) plus 5 external
+  Filipizen billing pages.
 - Autocomplete search over municipal services.
-- Budget page with charts and a searchable 118-row DPWH projects table
+- Budget page: FY 2024 Statement of Receipts and Expenditures (SRE) summary metrics from
+  `src/data/finance.ts` and a category-filterable 118-row DPWH projects table
   (`src/data/dpwh-projects.json`).
-- Statistics: population trends, barangay distribution, competitiveness pillar scores
-  (`public/data/competitive-index.json`).
+- Statistics: population trends, barangay distribution, poverty estimates, FY 2024 finance
+  summary, and competitiveness pillar scores. Competitiveness values are currently rendered in
+  page/chart code; `public/data/competitive-index.json` is an unconsumed snapshot.
+- Homepage live widgets: Open-Meteo weather and Frankfurter USD→PHP exchange rate via TanStack
+  Query, plus an OpenStreetMap embed iframe. Static fallbacks (29°C / rate 64) currently mask
+  loading and error states — a known accuracy gap.
+- Bilingual i18n: custom `LanguageContext` across user-visible UI strings, with known
+  exceptions: English-only legal bodies (`/terms`, `/privacy`), English-only `/sitemap`,
+  29 catalog entries lacking Filipino copy, and English-only search indexing.
 - Legislative records: verified ordinances and resolutions with status and source URL
   (`src/data/legislativeRecords.ts`), plus ordinance and resolution framework pages.
-- Bilingual i18n across all user-visible strings (`src/data/i18n/`).
-- Supporting pages: government/officials, news, FAQ, contact, accessibility statement, privacy,
-  terms, and two sitemap views.
+- Supporting pages: government, news, FAQ, contact, accessibility statement, privacy, terms,
+  and two sitemap views.
 
 **Constraints**
 
@@ -87,8 +95,9 @@ Two claims a neighboring product could not truthfully copy:
 - Branding, copy, and tokens live in data files (`src/data/site.config.ts`,
   `public/assets/css/theme.local.css`, `src/data/i18n/`, `src/data/*.ts(x)`); components and
   app routes stay generic and replaceable.
-- Stack: Next.js 14 App Router, TypeScript 5, React 18, Chart.js, Leaflet, i18next, pnpm,
-  Biome, Node 20+.
+- Stack: Next.js 14 App Router, TypeScript 5, React 18, Chart.js, TanStack Query,
+  OpenStreetMap embed, custom `LanguageContext` i18n, pnpm, Biome, Node 20+. Unused Leaflet and
+  i18next packages remain in `package.json`.
 
 **Open or undecided**
 
@@ -97,10 +106,12 @@ Two claims a neighboring product could not truthfully copy:
 - No `app/robots.ts` or `app/sitemap.ts` exists; discoverability is an acknowledged gap.
 - News content is hardcoded and duplicated between `/news` and the homepage; a single source
   has not been chosen.
-- A fiscal-year label mismatch on `/statistics` (2023 in copy, 2024 on the cards) is known and
-  unrepaired; FY 2024 is the intended value.
 - The relationship between the 118 DPWH contract rows and the FY2027 appropriations on the
   record host is correct but unexplained on-page; one clarifying sentence per page is planned.
+- Silent weather and currency fallbacks mask loading and error states on the homepage (see
+  Capabilities).
+- Shipped dead links remain: `/news/[id]`, `/government/officials`, `/services/online`, and
+  `/services/government`.
 
 ## Brand Commitments
 
@@ -121,11 +132,15 @@ Real material future work must use rather than replace with invented content:
 
 - `src/data/services.json` — 57-entry service catalog with fee, processing time, and office
   fields where known.
-- `src/data/serviceDetailsContent.ts` — 21 authored service pages.
+- `src/data/serviceDetailsContent.ts` — 21 authored entries: 18 matched to catalog services and
+  3 orphaned duplicates (`mswdo`, `municipal-civil-registrar`, `municipal-general-services`).
 - `src/data/legislativeRecords.ts` — 2 verified records, explicitly "verified only", data as of
   **October 25, 2026**, each with a named source and URL.
 - `src/data/dpwh-projects.json` — 118 DPWH contract rows.
-- `public/data/competitive-index.json` — competitiveness pillar scores.
+- `src/data/finance.ts` — BLGF FY 2024 Statement of Receipts and Expenditures (SRE), retrieved
+  **2026-11-09**; shared by `/budget` and `/statistics`.
+- `public/data/competitive-index.json` — an unconsumed competitiveness snapshot; current pillar
+  values are rendered from page/chart code.
 - `src/data/site.config.ts` — LGU contact details, official links, hotlines, geo coordinates.
 
 **Absences that must stay absent until real material exists:** steps and requirements for the
@@ -149,11 +164,12 @@ these, and do not imply traffic, adoption, or endorsement figures.
 
 ## Accessibility & Inclusion
 
-- The site publishes a **WCAG 2.1 Level AA** conformance claim on `/accessibility`, covering
-  keyboard operation, screen-reader support, text resizing, contrast, responsive layout, and a
-  time-limit-free experience.
+- `/accessibility` displays a **WCAG 2.1 Level AA** conformance badge while framing
+  accessibility as ongoing work with known limitations. The claim covers keyboard operation,
+  screen-reader support, text resizing, contrast, responsive layout, and a time-limit-free
+  experience, but has not been backed by a completed audit.
 - Known limitations stated there and to be preserved honestly: third-party PDFs may not be
   accessible, and external services (Filipizen, national agency portals) are outside the
   project's control. Alternative access is offered through `volunteer@betterbagac.org`.
 - New work must not weaken these commitments, and must not upgrade the conformance claim
-  without verification.
+  without verification or an audit.
