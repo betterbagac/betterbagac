@@ -1,17 +1,22 @@
 ---
-import "../styles/global.css";
+import PageShell from "@core/layouts/PageShell.astro";
+import { siteConfig } from "@site/municipality.config";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BetterBagac</title>
-  </head>
-  <body>
-    <main>
-      <h1 class="text-2xl font-bold">BetterBagac</h1>
-    </main>
-  </body>
-</html>
+<PageShell
+  lang="en"
+  title={siteConfig.project.displayName}
+  description={siteConfig.description}
+  canonicalPath="/"
+  sourceFilePath="src/pages/index.astro"
+  showOriginMotif
+>
+  <section class="mx-auto max-w-3xl px-4 py-12">
+    <h1 class="font-display text-4xl font-semibold text-ink">
+      {siteConfig.project.displayName}
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted">
+      {siteConfig.tagline}
+    </p>
+  </section>
+</PageShell>

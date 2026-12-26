@@ -1,0 +1,284 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import { siteConfig } from "@site/municipality.config";
+import { HeaderCornice } from "@site/motifs";
+
+interface Props {
+  lang: Lang;
+  currentPath?: string;
+  showCornice?: boolean;
+}
+
+const { lang, currentPath = "/", showCornice = true } = Astro.props;
+
+const normalizedCurrent =
+  currentPath.split(/[?#]/)[0].replace(/^\/fil(?=\/|$)/, "") || "/";
+const isActive = (href: string): boolean =>
+  normalizedCurrent === href ||
+  (href !== "/" && normalizedCurrent.startsWith(`${href}/`));
+
+const englishPath = localizePath(currentPath, "en");
+const filipinoPath = localizePath(currentPath, "fil");
+
+const primaryLinks = [
+  { href: "/services", label: tChrome(lang, "nav.services") },
+  { href: "/government", label: tChrome(lang, "nav.government") },
+  { href: "/statistics", label: tChrome(lang, "nav.statistics") },
+];
+
+const secondaryLinks = [
+  { href: "/legislative", label: tChrome(lang, "nav.legislative") },
+  { href: "/data-sources", label: tChrome(lang, "nav.dataSources") },
+  { href: "/contact", label: tChrome(lang, "nav.contact") },
+];
+
+const transparencyLabel = tChrome(lang, "nav.transparency");
+const budgetOverviewLabel = tChrome(lang, "nav.budgetOverview");
+const publicRecordLabel = tChrome(lang, "nav.publicRecord");
+const menuLabel = tChrome(lang, "nav.menu");
+const languageLabel = tChrome(lang, "site.language");
+const openInNewTabLabel = tChrome(lang, "common.openInNewTab");
+
+const navigatorLabel = `${siteConfig.project.displayName} — ${menuLabel}`;
+
+const navLinkClass =
+  "rounded-[var(--radius-control)] px-2.5 py-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-band hover:text-ink";
+const activeNavLinkClass = `${navLinkClass} bg-band text-accent`;
+const mobileLinkClass =
+  "block rounded-[var(--radius-control)] px-3 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-band";
+const mobileActiveLinkClass = `${mobileLinkClass} bg-band text-accent`;
+
+const summaryMarkerClass =
+  "list-none [&::-webkit-details-marker]:hidden cursor-pointer";
+---
+
+<div class="sticky top-0 z-40">
+  <header class="border-b border-border bg-ground">
+    <div
+      class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3"
+    >
+      <a
+        href={localizePath("/", lang)}
+        class="flex shrink-0 items-center gap-2 rounded-[var(--radius-control)]"
+        aria-label={siteConfig.fullName}
+      >
+        <img
+          src={siteConfig.assets.logo}
+          alt={siteConfig.fullName}
+          width="186"
+          height="42"
+          class="h-8 w-auto sm:h-9"
+        />
+      </a>
+
+      <nav
+        class="hidden items-center gap-0.5 lg:flex"
+        aria-label={navigatorLabel}
+      >
+        {
+          primaryLinks.map((link) => (
+            <a
+              href={localizePath(link.href, lang)}
+              class={isActive(link.href) ? activeNavLinkClass : navLinkClass}
+              aria-current={isActive(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+
+        <details class="relative">
+          <summary
+            class={`${navLinkClass} inline-flex items-center gap-1 ${summaryMarkerClass}`}
+          >
+            {transparencyLabel}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 12 12"
+              class="h-3 w-3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2.5 4.5 6 8l3.5-3.5" />
+            </svg>
+          </summary>
+          <div
+            class="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-[var(--radius-container)] border border-border bg-surface p-1.5"
+          >
+            <a
+              href={localizePath("/budget", lang)}
+              class={isActive("/budget")
+                ? "block rounded-[var(--radius-control)] bg-band px-3 py-2 text-sm font-medium text-accent"
+                : "block rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-ink hover:bg-band"}
+              aria-current={isActive("/budget") ? "page" : undefined}
+            >
+              {budgetOverviewLabel}
+            </a>
+            <a
+              href={siteConfig.links.publicRecord}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-ink hover:bg-band"
+            >
+              <span>{publicRecordLabel}</span>
+              <span aria-hidden="true" class="text-xs text-ink-muted">↗</span>
+              <span class="sr-only">{openInNewTabLabel}</span>
+            </a>
+          </div>
+        </details>
+
+        {
+          secondaryLinks.map((link) => (
+            <a
+              href={localizePath(link.href, lang)}
+              class={isActive(link.href) ? activeNavLinkClass : navLinkClass}
+              aria-current={isActive(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <nav
+          class="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold"
+          aria-label={languageLabel}
+        >
+          <a
+            href={englishPath}
+            hreflang="en"
+            lang="en"
+            aria-current={lang === "en" ? "page" : undefined}
+            class={lang === "en"
+              ? "text-accent underline decoration-1 underline-offset-2"
+              : "text-ink-muted hover:text-accent"}
+          >
+            EN
+          </a>
+          <span aria-hidden="true" class="text-border">|</span>
+          <a
+            href={filipinoPath}
+            hreflang="fil"
+            lang="fil"
+            aria-current={lang === "fil" ? "page" : undefined}
+            class={lang === "fil"
+              ? "text-accent underline decoration-1 underline-offset-2"
+              : "text-ink-muted hover:text-accent"}
+          >
+            FIL
+          </a>
+        </nav>
+
+        <details class="group lg:hidden">
+          <summary
+            class={`inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-band ${summaryMarkerClass}`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            >
+              <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+            </svg>
+            {menuLabel}
+          </summary>
+          <div
+            class="absolute inset-x-0 top-full z-40 border-b border-border bg-ground px-4 pb-4 pt-2"
+          >
+            <nav
+              class="mx-auto grid max-w-6xl gap-0.5"
+              aria-label={navigatorLabel}
+            >
+              {
+                primaryLinks.map((link) => (
+                  <a
+                    href={localizePath(link.href, lang)}
+                    class={
+                      isActive(link.href)
+                        ? mobileActiveLinkClass
+                        : mobileLinkClass
+                    }
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                ))
+              }
+
+              <details class="border-t border-border/70 pt-1">
+                <summary
+                  class={`${mobileLinkClass} flex items-center justify-between ${summaryMarkerClass}`}
+                >
+                  <span>{transparencyLabel}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 12 12"
+                    class="h-3 w-3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2.5 4.5 6 8l3.5-3.5" />
+                  </svg>
+                </summary>
+                <div class="ml-2 border-l border-border pl-2">
+                  <a
+                    href={localizePath("/budget", lang)}
+                    class={
+                      isActive("/budget")
+                        ? mobileActiveLinkClass
+                        : mobileLinkClass
+                    }
+                    aria-current={isActive("/budget") ? "page" : undefined}
+                  >
+                    {budgetOverviewLabel}
+                  </a>
+                  <a
+                    href={siteConfig.links.publicRecord}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`${mobileLinkClass} flex items-center justify-between gap-2`}
+                  >
+                    <span>{publicRecordLabel}</span>
+                    <span aria-hidden="true" class="text-xs text-ink-muted"
+                      >↗</span
+                    >
+                    <span class="sr-only">{openInNewTabLabel}</span>
+                  </a>
+                </div>
+              </details>
+
+              {
+                secondaryLinks.map((link) => (
+                  <a
+                    href={localizePath(link.href, lang)}
+                    class={
+                      isActive(link.href)
+                        ? mobileActiveLinkClass
+                        : mobileLinkClass
+                    }
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                ))
+              }
+            </nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  {showCornice && HeaderCornice && <HeaderCornice />}
+</div>

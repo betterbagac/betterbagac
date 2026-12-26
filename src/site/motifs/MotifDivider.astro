@@ -1,0 +1,144 @@
+---
+import type { Lang } from "@core/i18n/chrome";
+
+interface Props {
+  lang?: Lang;
+  showCaption?: boolean;
+}
+
+const { lang = "en", showCaption = true } = Astro.props;
+
+const caption =
+  lang === "fil"
+    ? "Lumbak at Tagak — ang dalawang burol at puting tagak ng look"
+    : "Lumbak and Tagak — twin coastal hills and white herons of the bay";
+---
+
+<figure class="my-8 flex flex-col items-center gap-2">
+  <svg
+    viewBox="0 0 760 150"
+    class="h-auto w-full max-w-3xl"
+    role="img"
+    aria-label={caption}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>{caption}</title>
+
+    <!-- Horizon line framing the bay -->
+    <path
+      d="M20 108 C160 106 300 108 380 108 C460 108 600 106 740 108"
+      stroke="var(--accent-brass)"
+      stroke-width="0.8"
+      stroke-linecap="round"
+      opacity="0.65"
+    />
+
+    <!-- Lumbak: twin coastal hills curving around the bay -->
+    <path
+      d="M24 108 C64 100 98 84 128 58 C150 38 176 30 202 38 C228 46 246 66 262 86 C274 100 292 106 314 108"
+      stroke="var(--ink)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M74 104 C104 86 126 58 154 46 C176 37 198 40 218 54 C238 68 250 86 262 98"
+      stroke="var(--accent-brass)"
+      stroke-width="0.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M446 108 C468 106 486 100 498 86 C514 66 532 46 558 38 C584 30 610 38 632 58 C662 84 696 100 736 108"
+      stroke="var(--ink)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M498 98 C510 86 522 68 542 54 C562 40 584 37 606 46 C634 58 656 86 686 104"
+      stroke="var(--accent-brass)"
+      stroke-width="0.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Bay water lines -->
+    <path
+      d="M298 114 C326 109 354 109 380 114 C406 119 434 119 462 114"
+      stroke="var(--accent)"
+      stroke-width="0.9"
+      stroke-linecap="round"
+    />
+    <path
+      d="M328 121 C350 118 370 118 380 121 C390 124 410 124 432 121"
+      stroke="var(--accent-brass)"
+      stroke-width="0.8"
+      stroke-linecap="round"
+      opacity="0.75"
+    />
+
+    <!-- Tagak: white herons in flight -->
+    <g
+      fill="var(--bg-surface)"
+      stroke="var(--ink)"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <g transform="translate(380 48) scale(1.05)">
+        <path d="M-28 2 C-18 -9 -6 -11 2 -4 C8 -12 19 -10 28 2 C17 -3 9 -2 2 5 C-5 -2 -15 -4 -28 2 Z" />
+        <path
+          d="M2 5 C6 8 10 9 14 8 C18 7 20 5 23 5 L28 6"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="1.1"
+        />
+        <path
+          d="M-4 7 C-10 11 -16 13 -22 14"
+          fill="none"
+          stroke="var(--accent-brass)"
+          stroke-width="1"
+        />
+      </g>
+      <g transform="translate(330 72) scale(0.72)">
+        <path d="M-28 2 C-18 -9 -6 -11 2 -4 C8 -12 19 -10 28 2 C17 -3 9 -2 2 5 C-5 -2 -15 -4 -28 2 Z" />
+        <path
+          d="M2 5 C6 8 10 9 14 8 C18 7 20 5 23 5 L28 6"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="1.1"
+        />
+        <path
+          d="M-4 7 C-10 11 -16 13 -22 14"
+          fill="none"
+          stroke="var(--accent-brass)"
+          stroke-width="1"
+        />
+      </g>
+      <g transform="translate(442 34) scale(0.58)">
+        <path d="M-28 2 C-18 -9 -6 -11 2 -4 C8 -12 19 -10 28 2 C17 -3 9 -2 2 5 C-5 -2 -15 -4 -28 2 Z" />
+        <path
+          d="M2 5 C6 8 10 9 14 8 C18 7 20 5 23 5 L28 6"
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="1.1"
+        />
+        <path
+          d="M-4 7 C-10 11 -16 13 -22 14"
+          fill="none"
+          stroke="var(--accent-brass)"
+          stroke-width="1"
+        />
+      </g>
+    </g>
+  </svg>
+  {
+    showCaption && (
+      <figcaption class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

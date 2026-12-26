@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div
+  class={`relative overflow-hidden rounded-[var(--radius-container)] border border-border bg-band p-4 sm:p-6 ${className}`}
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 opacity-60"
+    style="background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 28px 28px;"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background-image: radial-gradient(circle at 50% 0%, var(--bg-surface), transparent 68%);"
+  >
+  </div>
+  <div class="relative">
+    <slot />
+  </div>
+</div>

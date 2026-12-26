@@ -1,0 +1,57 @@
+---
+import type { Lang } from "@core/i18n/chrome";
+import type { OriginCard as OriginCardData } from "@core/schemas";
+
+interface Props {
+  lang: Lang;
+  originCard: OriginCardData;
+}
+
+const { lang, originCard } = Astro.props;
+
+type LocalizedValue = string | { en: string; fil?: string };
+
+function localize(value: LocalizedValue | undefined): string {
+  if (value === undefined) return "";
+  if (typeof value === "string") return value;
+  return lang === "fil" ? (value.fil ?? value.en) : value.en;
+}
+
+const title = localize(originCard.title);
+const eyebrow = localize(originCard.eyebrow);
+const body = localize(originCard.body);
+const stamp =
+  localize(originCard.stamp) ||
+  (lang === "fil"
+    ? "Lokal na Kuwentong-Bayan · Oral na Kasaysayan"
+    : "Local Folklore · Oral History");
+---
+
+<aside
+  class="relative overflow-hidden rounded-[var(--radius-container)] border border-border border-l-4 border-l-accent bg-surface p-5 sm:p-6"
+  aria-label={title}
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute right-4 top-4 h-16 w-16 rounded-full border border-accent-brass/30"
+  >
+  </div>
+  {
+    eyebrow && (
+      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2 class="mt-1.5 font-display text-xl font-semibold text-ink sm:text-2xl">
+    {title}
+  </h2>
+  <p class="mt-3 max-w-prose text-sm leading-relaxed text-ink-muted">
+    {body}
+  </p>
+  <p
+    class="mt-5 inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-accent"
+  >
+    {stamp}
+  </p>
+</aside>

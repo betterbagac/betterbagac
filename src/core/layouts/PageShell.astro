@@ -1,0 +1,111 @@
+---
+import Footer from "@core/components/Footer.astro";
+import Header from "@core/components/Header.astro";
+import HotlineBar from "@core/components/HotlineBar.astro";
+import WikiActionBar from "@core/components/WikiActionBar.astro";
+import type { Lang } from "@core/i18n/chrome";
+import BaseLayout from "@core/layouts/BaseLayout.astro";
+import { siteConfig } from "@site/municipality.config";
+import { MotifDivider } from "@site/motifs";
+import { HeroCounterSlot, SidebarSlot } from "@site/slots";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  canonicalPath: string;
+  ogImage?: string;
+  sourceFilePath?: string;
+  showOriginMotif?: boolean;
+  showHeaderCornice?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  sourceFilePath,
+  showOriginMotif = false,
+  showHeaderCornice = true,
+} = Astro.props;
+
+const pageUrl = new URL(canonicalPath, siteConfig.url).toString();
+const hasHeroSlot = Astro.slots.has("hero");
+const hasSidebarSlot = Astro.slots.has("sidebar");
+const hasMotifSlot = Astro.slots.has("motif-divider");
+const hasSidebar = hasSidebarSlot || Boolean(SidebarSlot);
+const HeroIsland = HeroCounterSlot;
+const SidebarIsland = SidebarSlot;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImage={ogImage}
+>
+  <HotlineBar lang={lang} />
+  <Header
+    lang={lang}
+    currentPath={canonicalPath}
+    showCornice={showHeaderCornice}
+  />
+  <!-- Header mounts the optional site HeaderCornice; pages may supply an override here. -->
+  <slot name="header-cornice" />
+
+  <main id="main-content" tabindex="-1">
+    {
+      sourceFilePath && (
+        <WikiActionBar
+          lang={lang}
+          filePath={sourceFilePath}
+          pageUrl={pageUrl}
+        />
+      )
+    }
+
+    <slot name="before-content" />
+
+    {
+      hasHeroSlot ? (
+        <slot name="hero" />
+      ) : HeroIsland ? (
+        <HeroIsland client:load lang={lang} />
+      ) : null
+    }
+
+    {
+      hasSidebar ? (
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div class="min-w-0">
+            <slot />
+          </div>
+          <aside class="min-w-0">
+            {hasSidebarSlot ? (
+              <slot name="sidebar" />
+            ) : SidebarIsland ? (
+              <SidebarIsland client:visible lang={lang} />
+            ) : null}
+          </aside>
+        </div>
+      ) : (
+        <slot />
+      )
+    }
+
+    {
+      hasMotifSlot ? (
+        <slot name="motif-divider" />
+      ) : showOriginMotif && MotifDivider ? (
+        <MotifDivider lang={lang} />
+      ) : null
+    }
+
+    <slot name="after-content" />
+  </main>
+
+  <Footer lang={lang} />
+</BaseLayout>

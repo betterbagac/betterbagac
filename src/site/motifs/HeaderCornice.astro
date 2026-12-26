@@ -1,0 +1,15 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="h-1 w-full bg-accent"
+  style="background-image: repeating-linear-gradient(90deg, var(--accent) 0 14px, var(--accent-brass) 14px 15px);"
+>
+  {label && <span class="sr-only">{label}</span>}
+</div>

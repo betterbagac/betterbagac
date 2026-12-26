@@ -1,0 +1,76 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { buildEditUrl, buildHistoryUrl, buildIssueUrl } from "@core/lib/github";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+  filePath: string;
+  pageUrl: string;
+  recordId?: string;
+}
+
+const { lang, filePath, pageUrl, recordId } = Astro.props;
+
+const editUrl = buildEditUrl(siteConfig.repo, filePath);
+const historyUrl = buildHistoryUrl(siteConfig.repo, filePath);
+const issueUrl = buildIssueUrl(siteConfig.repo, {
+  template: "data-correction.yml",
+  recordId: recordId ?? filePath,
+  pageUrl,
+});
+
+const linkClass =
+  "rounded-[var(--radius-control)] px-1 py-0.5 text-xs font-medium text-ink-muted underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline";
+const externalClass = `${linkClass} inline-flex items-center gap-0.5`;
+const openInNewTabLabel = tChrome(lang, "common.openInNewTab");
+---
+
+<nav
+  aria-label={tChrome(lang, "wiki.contribute")}
+  class="border-b border-border bg-band"
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 gap-y-1 px-4 py-1.5"
+  >
+    <a href={pageUrl} class={`${linkClass} text-ink`}>
+      {tChrome(lang, "wiki.read")}
+    </a>
+    <span aria-hidden="true" class="text-border">·</span>
+    <a
+      href={editUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={externalClass}
+      title={`${tChrome(lang, "wiki.editOnGitHub")} — ${tChrome(lang, "wiki.sourceFile", { path: filePath })}`}
+    >
+      {tChrome(lang, "wiki.edit")}
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">{openInNewTabLabel}</span>
+    </a>
+    <span aria-hidden="true" class="text-border">·</span>
+    <a
+      href={historyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={externalClass}
+      title={tChrome(lang, "wiki.viewHistoryOnGitHub")}
+    >
+      {tChrome(lang, "wiki.history")}
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">{openInNewTabLabel}</span>
+    </a>
+    <span aria-hidden="true" class="text-border">·</span>
+    <a
+      href={issueUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={externalClass}
+      title={tChrome(lang, "wiki.reportOnGitHub")}
+    >
+      {tChrome(lang, "wiki.report")}
+      <span aria-hidden="true">↗</span>
+      <span class="sr-only">{openInNewTabLabel}</span>
+    </a>
+  </div>
+</nav>

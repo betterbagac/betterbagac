@@ -1,0 +1,110 @@
+---
+import "@/styles/global.css";
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { getAlternatePaths, localizePath } from "@core/i18n/routes";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  canonicalPath: string;
+  ogImage?: string;
+}
+
+const {
+  lang,
+  title,
+  description = siteConfig.description,
+  canonicalPath,
+  ogImage,
+} = Astro.props;
+
+const localizedPath = localizePath(canonicalPath, lang);
+const alternates = getAlternatePaths(canonicalPath);
+
+function toAbsoluteUrl(value: string): string {
+  return new URL(value, siteConfig.url).toString();
+}
+
+const canonicalUrl = toAbsoluteUrl(localizedPath);
+const alternateEnUrl = toAbsoluteUrl(alternates.en);
+const alternateFilUrl = toAbsoluteUrl(alternates.fil);
+const resolvedDescription = description.trim() || siteConfig.description;
+const pageTitle = title.includes(siteConfig.fullName)
+  ? title
+  : siteConfig.titleTemplate.replace("%s", title);
+const ogImageUrl = toAbsoluteUrl(ogImage ?? siteConfig.assets.openGraph);
+const locale = lang === "fil" ? "fil_PH" : "en_US";
+const alternateLocale = lang === "fil" ? "en_US" : "fil_PH";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    <meta name="author" content={siteConfig.author} />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={alternateEnUrl} />
+    <link rel="alternate" hreflang="fil" href={alternateFilUrl} />
+    <link rel="alternate" hreflang="x-default" href={alternateEnUrl} />
+    <link rel="icon" type="image/svg+xml" href={siteConfig.assets.favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.fullName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={alternateLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script is:inline>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var requested = (params.get("lang") || "").trim().toLowerCase();
+          if (requested !== "fil" && requested !== "en") return;
+
+          var storageKey = "portal-lang";
+          localStorage.setItem(storageKey, requested);
+
+          var pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+          var isFilPath = pathname === "/fil" || pathname.startsWith("/fil/");
+          var target = pathname;
+
+          if (requested === "fil" && !isFilPath) {
+            target = pathname === "/" ? "/fil" : "/fil" + pathname;
+          } else if (requested === "en" && isFilPath) {
+            target = pathname.slice(4) || "/";
+          }
+
+          params.delete("lang");
+          var query = params.toString();
+          if (target !== pathname || query !== window.location.search.replace(/^\?/, "")) {
+            window.location.replace(
+              target + (query ? "?" + query : "") + window.location.hash
+            );
+          }
+        } catch (_error) {
+          /* Ignore storage or URL errors and keep the current page. */
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-ground font-body text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-surface"
+    >
+      {tChrome(lang, "site.skipToContent")}
+    </a>
+    <slot />
+  </body>
+</html>

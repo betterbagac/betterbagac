@@ -1,0 +1,135 @@
+---
+import { type Lang, tChrome } from "@core/i18n/chrome";
+import { localizePath } from "@core/i18n/routes";
+import { siteConfig } from "@site/municipality.config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const municipality = siteConfig.municipalityName;
+const province = siteConfig.province;
+
+const quickLinks = [
+  { href: "/data-sources", label: tChrome(lang, "footer.dataSources") },
+  { href: "/accessibility", label: tChrome(lang, "footer.accessibility") },
+  { href: "/privacy", label: tChrome(lang, "footer.privacy") },
+  { href: "/terms", label: tChrome(lang, "footer.terms") },
+  { href: "/sitemap", label: tChrome(lang, "nav.sitemap") },
+];
+
+const linkClass =
+  "text-sm text-[var(--bg-surface)]/80 underline-offset-2 transition-colors duration-150 hover:text-[var(--bg-surface)] hover:underline";
+const headingClass =
+  "font-display text-base font-semibold text-[var(--bg-surface)]";
+---
+
+<footer class="mt-16 border-t border-ink-muted bg-[var(--ink)] text-[var(--bg-surface)]">
+  <div
+    class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4"
+  >
+    <div class="space-y-3">
+      <p class="font-display text-lg font-semibold text-[var(--bg-surface)]">
+        {siteConfig.fullName}
+      </p>
+      <p class="text-sm leading-relaxed text-[var(--bg-surface)]/80">
+        {tChrome(lang, "footer.about", { municipality, province })}
+      </p>
+      <p class="text-sm leading-relaxed text-[var(--bg-surface)]/80">
+        {tChrome(lang, "footer.volunteerInbox", {
+          email: siteConfig.project.volunteerEmail,
+        })}
+      </p>
+      <a
+        href={`mailto:${siteConfig.project.volunteerEmail}`}
+        class={linkClass}
+      >
+        {siteConfig.project.volunteerEmail}
+      </a>
+      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/65">
+        {tChrome(lang, "footer.noAnalytics")}
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class={headingClass}>
+        {tChrome(lang, "footer.municipalityChannels")}
+      </h2>
+      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/70">
+        {tChrome(lang, "footer.municipalityAttribution", { municipality })}
+      </p>
+      <address class="space-y-1.5 text-sm not-italic leading-relaxed text-[var(--bg-surface)]/80">
+        <p>{siteConfig.contact.hallAddress}</p>
+        <p>
+          <a href={`tel:${siteConfig.contact.phone}`} class={linkClass}>
+            {siteConfig.contact.phoneDisplay}
+          </a>
+        </p>
+        <p>
+          <a href={`tel:${siteConfig.contact.mobile}`} class={linkClass}>
+            {siteConfig.contact.mobileDisplay}
+          </a>
+        </p>
+        <p>
+          <a href={`mailto:${siteConfig.contact.email}`} class={linkClass}>
+            {siteConfig.contact.email}
+          </a>
+        </p>
+        <p>{siteConfig.contact.hours}</p>
+      </address>
+      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/70">
+        {tChrome(lang, "site.officialSite")}:
+        <a
+          href={siteConfig.links.officialPortal}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={`${linkClass} text-xs`}
+        >
+          {siteConfig.links.officialPortal}
+        </a>
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class={headingClass}>{tChrome(lang, "footer.quickLinks")}</h2>
+      <ul class="space-y-1.5">
+        {
+          quickLinks.map((link) => (
+            <li>
+              <a href={localizePath(link.href, lang)} class={linkClass}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <h2 class={headingClass}>{tChrome(lang, "footer.licenses")}</h2>
+      <ul class="space-y-1.5 text-sm leading-relaxed text-[var(--bg-surface)]/80">
+        <li>{tChrome(lang, "footer.codeLicense")}</li>
+        <li>{tChrome(lang, "footer.contentLicense")}</li>
+      </ul>
+      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/65">
+        {tChrome(lang, "footer.thirdPartyRights")}
+      </p>
+    </div>
+  </div>
+
+  <div class="border-t border-[var(--bg-surface)]/15">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-[var(--bg-surface)]/65 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        {tChrome(lang, "footer.copyright", {
+          siteName: siteConfig.project.displayName,
+          year: String(year),
+        })}
+      </p>
+      <p>{tChrome(lang, "site.independentNotice", { municipality, province })}</p>
+    </div>
+  </div>
+</footer>
