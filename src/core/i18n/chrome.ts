@@ -163,9 +163,9 @@ const enMessages = {
   "breadcrumb.home": "Home",
 
   "home.eyebrow": "Independent civic guide · {municipality}, {province}",
-  "home.heroTitle": "The {municipality} errand counter",
+  "home.heroTitle": "Welcome to {siteName}",
   "home.heroSubtitle":
-    "Search verified municipal services, steps, fees, and offices in plain language.",
+    "An independent, volunteer-run index of government services, records, and statistics for {municipality}, {province} — compiled from publicly available sources online.",
   "home.quickErrands": "Quick errands",
   "home.ledgerEyebrow": "Verified public figures",
   "home.ledgerTitle": "Civic Ledger",
@@ -753,9 +753,9 @@ const filMessages = {
   "breadcrumb.home": "Tahanan",
 
   "home.eyebrow": "Malayang gabay sibiko · {municipality}, {province}",
-  "home.heroTitle": "Ang counter ng serbisyo sa {municipality}",
+  "home.heroTitle": "Maligayang Pagdating sa {siteName}",
   "home.heroSubtitle":
-    "Hanapin ang mga na-verify na serbisyo, hakbang, bayad, at tanggapan ng munisipalidad sa simpleng wika.",
+    "Isang malaya at boluntaryong indeks ng mga serbisyo, talaan, at estadistika ng pamahalaan para sa {municipality}, {province} — hinango mula sa mga pampublikong mapagkukunan sa internet.",
   "home.quickErrands": "Mabilisang transaksyon",
   "home.ledgerEyebrow": "Mga na-verify na pampublikong numero",
   "home.ledgerTitle": "Talaang Sibiko",

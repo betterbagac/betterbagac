@@ -204,10 +204,15 @@ const sourceFilePath =
         <h1
           class="font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl"
         >
-          {tChrome(lang, "home.heroTitle", { municipality })}
+          {tChrome(lang, "home.heroTitle", { siteName: siteConfig.fullName })}
         </h1>
         <p class="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
-          {tChrome(lang, "home.heroSubtitle")}
+          {
+            tChrome(lang, "home.heroSubtitle", {
+              municipality,
+              province: siteConfig.province,
+            })
+          }
         </p>
 
         <SearchFrame class="mt-6">
