@@ -1,0 +1,45 @@
+:root {
+  /* Plaza & Baldosa — Bagac palette */
+  --bg-ground: #F6F1E7;
+  --bg-band: #EAE0CE;
+  --bg-surface: #FCF9F2;
+
+  --ink: #2B1D14;
+  --ink-muted: #5E4B3C;
+  --border: #D6C6AC;
+
+  --accent: #9A3D24;
+  --accent-hover: #7A2E1A;
+  --accent-brass: #B08D4F;
+
+  --status-ok: #1F5E48;
+  --status-warn: #8A4610;
+  --status-alert: #B82924;
+
+  --radius-container: 3px;
+  --radius-control: 2px;
+  --radius-stamp: 2px;
+
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* shadcn/ui semantic token bindings */
+  --background: var(--bg-ground);
+  --foreground: var(--ink);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: #FCF9F2;
+  --secondary: var(--bg-band);
+  --secondary-foreground: var(--ink);
+  --muted: var(--bg-band);
+  --muted-foreground: var(--ink-muted);
+  --destructive: var(--status-alert);
+  --destructive-foreground: #FCF9F2;
+  --input: var(--border);
+  --ring: var(--accent);
+  --radius: var(--radius-container);
+}
