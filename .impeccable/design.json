@@ -105,9 +105,14 @@
     },
     "shadows": [
       {
-        "name": "overlay",
+        "name": "overlay-light",
         "value": "0 10px 28px -6px rgba(43, 29, 20, 0.16), 0 4px 10px -4px rgba(43, 29, 20, 0.08)",
-        "purpose": "Restrained detachment shadow reserved strictly for floating overlays (popovers, dialogs, dropdown menus). Resting content cards have zero shadow."
+        "purpose": "Restrained detachment shadow reserved strictly for floating overlays in light mode. Resting content cards have zero shadow."
+      },
+      {
+        "name": "overlay-dark",
+        "value": "0 14px 32px -6px rgba(0, 0, 0, 0.58), 0 4px 12px -4px rgba(0, 0, 0, 0.42)",
+        "purpose": "Deeper warm detachment shadow for floating overlays in Gruvbox Espresso dark mode."
       }
     ],
     "motion": [

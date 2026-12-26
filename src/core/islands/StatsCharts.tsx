@@ -67,15 +67,103 @@ export interface StatsChartsProps {
   data?: Statistics;
 }
 
-const AXIS_COLOR = "rgba(0, 0, 0, 0.65)";
-const GRID_COLOR = "rgba(0, 0, 0, 0.08)";
+const FALLBACK_AXIS_COLOR = "rgba(0, 0, 0, 0.65)";
+const FALLBACK_GRID_COLOR = "rgba(0, 0, 0, 0.08)";
+
+interface ChartColors {
+  axis: string;
+  grid: string;
+  palette: readonly string[];
+}
+
+function readCssVar(
+  styles: CSSStyleDeclaration,
+  name: string,
+  fallback: string,
+): string {
+  const value = styles.getPropertyValue(name).trim();
+  return value.length > 0 ? value : fallback;
+}
+
+function resolveSeriesPalette(
+  styles: CSSStyleDeclaration,
+  fallbackPalette: readonly string[],
+): string[] {
+  const resolved: string[] = [];
+  for (let i = 1; i <= 8; i++) {
+    const val = styles.getPropertyValue(`--chart-${i}`).trim();
+    if (val.length > 0) resolved.push(val);
+  }
+  return resolved.length > 0 ? resolved : [...fallbackPalette];
+}
+
+function samePalette(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
+}
+
+function useChartColors(fallbackPalette: readonly string[]): ChartColors {
+  const [colors, setColors] = React.useState<ChartColors>({
+    axis: FALLBACK_AXIS_COLOR,
+    grid: FALLBACK_GRID_COLOR,
+    palette: fallbackPalette,
+  });
+
+  React.useEffect(() => {
+    const update = () => {
+      try {
+        const styles = window.getComputedStyle(document.documentElement);
+        const axis = readCssVar(styles, "--ink-muted", FALLBACK_AXIS_COLOR);
+        const grid = readCssVar(styles, "--border", FALLBACK_GRID_COLOR);
+        const palette = resolveSeriesPalette(styles, fallbackPalette);
+        setColors((previous) =>
+          previous.axis === axis &&
+          previous.grid === grid &&
+          samePalette(previous.palette, palette)
+            ? previous
+            : { axis, grid, palette },
+        );
+      } catch {
+        setColors((previous) =>
+          previous.axis === FALLBACK_AXIS_COLOR &&
+          previous.grid === FALLBACK_GRID_COLOR &&
+          samePalette(previous.palette, fallbackPalette)
+            ? previous
+            : {
+                axis: FALLBACK_AXIS_COLOR,
+                grid: FALLBACK_GRID_COLOR,
+                palette: fallbackPalette,
+              },
+        );
+      }
+    };
+
+    update();
+    const media =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+    if (media) {
+      media.addEventListener("change", update);
+    }
+    window.addEventListener("portal-theme-change", update);
+
+    return () => {
+      if (media) {
+        media.removeEventListener("change", update);
+      }
+      window.removeEventListener("portal-theme-change", update);
+    };
+  }, [fallbackPalette]);
+
+  return colors;
+}
 
 function paletteColor(palette: readonly string[], index: number): string {
   if (palette.length === 0) return "currentColor";
   return palette[index % palette.length] ?? palette[0] ?? "currentColor";
 }
 
-function baseLineOptions(): ChartOptions<"line"> {
+function baseLineOptions(colors: ChartColors): ChartOptions<"line"> {
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -83,42 +171,42 @@ function baseLineOptions(): ChartOptions<"line"> {
     plugins: {
       legend: {
         position: "bottom",
-        labels: { color: AXIS_COLOR, usePointStyle: true },
+        labels: { color: colors.axis, usePointStyle: true },
       },
     },
     scales: {
       x: {
-        ticks: { color: AXIS_COLOR },
-        grid: { color: GRID_COLOR },
+        ticks: { color: colors.axis },
+        grid: { color: colors.grid },
       },
       y: {
         beginAtZero: true,
-        ticks: { color: AXIS_COLOR },
-        grid: { color: GRID_COLOR },
+        ticks: { color: colors.axis },
+        grid: { color: colors.grid },
       },
     },
   };
 }
 
-function baseBarOptions(): ChartOptions<"bar"> {
+function baseBarOptions(colors: ChartColors): ChartOptions<"bar"> {
   return {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
         position: "bottom",
-        labels: { color: AXIS_COLOR, usePointStyle: true },
+        labels: { color: colors.axis, usePointStyle: true },
       },
     },
     scales: {
       x: {
-        ticks: { color: AXIS_COLOR },
-        grid: { color: GRID_COLOR },
+        ticks: { color: colors.axis },
+        grid: { color: colors.grid },
       },
       y: {
         beginAtZero: true,
-        ticks: { color: AXIS_COLOR },
-        grid: { color: GRID_COLOR },
+        ticks: { color: colors.axis },
+        grid: { color: colors.grid },
       },
     },
   };
@@ -172,8 +260,9 @@ export function PopulationTrendsChart({
   title,
 }: PopulationTrendsChartProps) {
   const canvasReady = useCanvasReady();
+  const chartColors = useChartColors(chartPalette);
   const points: PopulationTrend = populationTrend ?? data ?? [];
-  const color = paletteColor(chartPalette, 0);
+  const color = paletteColor(chartColors.palette, 0);
   const heading =
     title ?? (lang === "fil" ? "Takbo ng Populasyon" : "Population Trends");
 
@@ -203,7 +292,7 @@ export function PopulationTrendsChart({
   return (
     <ChartFigure title={heading} summary={summary}>
       {canvasReady ? (
-        <Line data={chartData} options={baseLineOptions()} />
+        <Line data={chartData} options={baseLineOptions(chartColors)} />
       ) : (
         <p className="text-sm tabular-nums text-ink-muted">{summary}</p>
       )}
@@ -219,8 +308,11 @@ export function BarangayPopulationChart({
   title,
 }: BarangayPopulationChartProps) {
   const canvasReady = useCanvasReady();
+  const chartColors = useChartColors(chartPalette);
   const items: BarangayStat = barangays ?? data ?? [];
-  const colors = items.map((_, index) => paletteColor(chartPalette, index));
+  const colors = items.map((_, index) =>
+    paletteColor(chartColors.palette, index),
+  );
   const heading =
     title ??
     (lang === "fil" ? "Populasyon ng mga Barangay" : "Barangay Population");
@@ -246,7 +338,7 @@ export function BarangayPopulationChart({
   return (
     <ChartFigure title={heading} summary={summary}>
       {canvasReady ? (
-        <Bar data={chartData} options={baseBarOptions()} />
+        <Bar data={chartData} options={baseBarOptions(chartColors)} />
       ) : (
         <p className="text-sm tabular-nums text-ink-muted">{summary}</p>
       )}
@@ -262,6 +354,7 @@ export function CmciPillarTrendsChart({
   title,
 }: CmciPillarTrendsChartProps) {
   const canvasReady = useCanvasReady();
+  const chartColors = useChartColors(chartPalette);
   const cmciData: CmciStat | undefined = cmci ?? data;
   const years = cmciData?.years ?? [];
   const pillars = cmciData?.pillars ?? [];
@@ -277,7 +370,7 @@ export function CmciPillarTrendsChart({
   const chartData: ChartData<"line", (number | null)[], string> = {
     labels,
     datasets: pillars.map((pillar, index) => {
-      const color = paletteColor(chartPalette, index);
+      const color = paletteColor(chartColors.palette, index);
       return {
         label: resolveLocalizedText(pillar.name, lang),
         data: pillar.scores,
@@ -306,7 +399,7 @@ export function CmciPillarTrendsChart({
   return (
     <ChartFigure title={heading} summary={summary}>
       {canvasReady ? (
-        <Line data={chartData} options={baseLineOptions()} />
+        <Line data={chartData} options={baseLineOptions(chartColors)} />
       ) : (
         <p className="text-sm tabular-nums text-ink-muted">{summary}</p>
       )}

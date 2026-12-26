@@ -170,6 +170,25 @@ The active palette lives in `src/site/theme.css` (`--bg-ground`, `--bg-band`, `-
 - **Alert Vermilion** (`#B82924`, `--status-alert`): emergency hotline strip, destructive
   states, and error alerts only. Never brand emphasis.
 
+### Dark Mode — Gruvbox Espresso
+
+BetterBagac supports automatic system dark mode (`color-scheme: light dark`, CSS `light-dark()`
+with `prefers-color-scheme` fallback) plus a two-state header toggle backed by `<meta name="color-scheme">`
+and `localStorage` (`portal-color-scheme`), with zero white flash on load. All dark tokens live
+strictly in `src/site/theme.css`:
+
+- **Surfaces:** Roasted Espresso ground (`#1D1713`), Smoked Piedra band (`#271F19`), Warm Cedar
+  card surface (`#31261F`), deep footer ground (`#130F0C`), Aged Timber border (`#4A3B30`).
+- **Ink:** Capiz Cream primary (`#F4ECE0`, 14.3:1 on ground), Soft Sand muted (`#C5B49D`, 8.2:1).
+- **Accent split for AA contrast:** Lantern Terracotta (`#E07B56`, hover `#EC9370`) for links,
+  focus rings, and active text; deep Terracotta (`#B54A2B`, hover `#C95736`) with `#FCF9F2` text
+  for solid primary buttons (`--primary`). Lantern Brass (`#D4B06A`) for decorative rules/cornice.
+- **Status:** Sage Herb verified (`#5BB38D`), Warm Ochre warning (`#E39C4F`), deep Brick Vermilion
+  emergency strip (`#9E2520`) with `#FCF9F2` text.
+- **Assets & charts:** Header swaps cleanly to `siteConfig.assets.logoWhite` via pure CSS
+  `.theme-light-only` / `.theme-dark-only`; `StatsCharts.tsx` reads computed `--ink-muted` and
+  `--border` on scheme changes.
+
 ### Chart Palette
 
 `src/site/municipality.config.ts` owns `chartPalette` in draw order so charts stay aligned

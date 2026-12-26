@@ -54,6 +54,7 @@ Apply these rules to every change in this repository. They are non-negotiable.
 - Narra ink `#2B1D14`, muted ink `#5E4B3C`, hairline `#D6C6AC`.
 - Baldosa terracotta accent `#9A3D24` (hover `#7A2E1A`), brass `#B08D4F`.
 - Verified `#1F5E48`, ongoing/partial `#8A4610`, emergency/error `#B82924`.
+- **Dark mode (Gruvbox Espresso)** lives strictly in `src/site/theme.css` (`color-scheme: light dark`, `light-dark()` + `prefers-color-scheme` fallback, `<meta name="color-scheme">` override): ground `#1D1713`, band `#271F19`, surface `#31261F`, ink `#F4ECE0`, muted `#C5B49D`, border `#4A3B30`, accent text `#E07B56`, primary button `#B54A2B`, brass `#D4B06A`, verified `#5BB38D`, warn `#E39C4F`, alert `#9E2520`, footer `#130F0C`. Always use semantic tokens (`bg-primary text-primary-foreground`, `--footer-bg`, `--footer-ink`) in `src/core/` so dark mode contrast holds.
 - Radii: `3px` containers, `2px` controls and stamps, `50%` circles. Zero resting card shadows. No scroll-hiding reveal animations.
 - Typography is self-hosted via `@fontsource`:
   - `Inter Variable` (`@fontsource-variable/inter`) for headings (`700`, `-0.02em`), body, and UI; use `tabular-nums` for figures and tables.

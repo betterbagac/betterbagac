@@ -1,29 +1,103 @@
 :root {
-  /* Plaza & Baldosa — Bagac palette */
-  --bg-ground: #F6F1E7;
-  --bg-band: #EAE0CE;
-  --bg-surface: #FCF9F2;
+  color-scheme: light dark;
 
-  --ink: #2B1D14;
-  --ink-muted: #5E4B3C;
-  --border: #D6C6AC;
+  /* Plaza & Baldosa — Bagac palette (light raw tokens) */
+  --light-bg-ground: #F6F1E7;
+  --light-bg-band: #EAE0CE;
+  --light-bg-surface: #FCF9F2;
+  --light-ink: #2B1D14;
+  --light-ink-muted: #5E4B3C;
+  --light-border: #D6C6AC;
+  --light-accent: #9A3D24;
+  --light-accent-hover: #7A2E1A;
+  --light-primary: #9A3D24;
+  --light-primary-hover: #7A2E1A;
+  --light-primary-foreground: #FCF9F2;
+  --light-accent-brass: #B08D4F;
+  --light-status-ok: #1F5E48;
+  --light-status-warn: #8A4610;
+  --light-status-alert: #B82924;
+  --light-footer-bg: #2B1D14;
+  --light-footer-ink: #FCF9F2;
+  --light-selection-bg: rgba(154, 61, 36, 0.18);
+  --light-scrollbar-thumb: #9E8B73;
+  --light-shadow-overlay:
+    0 10px 28px -6px rgba(43, 29, 20, 0.16),
+    0 4px 10px -4px rgba(43, 29, 20, 0.08);
+  --light-chart-1: #9A3D24;
+  --light-chart-2: #2B1D14;
+  --light-chart-3: #1F5E48;
+  --light-chart-4: #B08D4F;
+  --light-chart-5: #3D5A6C;
+  --light-chart-6: #C26D3A;
+  --light-chart-7: #5E4B3C;
+  --light-chart-8: #7A8C6E;
 
-  --accent: #9A3D24;
-  --accent-hover: #7A2E1A;
-  --accent-brass: #B08D4F;
+  /* A. Gruvbox Espresso (dark raw tokens) */
+  --dark-bg-ground: #1D1713;
+  --dark-bg-band: #271F19;
+  --dark-bg-surface: #31261F;
+  --dark-ink: #F4ECE0;
+  --dark-ink-muted: #C5B49D;
+  --dark-border: #4A3B30;
+  --dark-accent: #E07B56;
+  --dark-accent-hover: #EC9370;
+  --dark-primary: #B54A2B;
+  --dark-primary-hover: #C95736;
+  --dark-primary-foreground: #FCF9F2;
+  --dark-accent-brass: #D4B06A;
+  --dark-status-ok: #5BB38D;
+  --dark-status-warn: #E39C4F;
+  --dark-status-alert: #9E2520;
+  --dark-footer-bg: #130F0C;
+  --dark-footer-ink: #EFE6D8;
+  --dark-selection-bg: rgba(224, 123, 86, 0.28);
+  --dark-scrollbar-thumb: #6E5B4C;
+  --dark-shadow-overlay:
+    0 14px 32px -6px rgba(0, 0, 0, 0.58),
+    0 4px 12px -4px rgba(0, 0, 0, 0.42);
+  --dark-chart-1: #E07B56;
+  --dark-chart-2: #D4B06A;
+  --dark-chart-3: #5BB38D;
+  --dark-chart-4: #7EA8BE;
+  --dark-chart-5: #E39C4F;
+  --dark-chart-6: #C5B49D;
+  --dark-chart-7: #D98F73;
+  --dark-chart-8: #96B88A;
 
-  --status-ok: #1F5E48;
-  --status-warn: #8A4610;
-  --status-alert: #B82924;
+  /* Semantic tokens default to light (base fallback) */
+  --bg-ground: var(--light-bg-ground);
+  --bg-band: var(--light-bg-band);
+  --bg-surface: var(--light-bg-surface);
+  --ink: var(--light-ink);
+  --ink-muted: var(--light-ink-muted);
+  --border: var(--light-border);
+  --accent: var(--light-accent);
+  --accent-hover: var(--light-accent-hover);
+  --primary: var(--light-primary);
+  --primary-hover: var(--light-primary-hover);
+  --primary-foreground: var(--light-primary-foreground);
+  --accent-brass: var(--light-accent-brass);
+  --status-ok: var(--light-status-ok);
+  --status-warn: var(--light-status-warn);
+  --status-alert: var(--light-status-alert);
+  --footer-bg: var(--light-footer-bg);
+  --footer-ink: var(--light-footer-ink);
+  --selection-bg: var(--light-selection-bg);
+  --scrollbar-thumb: var(--light-scrollbar-thumb);
+  --shadow-overlay: var(--light-shadow-overlay);
+  --chart-1: var(--light-chart-1);
+  --chart-2: var(--light-chart-2);
+  --chart-3: var(--light-chart-3);
+  --chart-4: var(--light-chart-4);
+  --chart-5: var(--light-chart-5);
+  --chart-6: var(--light-chart-6);
+  --chart-7: var(--light-chart-7);
+  --chart-8: var(--light-chart-8);
 
   --radius-container: 3px;
   --radius-control: 2px;
   --radius-stamp: 2px;
-
-  --shadow-overlay:
-    0 10px 28px -6px rgba(43, 29, 20, 0.16),
-    0 4px 10px -4px rgba(43, 29, 20, 0.08);
-  --selection-bg: rgba(154, 61, 36, 0.18);
 
   --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
@@ -36,8 +110,6 @@
   --card-foreground: var(--ink);
   --popover: var(--bg-surface);
   --popover-foreground: var(--ink);
-  --primary: var(--accent);
-  --primary-foreground: #FCF9F2;
   --secondary: var(--bg-band);
   --secondary-foreground: var(--ink);
   --muted: var(--bg-band);
@@ -47,4 +119,108 @@
   --input: var(--border);
   --ring: var(--accent);
   --radius: var(--radius-container);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback when color: light-dark() is unsupported */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-ground: var(--dark-bg-ground);
+    --bg-band: var(--dark-bg-band);
+    --bg-surface: var(--dark-bg-surface);
+    --ink: var(--dark-ink);
+    --ink-muted: var(--dark-ink-muted);
+    --border: var(--dark-border);
+    --accent: var(--dark-accent);
+    --accent-hover: var(--dark-accent-hover);
+    --primary: var(--dark-primary);
+    --primary-hover: var(--dark-primary-hover);
+    --primary-foreground: var(--dark-primary-foreground);
+    --accent-brass: var(--dark-accent-brass);
+    --status-ok: var(--dark-status-ok);
+    --status-warn: var(--dark-status-warn);
+    --status-alert: var(--dark-status-alert);
+    --footer-bg: var(--dark-footer-bg);
+    --footer-ink: var(--dark-footer-ink);
+    --selection-bg: var(--dark-selection-bg);
+    --scrollbar-thumb: var(--dark-scrollbar-thumb);
+    --shadow-overlay: var(--dark-shadow-overlay);
+    --chart-1: var(--dark-chart-1);
+    --chart-2: var(--dark-chart-2);
+    --chart-3: var(--dark-chart-3);
+    --chart-4: var(--dark-chart-4);
+    --chart-5: var(--dark-chart-5);
+    --chart-6: var(--dark-chart-6);
+    --chart-7: var(--dark-chart-7);
+    --chart-8: var(--dark-chart-8);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bg-ground: var(--dark-bg-ground);
+  --bg-band: var(--dark-bg-band);
+  --bg-surface: var(--dark-bg-surface);
+  --ink: var(--dark-ink);
+  --ink-muted: var(--dark-ink-muted);
+  --border: var(--dark-border);
+  --accent: var(--dark-accent);
+  --accent-hover: var(--dark-accent-hover);
+  --primary: var(--dark-primary);
+  --primary-hover: var(--dark-primary-hover);
+  --primary-foreground: var(--dark-primary-foreground);
+  --accent-brass: var(--dark-accent-brass);
+  --status-ok: var(--dark-status-ok);
+  --status-warn: var(--dark-status-warn);
+  --status-alert: var(--dark-status-alert);
+  --footer-bg: var(--dark-footer-bg);
+  --footer-ink: var(--dark-footer-ink);
+  --selection-bg: var(--dark-selection-bg);
+  --scrollbar-thumb: var(--dark-scrollbar-thumb);
+  --shadow-overlay: var(--dark-shadow-overlay);
+}
+
+/* Modern preference-aware mappings with native light-dark() */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-ground: light-dark(var(--light-bg-ground), var(--dark-bg-ground));
+    --bg-band: light-dark(var(--light-bg-band), var(--dark-bg-band));
+    --bg-surface: light-dark(var(--light-bg-surface), var(--dark-bg-surface));
+    --ink: light-dark(var(--light-ink), var(--dark-ink));
+    --ink-muted: light-dark(var(--light-ink-muted), var(--dark-ink-muted));
+    --border: light-dark(var(--light-border), var(--dark-border));
+    --accent: light-dark(var(--light-accent), var(--dark-accent));
+    --accent-hover: light-dark(var(--light-accent-hover), var(--dark-accent-hover));
+    --primary: light-dark(var(--light-primary), var(--dark-primary));
+    --primary-hover: light-dark(var(--light-primary-hover), var(--dark-primary-hover));
+    --primary-foreground: light-dark(
+      var(--light-primary-foreground),
+      var(--dark-primary-foreground)
+    );
+    --accent-brass: light-dark(var(--light-accent-brass), var(--dark-accent-brass));
+    --status-ok: light-dark(var(--light-status-ok), var(--dark-status-ok));
+    --status-warn: light-dark(var(--light-status-warn), var(--dark-status-warn));
+    --status-alert: light-dark(var(--light-status-alert), var(--dark-status-alert));
+    --footer-bg: light-dark(var(--light-footer-bg), var(--dark-footer-bg));
+    --footer-ink: light-dark(var(--light-footer-ink), var(--dark-footer-ink));
+    --selection-bg: light-dark(var(--light-selection-bg), var(--dark-selection-bg));
+    --scrollbar-thumb: light-dark(
+      var(--light-scrollbar-thumb),
+      var(--dark-scrollbar-thumb)
+    );
+    --chart-1: light-dark(var(--light-chart-1), var(--dark-chart-1));
+    --chart-2: light-dark(var(--light-chart-2), var(--dark-chart-2));
+    --chart-3: light-dark(var(--light-chart-3), var(--dark-chart-3));
+    --chart-4: light-dark(var(--light-chart-4), var(--dark-chart-4));
+    --chart-5: light-dark(var(--light-chart-5), var(--dark-chart-5));
+    --chart-6: light-dark(var(--light-chart-6), var(--dark-chart-6));
+    --chart-7: light-dark(var(--light-chart-7), var(--dark-chart-7));
+    --chart-8: light-dark(var(--light-chart-8), var(--dark-chart-8));
+  }
 }

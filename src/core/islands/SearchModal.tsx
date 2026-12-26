@@ -186,7 +186,7 @@ export function SearchModal({
     cn(
       "inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] border px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
       selected
-        ? "border-accent bg-accent text-primary-foreground"
+        ? "border-primary bg-primary text-primary-foreground"
         : "border-border bg-transparent text-ink-muted hover:border-accent hover:text-accent",
     );
 

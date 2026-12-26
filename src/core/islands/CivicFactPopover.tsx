@@ -49,7 +49,7 @@ interface AnchorPosition {
 const HOVER_CLOSE_DELAY_MS = 180;
 
 const linkClasses =
-  "inline-flex min-h-[40px] items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border bg-transparent px-3 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
+  "inline-flex min-h-[40px] items-center justify-between gap-2 rounded-[var(--radius-control)] border border-primary bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors duration-150 hover:border-[var(--primary-hover)] hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
 const compactLinkClasses =
   "inline-flex items-center gap-1 rounded-[var(--radius-control)] border border-border bg-transparent px-2 py-1 text-xs font-medium text-ink-muted transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";

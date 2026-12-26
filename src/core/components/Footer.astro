@@ -21,23 +21,23 @@ const quickLinks = [
 ];
 
 const linkClass =
-  "inline-flex min-h-[44px] items-center text-sm text-[var(--bg-surface)]/80 underline-offset-2 transition-colors duration-150 hover:text-[var(--bg-surface)] hover:underline sm:min-h-0";
+  "inline-flex min-h-[44px] items-center text-sm text-[var(--footer-ink)]/80 underline-offset-2 transition-colors duration-150 hover:text-[var(--footer-ink)] hover:underline sm:min-h-0";
 const headingClass =
-  "font-display text-base font-semibold text-[var(--bg-surface)]";
+  "font-display text-base font-semibold text-[var(--footer-ink)]";
 ---
 
-<footer class="mt-0 border-t border-ink-muted bg-[var(--ink)] text-[var(--bg-surface)]">
+<footer class="mt-0 border-t border-ink-muted bg-[var(--footer-bg)] text-[var(--footer-ink)]">
   <div
     class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4"
   >
     <div class="space-y-3">
-      <p class="font-display text-lg font-semibold text-[var(--bg-surface)]">
+      <p class="font-display text-lg font-semibold text-[var(--footer-ink)]">
         {siteConfig.fullName}
       </p>
-      <p class="text-sm leading-relaxed text-[var(--bg-surface)]/80">
+      <p class="text-sm leading-relaxed text-[var(--footer-ink)]/80">
         {tChrome(lang, "footer.about", { municipality, province })}
       </p>
-      <p class="text-sm leading-relaxed text-[var(--bg-surface)]/80">
+      <p class="text-sm leading-relaxed text-[var(--footer-ink)]/80">
         {tChrome(lang, "footer.volunteerInboxLabel")}:
         <a
           href={`mailto:${siteConfig.project.volunteerEmail}`}
@@ -46,7 +46,7 @@ const headingClass =
           {siteConfig.project.volunteerEmail}
         </a>
       </p>
-      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/65">
+      <p class="text-xs leading-relaxed text-[var(--footer-ink)]/65">
         {tChrome(lang, "footer.noAnalytics")}
       </p>
     </div>
@@ -55,10 +55,10 @@ const headingClass =
       <h2 class={headingClass}>
         {tChrome(lang, "footer.municipalityChannels")}
       </h2>
-      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/70">
+      <p class="text-xs leading-relaxed text-[var(--footer-ink)]/70">
         {tChrome(lang, "footer.municipalityAttribution", { municipality })}
       </p>
-      <address class="space-y-1.5 text-sm not-italic leading-relaxed text-[var(--bg-surface)]/80">
+      <address class="space-y-1.5 text-sm not-italic leading-relaxed text-[var(--footer-ink)]/80">
         <p>{siteConfig.contact.hallAddress}</p>
         <p>
           <a href={`tel:${siteConfig.contact.phone}`} class={linkClass}>
@@ -78,7 +78,7 @@ const headingClass =
         </p>
         <p>{siteConfig.contact.hours}</p>
       </address>
-      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/70">
+      <p class="text-xs leading-relaxed text-[var(--footer-ink)]/70">
         {tChrome(lang, "site.officialSite")}:
         <a
           href={siteConfig.links.officialPortal}
@@ -108,19 +108,19 @@ const headingClass =
 
     <div class="space-y-3">
       <h2 class={headingClass}>{tChrome(lang, "footer.licenses")}</h2>
-      <ul class="space-y-1.5 text-sm leading-relaxed text-[var(--bg-surface)]/80">
+      <ul class="space-y-1.5 text-sm leading-relaxed text-[var(--footer-ink)]/80">
         <li>{tChrome(lang, "footer.codeLicense")}</li>
         <li>{tChrome(lang, "footer.contentLicense")}</li>
       </ul>
-      <p class="text-xs leading-relaxed text-[var(--bg-surface)]/65">
+      <p class="text-xs leading-relaxed text-[var(--footer-ink)]/65">
         {tChrome(lang, "footer.thirdPartyRights")}
       </p>
     </div>
   </div>
 
-  <div class="border-t border-[var(--bg-surface)]/15">
+  <div class="border-t border-[var(--footer-ink)]/15">
     <div
-      class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-[var(--bg-surface)]/65 sm:flex-row sm:items-center sm:justify-between"
+      class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-[var(--footer-ink)]/65 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>
         {tChrome(lang, "footer.copyright", {
