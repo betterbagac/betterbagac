@@ -11,6 +11,7 @@ const enMessages = {
     "An independent, volunteer-run portal for {municipality}, {province}. Not an official government website.",
   "site.volunteerRun": "Independent and volunteer-run",
   "site.officialSite": "Official LGU website",
+  "site.betterGovNetwork": "Part of BetterGov.ph",
   "theme.toDark": "Switch to dark theme",
   "theme.toLight": "Switch to light theme",
 
@@ -617,6 +618,7 @@ const filMessages = {
     "Isang malayang portal na pinapatakbo ng mga boluntaryo para sa {municipality}, {province}. Hindi ito opisyal na website ng pamahalaan.",
   "site.volunteerRun": "Malaya at pinapatakbo ng mga boluntaryo",
   "site.officialSite": "Opisyal na website ng LGU",
+  "site.betterGovNetwork": "Bahagi ng BetterGov.ph",
   "theme.toDark": "Lumipat sa madilim na tema",
   "theme.toLight": "Lumipat sa maliwanag na tema",
 

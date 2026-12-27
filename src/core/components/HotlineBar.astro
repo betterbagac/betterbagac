@@ -13,14 +13,14 @@ const notice = tChrome(lang, "site.independentNotice", {
 });
 ---
 
-<div class="bg-status-alert text-primary-foreground">
+<div class="bg-[var(--hotline-bg)] text-[var(--hotline-ink)]">
   <div
     class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-2 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4"
   >
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-medium">
       <a
         href={`tel:${siteConfig.hotlines.emergency}`}
-        class="inline-flex min-h-[44px] items-center py-1 underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
+        class="inline-flex min-h-[44px] items-center py-1 text-[var(--hotline-ink)] underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
       >
         {tChrome(lang, "hotline.emergency", {
           number: siteConfig.hotlines.emergency,
@@ -28,13 +28,23 @@ const notice = tChrome(lang, "site.independentNotice", {
       </a>
       <a
         href={`tel:${siteConfig.hotlines.redCross}`}
-        class="inline-flex min-h-[44px] items-center py-1 underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
+        class="inline-flex min-h-[44px] items-center py-1 text-[var(--hotline-ink)] underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
       >
         {tChrome(lang, "hotline.redCross", {
           number: siteConfig.hotlines.redCross,
         })}
       </a>
     </div>
-    <p class="text-xs leading-snug text-primary-foreground/90">{notice}</p>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 sm:justify-end">
+      <a
+        href="https://lgu.bettergov.ph/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] items-center py-1 text-[var(--hotline-ink)] underline decoration-1 underline-offset-2 hover:no-underline sm:min-h-0"
+      >
+        {tChrome(lang, "site.betterGovNetwork")}
+      </a>
+      <p class="text-xs leading-snug text-[var(--hotline-ink)]/90">{notice}</p>
+    </div>
   </div>
 </div>

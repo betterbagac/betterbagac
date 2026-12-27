@@ -19,6 +19,7 @@
   --color-status-ok: var(--status-ok);
   --color-status-warn: var(--status-warn);
   --color-status-alert: var(--status-alert);
+  --color-civic-blue: var(--civic-blue);
 
   /* shadcn/ui tokens */
   --color-background: var(--background);
