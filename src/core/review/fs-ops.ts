@@ -10,9 +10,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
-import type { Provenance } from "@core/schemas/provenance";
 import yaml from "js-yaml";
 import type { z } from "zod";
+import type { Provenance } from "../schemas/provenance";
 import {
   COLLECTION_SCHEMAS,
   parseTargetPath,

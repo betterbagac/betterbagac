@@ -1,5 +1,5 @@
-import { type Provenance, ProvenanceSchema } from "@core/schemas/provenance";
 import { z } from "zod";
+import { type Provenance, ProvenanceSchema } from "../schemas/provenance";
 import { parseTargetPath } from "./collections";
 
 /**

@@ -1,3 +1,4 @@
+import type { z } from "zod";
 import {
   CategorySchema,
   DpwhDatasetSchema,
@@ -8,8 +9,7 @@ import {
   NewsSchema,
   ServiceSchema,
   StatisticsSchema,
-} from "@core/schemas/collections";
-import type { z } from "zod";
+} from "../schemas/collections";
 
 export const REVIEW_COLLECTIONS = [
   "categories",

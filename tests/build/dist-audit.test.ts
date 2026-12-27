@@ -192,4 +192,27 @@ describe.skipIf(!distExists)(`dist/ post-build audit (${skipReason})`, () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  it("excludes dev-only /_review and _staging artifacts from dist/ and sitemap", () => {
+    const allFiles = walk(DIST_DIR);
+    const leakedFiles = allFiles
+      .map((file) => relative(DIST_DIR, file))
+      .filter((rel) => /_review|_staging/i.test(rel));
+    expect(leakedFiles).toEqual([]);
+
+    const sitemapFiles = allFiles.filter((file) => {
+      const rel = relative(DIST_DIR, file);
+      return /^sitemap.*\.xml$/i.test(rel);
+    });
+    expect(sitemapFiles.length).toBeGreaterThan(0);
+
+    const leakedSitemapRefs: string[] = [];
+    for (const file of sitemapFiles) {
+      const xml = readFileSync(file, "utf8");
+      if (/\/_review\b/i.test(xml)) {
+        leakedSitemapRefs.push(relative(DIST_DIR, file));
+      }
+    }
+    expect(leakedSitemapRefs).toEqual([]);
+  });
 });
