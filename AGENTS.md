@@ -22,11 +22,15 @@ islands; it is our own product, not an official LGU system.
 
 ## Delegation
 
-- Executor: delegate-dsh
-- Model overlay: ~/.dsh/models/deepseek-v4.1-flash.yml
-- Delegate for: implementation plans, non-trivial edits/refactors, test-fix loops, and read-only diff/QA reviews (roles: general implementation, documentation sync, code review)
-- Keep native: planning, architecture, final git diff and build/lint verification, browser/visual inspection, live government-information web research (Gemini/Antigravity search_web and browser subagent), and Impeccable visual/critique/document passes (`impeccable` skill and `.github/agents/impeccable-*.agent.md`)
-- Role rule: when delegating a project role (e.g., .agents/agents/<role>.md), instruct the executor to follow that role file directly and not delegate or invoke subagents.
+- **Executor:** `delegate-dsh`
+- **Routing & escalation:**
+  - **Backend / data / config / scripts:** `~/.dsh/models/deepseek-v4.1-flash-low.yml` → escalate to `~/.dsh/models/deepseek-v4.1-flash-high.yml`
+  - **Frontend / Astro / React / CSS:** `~/.dsh/models/deepseek-v4.1-flash-low.yml` → escalate to parent session
+  - **Code review:** `~/.dsh/models/deepseek-v4.1-flash-high.yml` (verify high-risk diffs directly in the parent session)
+- **Escalation trigger:** escalate after 2 failed attempts (stop-loss) or upfront for complex cross-cutting state, schema/routing, or security changes.
+- **Delegate for:** implementation plans, non-trivial edits/refactors, test-fix loops, and read-only diff/QA reviews (roles: general implementation, documentation sync, code review)
+- **Keep native:** planning, architecture, final git diff and build/lint verification, browser/visual inspection, live government-information web research (native web search / browser tools), and Impeccable visual/critique/document passes (`impeccable` skill and `.github/agents/impeccable-*.agent.md`)
+- **Role rule:** when delegating a project role (e.g., `.agents/agents/<role>.md`), instruct the executor to follow that role file directly and not delegate or invoke subagents.
 
 ## UI & Design Craft (Impeccable)
 
@@ -36,8 +40,8 @@ islands; it is our own product, not an official LGU system.
 
 ## Government & Civic Information Research Protocol
 
-- Keep live web research for Philippine government/LGU data native to
-  Gemini/Antigravity (`search_web` + browser subagent); never delegate live civic
+- Keep live web research for Philippine government/LGU data native to the
+  orchestrator's own web search and browser tools; never delegate live civic
   fact-finding to dsh.
 - Research is **NOT limited to `.gov.ph`**. Any credible source may be used,
   including:
