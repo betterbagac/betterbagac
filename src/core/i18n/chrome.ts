@@ -208,9 +208,9 @@ const enMessages = {
   "home.population": "Population",
   "home.fyRevenue": "FY {year} Revenue",
   "home.dpwhContracts": "DPWH Contracts",
-  "home.tenDoorsTitle": "Ten Doors Service Directory",
-  "home.tenDoorsIntro":
-    "Ten categories cover every municipal service and online payment window.",
+  "home.serviceDirectoryTitle": "Service Directory",
+  "home.serviceDirectoryIntro":
+    "Browse municipal services and online payment windows by category.",
   "home.discoverTitle": "Discover {municipality}",
   "home.discoverIntro":
     "Places, heritage, and barangays across {municipality}, {province}.",
@@ -841,9 +841,9 @@ const filMessages = {
   "home.population": "Populasyon",
   "home.fyRevenue": "Kita ng FY {year}",
   "home.dpwhContracts": "Mga Kontrata ng DPWH",
-  "home.tenDoorsTitle": "Sampung Pinto na Direktoryo ng Serbisyo",
-  "home.tenDoorsIntro":
-    "Sampung kategorya ang sumasaklaw sa lahat ng serbisyo ng munisipalidad at online na bayaran.",
+  "home.serviceDirectoryTitle": "Direktoryo ng Serbisyo",
+  "home.serviceDirectoryIntro":
+    "Mag-browse ng mga serbisyo ng munisipalidad at online na bayaran ayon sa kategorya.",
   "home.discoverTitle": "Tuklasin ang {municipality}",
   "home.discoverIntro":
     "Mga lugar, pamana, at barangay sa buong {municipality}, {province}.",

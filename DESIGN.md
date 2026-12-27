@@ -285,13 +285,15 @@ external Public record ↗), and an always-visible `EN | FIL` static language to
 barangay lookup endpoint is configured, a slim full-width sticky location strip renders
 directly below the main navbar row (inside the sticky wrapper, above the cornice): a MapPin
 icon and opt-in prompt/status on the left (shortened on mobile so it never truncates), and a
-`Check my barangay` button on the right (`>=44px` tap target on mobile). The strip collapses
+`Check my barangay` button on the right (compact `28px` visual height on mobile with an
+expanded hit area so the strip stays slim). The strip collapses
 smoothly via a CSS grid-row transition when scrolling down past `80px`, stays tucked during
 slow upward reading nudges, and reappears near the top (`<=48px`) or on deliberate/fast upward
 scrolls (and never hides while focused, checking, or when the mobile menu is open). It shifts
-its border, fill, and ink for inside-municipality, outside, denied/unavailable, and unsupported
-states, persists only the resolved status text in session storage (never coordinates), and
-truncates long barangay names with a full-text title. On small screens, navigation collapses
+its border, soft status fill, and icon tint for inside-municipality, outside,
+denied/unavailable, and unsupported states while keeping high-contrast primary ink on the
+status copy in both light and dark modes, persists only the resolved status text in session
+storage (never coordinates), and truncates long barangay names with a full-text title. On small screens, navigation collapses
 into a CSS-only `<details>` menu with an overlay shadow while `EN | FIL` stays visible.
 Bands alternate Lime Plaster, Piedra Stone, and Warm Paper to carry structure without rules
 or shadows.
@@ -333,10 +335,11 @@ cornice.
 - **SearchFrame.astro** — a subtle Capiz-shell window-lattice backdrop (SVG geometric lattice
   in low-opacity Stone Rule and Aged Brass) framing only the homepage errand counter search
   area.
-- **MotifDivider.astro** — a crisp architectural Baldosa geometric tile divider: thin Stone
-  Rule and Aged Brass horizontal lines flanking a centered symmetrical diamond rosette SVG
-  in Baldosa Terracotta, Aged Brass, and Narra with a `12px` bilingual caption. Used as a
-  quiet section divider on the homepage.
+- **MotifDivider.astro** — an engraved *Lumbak + Tagak* section divider: thin Stone Rule and
+  Aged Brass horizontal lines flanking minimalist twin coastal hills, a soaring heron silhouette,
+  and a Bagac Bay horizon wave in Narra, Aged Brass, Baldosa Terracotta, and Bagac Bay coastal
+  slate (`--coastal`) with a `12px` bilingual caption. Used as a quiet section divider on the
+  homepage.
 - **OriginCard.astro** — the bilingual "Why It's Called Bagac" marginalia card rendered from
   the `history` collection's `originCard`: Warm Paper, 3px container radius, 4px terracotta left
   rule, brief corner ring, body copy in Stone Muted, and a mono stamp reading
@@ -390,11 +393,16 @@ cornice.
 - **LiveStatusBar island:** honest `Loading…`, timestamped `Live`, and `Unavailable` + `Retry`
   states for Open-Meteo weather and Frankfurter USD→PHP.
 
-### Ten Doors Grid
+### Service Directory Grid
 
-Homepage and `/services` present the 10 canonical categories in a 5×2 grid with category
-name in Inter Variable, count stamp in mono aligned with the heading, and a 1px Stone Rule lattice.
-Every cell links to its category page; no dead cells.
+Homepage and `/services` present the service categories as a responsive card grid (`1` / `2` /
+`3` / `4` columns) of Warm Paper cards (`3px` radius, `1px` Stone Rule border, `16px` gap).
+Each card is crowned by `DirectoryCardFrieze` (`src/site/motifs/DirectoryCardFrieze.astro`) — a
+Bagac architectural & craft header frieze rotating geometric patterns (*Machuca* encaustic
+baldosa tile, *Solihiya* octagonal rattan cane weave, *Sawali* bamboo twill weave, *Capiz*
+window lattice, *Calado* carved transom, *Piedra* stone arcade, *Bakaw* mangrove chevron, and
+*Bay* wave horizon) holding a framed Warm Paper icon medallion and tabular mono count stamp, above a clean Warm Paper body with the category name, description, and right-arrow
+affordance. Every card links to its category page; no dead cells.
 
 ### OriginCard / Folklore Card
 

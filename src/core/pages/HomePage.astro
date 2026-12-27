@@ -2,7 +2,7 @@
 import CivicFact from "@core/components/CivicFact.astro";
 import HistoryTimeline from "@core/components/HistoryTimeline.astro";
 import Icon from "@core/components/Icon.astro";
-import TenDoorsGrid from "@core/components/TenDoorsGrid.astro";
+import ServiceDirectoryGrid from "@core/components/ServiceDirectoryGrid.astro";
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { localizePath } from "@core/i18n/routes";
 import LiveStatusBar from "@core/islands/LiveStatusBar";
@@ -196,6 +196,7 @@ const government = governmentEntries[0]?.data;
 const barangays = government?.barangays ?? [];
 const showcase = siteConfig.showcase;
 const heroPhoto = showcase?.hero;
+const heroDarkPhoto = showcase?.heroDark;
 const landmarks = showcase?.landmarks ?? [];
 const hallPhoto = showcase?.hallPhoto;
 
@@ -261,7 +262,7 @@ const sourceFilePath =
               triggerVariant="hero"
             />
             <div class="pt-1">
-              <p class="font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">
+              <p class="inline-block rounded-[var(--radius-stamp)] bg-surface/95 px-1.5 py-0.5 -mx-1.5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink">
                 {tChrome(lang, "home.quickErrands")}
               </p>
               <ul class="mt-2 flex list-none flex-wrap gap-2">
@@ -299,7 +300,12 @@ const sourceFilePath =
       <div class="min-w-0 space-y-4 lg:col-span-5">
         {
           heroPhoto && (
-            <figure class="overflow-hidden rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface">
+            <figure
+              class:list={[
+                "overflow-hidden rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface",
+                heroDarkPhoto ? "theme-light-only w-full flex-col" : "",
+              ]}
+            >
               <img
                 src={heroPhoto.src}
                 width={heroPhoto.width}
@@ -334,6 +340,50 @@ const sourceFilePath =
                     {tChrome(lang, "home.photoCredit", {
                       credit: heroPhoto.credit,
                       license: heroPhoto.license,
+                    })}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          )
+        }
+        {
+          heroDarkPhoto && (
+            <figure class="theme-dark-only w-full flex-col overflow-hidden rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface">
+              <img
+                src={heroDarkPhoto.src}
+                width={heroDarkPhoto.width}
+                height={heroDarkPhoto.height}
+                alt={resolveLocalizedText(heroDarkPhoto.alt, lang)}
+                class="photo-adaptive aspect-[16/10] w-full object-cover"
+                style={
+                  heroDarkPhoto.objectPosition
+                    ? `object-position: ${heroDarkPhoto.objectPosition}`
+                    : undefined
+                }
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border bg-surface px-3 py-2 text-xs leading-relaxed text-ink-muted">
+                <span>{resolveLocalizedText(heroDarkPhoto.caption, lang)}</span>
+                {heroDarkPhoto.sourceUrl ? (
+                  <a
+                    href={heroDarkPhoto.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline"
+                  >
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: heroDarkPhoto.credit,
+                      license: heroDarkPhoto.license,
+                    })}
+                  </a>
+                ) : (
+                  <span>
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: heroDarkPhoto.credit,
+                      license: heroDarkPhoto.license,
                     })}
                   </span>
                 )}
@@ -399,20 +449,20 @@ const sourceFilePath =
   </section>
 
   <section
-    class="border-b border-border bg-surface"
-    aria-labelledby="ten-doors-heading"
+    class="border-b border-border bg-ground"
+    aria-labelledby="service-directory-heading"
   >
     <div class="mx-auto max-w-6xl px-4 py-10">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2
-            id="ten-doors-heading"
+            id="service-directory-heading"
             class="font-display text-2xl font-semibold text-ink sm:text-3xl"
           >
-            {tChrome(lang, "home.tenDoorsTitle")}
+            {tChrome(lang, "home.serviceDirectoryTitle")}
           </h2>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            {tChrome(lang, "home.tenDoorsIntro")}
+            {tChrome(lang, "home.serviceDirectoryIntro")}
           </p>
         </div>
         <a
@@ -423,12 +473,12 @@ const sourceFilePath =
           <Icon name="arrow-right" class="ml-1 inline h-3.5 w-3.5 shrink-0" />
         </a>
       </div>
-      <TenDoorsGrid
+      <ServiceDirectoryGrid
         categories={categories}
         services={services}
         lang={lang}
         class="mt-5"
-        ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
+        ariaLabel={tChrome(lang, "home.serviceDirectoryTitle")}
       />
     </div>
   </section>

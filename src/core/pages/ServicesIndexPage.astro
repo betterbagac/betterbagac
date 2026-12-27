@@ -1,6 +1,6 @@
 ---
 import ServiceCard from "@core/components/ServiceCard.astro";
-import TenDoorsGrid from "@core/components/TenDoorsGrid.astro";
+import ServiceDirectoryGrid from "@core/components/ServiceDirectoryGrid.astro";
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { localizePath } from "@core/i18n/routes";
 import SearchModal from "@core/islands/SearchModal";
@@ -95,22 +95,22 @@ const intro = tChrome(lang, "services.intro");
       </div>
     </header>
 
-    <section class="mt-10" aria-labelledby="ten-doors-heading">
+    <section class="mt-10" aria-labelledby="service-directory-heading">
       <h2
-        id="ten-doors-heading"
+        id="service-directory-heading"
         class="font-display text-2xl font-semibold text-ink"
       >
-        {tChrome(lang, "home.tenDoorsTitle")}
+        {tChrome(lang, "home.serviceDirectoryTitle")}
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-        {tChrome(lang, "home.tenDoorsIntro")}
+        {tChrome(lang, "home.serviceDirectoryIntro")}
       </p>
-      <TenDoorsGrid
+      <ServiceDirectoryGrid
         categories={allCategories}
         services={allServices}
         lang={lang}
         class="mt-4"
-        ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
+        ariaLabel={tChrome(lang, "home.serviceDirectoryTitle")}
       />
     </section>
 

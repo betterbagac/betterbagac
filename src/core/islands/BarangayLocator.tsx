@@ -245,12 +245,12 @@ export function BarangayLocator({
 
       <div aria-live="polite" className={hasStatus ? "mt-2.5" : undefined}>
         {state.status === "inMunicipality" ? (
-          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-ok)]/30 bg-[var(--status-ok)]/15 px-3 py-2.5 text-sm text-[var(--status-ok)]">
+          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-ok-border)] bg-[var(--status-ok-soft)] px-3 py-2.5 text-sm text-ink">
             <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-ok)]"
               aria-hidden="true"
             />
-            <p>
+            <p className="font-medium">
               {tChrome(lang, "locator.inMunicipality", {
                 municipality: municipalityName,
                 barangay: state.barangayName,
@@ -277,9 +277,9 @@ export function BarangayLocator({
         ) : null}
 
         {state.status === "permissionDenied" ? (
-          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 px-3 py-2.5 text-sm text-[var(--status-alert)]">
+          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-alert-border)] bg-[var(--status-alert-soft)] px-3 py-2.5 text-sm text-ink">
             <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-alert)]"
               aria-hidden="true"
             />
             <p>{tChrome(lang, "locator.permissionDenied")}</p>
@@ -297,9 +297,9 @@ export function BarangayLocator({
         ) : null}
 
         {state.status === "unavailable" ? (
-          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 px-3 py-2.5 text-sm text-[var(--status-alert)]">
+          <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-alert-border)] bg-[var(--status-alert-soft)] px-3 py-2.5 text-sm text-ink">
             <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-alert)]"
               aria-hidden="true"
             />
             <p>{tChrome(lang, "locator.unavailable")}</p>

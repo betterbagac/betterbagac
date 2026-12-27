@@ -140,6 +140,7 @@ export type ShowcasePhoto = z.infer<typeof ShowcasePhotoSchema>;
 
 export const ShowcaseSchema = z.object({
   hero: ShowcasePhotoSchema,
+  heroDark: ShowcasePhotoSchema.optional(),
   landmarks: z.array(ShowcasePhotoSchema).default([]),
   hallPhoto: ShowcasePhotoSchema.optional(),
 });

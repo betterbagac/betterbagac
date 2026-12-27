@@ -181,6 +181,24 @@ export const siteConfig = MunicipalityConfigSchema.parse({
 
   showcase: {
     hero: {
+      src: "/assets/images/bagac/bagac-bay-boats.webp",
+      width: 1200,
+      height: 900,
+      alt: {
+        en: "Outrigger fishing boats resting along the shoreline of Barangay Pag-asa on Bagac Bay, Bataan",
+        fil: "Mga bangkang pangisda sa baybayin ng Barangay Pag-asa sa Look ng Bagac, Bataan",
+      },
+      caption: {
+        en: "Fishing boats along Bagac Bay, Brgy. Pag-asa",
+        fil: "Mga bangkang pangisda sa Look ng Bagac, Brgy. Pag-asa",
+      },
+      credit: "RFNirmala",
+      license: "CC0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Beach_in_brangay_Pag-asa,_Bagac,_Bataan_3Apr2026.jpg",
+      objectPosition: "center 55%",
+    },
+    heroDark: {
       src: "/assets/images/bagac/las-casas-bagac.webp",
       width: 1200,
       height: 798,

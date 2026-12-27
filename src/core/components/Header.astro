@@ -355,14 +355,15 @@ const summaryMarkerClass =
             data-barangay-strip
             class="border-b border-border bg-band text-ink transition-colors duration-150"
           >
-            <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
+            <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-1 text-xs sm:gap-3 sm:py-1.5">
               <div class="flex min-w-0 items-center gap-1.5">
                 <svg
+                  data-barangay-icon
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   width="14"
                   height="14"
-                  class="h-3.5 w-3.5 shrink-0"
+                  class="h-3.5 w-3.5 shrink-0 text-ink-muted transition-colors duration-150"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.8"
@@ -399,7 +400,7 @@ const summaryMarkerClass =
                   data-label-denied-full={locatorDeniedFull}
                   data-label-unsupported={locatorUnsupported}
                   data-label-unavailable-full={locatorUnavailableFull}
-                  class="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:min-h-[30px]"
+                  class="relative inline-flex min-h-[28px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface px-2 py-0.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[''] sm:min-h-[30px] sm:px-2.5 sm:py-1"
                 >
                   {locatorCheckButton}
                 </button>
@@ -494,17 +495,28 @@ const summaryMarkerClass =
       const locatorStatus = locatorStrip.querySelector(
         "[data-barangay-status]",
       );
+      const locatorIcon = locatorStrip.querySelector("[data-barangay-icon]");
       const locatorStripStateClasses = {
         idle: "border-border bg-band/80 text-ink",
         checking: "border-border bg-band/80 text-ink",
-        in: "border-[var(--status-ok)]/30 bg-[var(--status-ok)]/15 text-[var(--status-ok)]",
+        in: "border-[var(--status-ok-border)] bg-[var(--status-ok-soft)] text-ink",
         outside: "border-border bg-band text-ink",
         outsideCountry: "border-border bg-band text-ink",
         denied:
-          "border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 text-[var(--status-alert)]",
+          "border-[var(--status-alert-border)] bg-[var(--status-alert-soft)] text-ink",
         unavailable:
-          "border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 text-[var(--status-alert)]",
+          "border-[var(--status-alert-border)] bg-[var(--status-alert-soft)] text-ink",
         unsupported: "border-border bg-band text-ink-muted",
+      };
+      const locatorIconStateClasses = {
+        idle: "text-ink-muted",
+        checking: "text-ink-muted",
+        in: "text-[var(--status-ok)]",
+        outside: "text-ink-muted",
+        outsideCountry: "text-ink-muted",
+        denied: "text-[var(--status-alert)]",
+        unavailable: "text-[var(--status-alert)]",
+        unsupported: "text-ink-muted",
       };
       const locatorEndpoint = locatorButton.getAttribute("data-endpoint") || "";
       const locatorMunicipality =
@@ -547,9 +559,21 @@ const summaryMarkerClass =
         locatorStrip.className =
           `border-b transition-colors duration-150 ${stateClass}`;
         locatorStrip.dataset.state = state;
+        if (locatorIcon) {
+          const iconStateClass =
+            locatorIconStateClasses[state] || locatorIconStateClasses.idle;
+          locatorIcon.setAttribute(
+            "class",
+            `h-3.5 w-3.5 shrink-0 transition-colors duration-150 ${iconStateClass}`,
+          );
+        }
         if (locatorStatus) {
           locatorStatus.textContent = labelText;
           locatorStatus.title = labelText;
+          locatorStatus.className =
+            state === "in"
+              ? "min-w-0 truncate font-medium"
+              : "min-w-0 truncate";
         }
         const isUnsupported = state === "unsupported";
         locatorButton.style.display = isUnsupported ? "none" : "";
@@ -675,7 +699,10 @@ const summaryMarkerClass =
         }
       };
 
-      locatorButton.addEventListener("click", () => {
+      locatorButton.addEventListener("click", (event) => {
+        if (event.detail > 0 && locatorButton instanceof HTMLElement) {
+          locatorButton.blur();
+        }
         if (locatorStrip.dataset.state === "checking") return;
         if (
           typeof navigator === "undefined" ||
@@ -728,9 +755,17 @@ const summaryMarkerClass =
       let upTravel = 0;
       let scrollFrame = 0;
 
+      const hasKeyboardFocus = () => {
+        try {
+          return Boolean(stripShell.querySelector(":focus-visible"));
+        } catch (_error) {
+          return false;
+        }
+      };
+
       const canHideStrip = () =>
         window.scrollY > 48 &&
-        !stripShell.matches(":focus-within") &&
+        !hasKeyboardFocus() &&
         locatorStrip.dataset.state !== "checking" &&
         !document.querySelector("details[data-header-menu][open]");
 
@@ -761,6 +796,12 @@ const summaryMarkerClass =
           }
           if (window.scrollY > 80 && downTravel >= 24) {
             stripShell.dataset.stripHidden = "true";
+            if (
+              document.activeElement instanceof HTMLElement &&
+              stripShell.contains(document.activeElement)
+            ) {
+              document.activeElement.blur();
+            }
             downTravel = 0;
           }
           return;
