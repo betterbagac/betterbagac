@@ -187,6 +187,12 @@ const enMessages = {
   "home.tenDoorsTitle": "Ten Doors Service Directory",
   "home.tenDoorsIntro":
     "Ten categories cover every municipal service and online payment window.",
+  "home.discoverTitle": "Discover {municipality}",
+  "home.discoverIntro":
+    "Places, heritage, and barangays across {municipality}, {province}.",
+  "home.barangaysJumpTitle": "Barangays of {municipality} ({count})",
+  "home.barangaysViewAll": "Full barangay directory",
+  "home.photoCredit": "Photo: {credit} ({license})",
   "home.latestUpdates": "Latest Updates",
   "home.latestUpdatesLink": "All updates",
   "home.noUpdates": "No updates yet.",
@@ -789,6 +795,12 @@ const filMessages = {
   "home.tenDoorsTitle": "Sampung Pinto na Direktoryo ng Serbisyo",
   "home.tenDoorsIntro":
     "Sampung kategorya ang sumasaklaw sa lahat ng serbisyo ng munisipalidad at online na bayaran.",
+  "home.discoverTitle": "Tuklasin ang {municipality}",
+  "home.discoverIntro":
+    "Mga lugar, pamana, at barangay sa buong {municipality}, {province}.",
+  "home.barangaysJumpTitle": "Mga Barangay ng {municipality} ({count})",
+  "home.barangaysViewAll": "Buong direktoryo ng mga barangay",
+  "home.photoCredit": "Larawan: {credit} ({license})",
   "home.latestUpdates": "Pinakabagong Balita",
   "home.latestUpdatesLink": "Lahat ng balita",
   "home.noUpdates": "Wala pang balita.",

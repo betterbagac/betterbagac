@@ -112,6 +112,38 @@ export const LinksSchema = z.object({
 });
 export type Links = z.infer<typeof LinksSchema>;
 
+export const ShowcasePhotoSchema = z.object({
+  src: z.string().trim().min(1),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  alt: z.object({
+    en: z.string().trim().min(1),
+    fil: z.string().trim().min(1).optional(),
+  }),
+  caption: z.object({
+    en: z.string().trim().min(1),
+    fil: z.string().trim().min(1).optional(),
+  }),
+  description: z
+    .object({
+      en: z.string().trim().min(1),
+      fil: z.string().trim().min(1).optional(),
+    })
+    .optional(),
+  credit: z.string().trim().min(1),
+  license: z.string().trim().min(1),
+  sourceUrl: HttpUrlSchema.optional(),
+  objectPosition: z.string().trim().min(1).optional(),
+});
+export type ShowcasePhoto = z.infer<typeof ShowcasePhotoSchema>;
+
+export const ShowcaseSchema = z.object({
+  hero: ShowcasePhotoSchema,
+  landmarks: z.array(ShowcasePhotoSchema).default([]),
+  hallPhoto: ShowcasePhotoSchema.optional(),
+});
+export type Showcase = z.infer<typeof ShowcaseSchema>;
+
 export const MunicipalityConfigSchema = z.object({
   name: z.string().trim().min(1),
   displayName: z.string().trim().min(1),
@@ -142,5 +174,6 @@ export const MunicipalityConfigSchema = z.object({
   hotlines: HotlinesSchema,
   links: LinksSchema,
   costToPeople: z.string().trim().min(1),
+  showcase: ShowcaseSchema.optional(),
 });
 export type MunicipalityConfig = z.infer<typeof MunicipalityConfigSchema>;

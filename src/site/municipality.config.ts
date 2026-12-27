@@ -38,6 +38,28 @@ const streetAddress = `Governor J.J. Linao Road, ${municipality.name}, ${municip
 
 const filipizenBase = "https://www.filipizen.com/partners/bataan_bagac";
 
+const municipalHallPhoto = {
+  src: "/assets/images/bagac/municipal-hall.webp",
+  width: 900,
+  height: 600,
+  alt: {
+    en: "Bagac Municipal Hall facade along Governor J.J. Linao Road",
+    fil: "Harapan ng Munisipyo ng Bagac sa kahabaan ng Governor J.J. Linao Road",
+  },
+  caption: {
+    en: "Bagac Municipal Hall",
+    fil: "Munisipyo ng Bagac",
+  },
+  description: {
+    en: "Seat of the municipal government along Governor J.J. Linao Road.",
+    fil: "Tanggapan ng pamahalaang bayan sa kahabaan ng Governor J.J. Linao Road.",
+  },
+  credit: "Elmer Domingo",
+  license: "CC BY-SA 4.0",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Bagac_Municipal_Hall.JPG",
+  objectPosition: "center 40%",
+} as const;
+
 export const siteConfig = MunicipalityConfigSchema.parse({
   ...project,
   author: "BetterBagac Volunteers",
@@ -155,6 +177,75 @@ export const siteConfig = MunicipalityConfigSchema.parse({
   },
 
   costToPeople: "₱0",
+
+  showcase: {
+    hero: {
+      src: "/assets/images/bagac/las-casas-bagac.webp",
+      width: 1200,
+      height: 798,
+      alt: {
+        en: "Heritage stone and timber houses along the Umagol River in Bagac, Bataan",
+        fil: "Mga makasaysayang bahay na bato at kahoy sa tabi ng Ilog Umagol sa Bagac, Bataan",
+      },
+      caption: {
+        en: "Heritage houses along Umagol River, Bagac",
+        fil: "Mga makasaysayang bahay sa tabi ng Ilog Umagol, Bagac",
+      },
+      credit: "Makubex1985",
+      license: "CC BY-SA 4.0",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Umagol_River_in_Las_Casas_Filipinas_de_Acuzar.jpg",
+      objectPosition: "center 45%",
+    },
+    landmarks: [
+      {
+        src: "/assets/images/bagac/friendship-tower.webp",
+        width: 900,
+        height: 1354,
+        alt: {
+          en: "Philippine-Japanese Friendship Tower in Bagac, Bataan",
+          fil: "Tore ng Pagkakaibigang Pilipino-Hapones sa Bagac, Bataan",
+        },
+        caption: {
+          en: "Philippine-Japanese Friendship Tower",
+          fil: "Tore ng Pagkakaibigang Pilipino-Hapones",
+        },
+        description: {
+          en: "Landmark at the Zero Kilometer starting point of the 1942 Bataan Death March.",
+          fil: "Palatandaan sa Zero Kilometer na pinagsimulan ng 1942 Bataan Death March.",
+        },
+        credit: "Makubex1985",
+        license: "CC BY-SA 4.0",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Friendship_Tower.jpg",
+        objectPosition: "center 22%",
+      },
+      {
+        src: "/assets/images/bagac/bagac-coast.webp",
+        width: 900,
+        height: 1200,
+        alt: {
+          en: "Golden sunset over the Bagac coastline facing the West Philippine Sea",
+          fil: "Ginintuang paglubog ng araw sa baybayin ng Bagac na nakaharap sa West Philippine Sea",
+        },
+        caption: {
+          en: "Bagac Coastline",
+          fil: "Baybayin ng Bagac",
+        },
+        description: {
+          en: "Western shore facing the West Philippine Sea across Bagac coastal barangays.",
+          fil: "Kanlurang baybayin na nakaharap sa West Philippine Sea sa mga baybaying barangay ng Bagac.",
+        },
+        credit: "geLowfish",
+        license: "CC BY-SA 4.0",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Bagac_Bataan_beach.jpg",
+        objectPosition: "center 55%",
+      },
+      municipalHallPhoto,
+    ],
+    hallPhoto: municipalHallPhoto,
+  },
 });
 
 export type SiteConfig = MunicipalityConfig;

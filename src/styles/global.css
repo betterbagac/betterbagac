@@ -160,3 +160,20 @@
     display: none;
   }
 }
+
+@layer components {
+  .hero-dusk {
+    background-color: var(--hero-bg);
+    background-image:
+      radial-gradient(
+        ellipse 80% 60% at 80% 20%,
+        var(--hero-glow-brass),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse 70% 50% at 15% 85%,
+        var(--hero-glow-terracotta),
+        transparent 60%
+      );
+  }
+}

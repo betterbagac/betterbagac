@@ -13,6 +13,7 @@ import { buildSearchIndex } from "@core/lib/search";
 import { resolveLocalizedText } from "@core/lib/services";
 import { siteConfig } from "@site/municipality.config";
 import { MotifDivider, OriginCard, SearchFrame } from "@site/motifs";
+import HeroPanorama from "@site/motifs/HeroPanorama.astro";
 import { getCollection } from "astro:content";
 
 interface Props {
@@ -29,6 +30,7 @@ const [
   dpwhEntries,
   statisticsEntries,
   historyEntries,
+  governmentEntries,
 ] = await Promise.all([
   getCollection("categories"),
   getCollection("services"),
@@ -37,6 +39,7 @@ const [
   getCollection("dpwh"),
   getCollection("statistics"),
   getCollection("history"),
+  getCollection("government"),
 ]);
 
 const municipality = siteConfig.municipalityName;
@@ -146,6 +149,7 @@ const sortedNews = [...newsEntries].sort((a, b) => {
 const latestUpdates = sortedNews.slice(0, 3).map((entry) => {
   const summarySource = entry.data.summary ?? entry.data.description;
   const date = entry.data.date ?? entry.data.publishedAt ?? "";
+  const categorySource = entry.data.category;
   const fact: CivicFactPayload = {
     ...entry.data.provenance,
     ...(entry.filePath ? { filePath: entry.filePath } : {}),
@@ -157,15 +161,37 @@ const latestUpdates = sortedNews.slice(0, 3).map((entry) => {
     summary: summarySource
       ? resolveLocalizedText(summarySource, lang)
       : "",
-    category: entry.data.category
-      ? resolveLocalizedText(entry.data.category, lang)
+    category: categorySource
+      ? resolveLocalizedText(categorySource, lang)
       : "",
+    categoryKey:
+      categorySource === undefined
+        ? ""
+        : typeof categorySource === "string"
+          ? categorySource
+          : categorySource.en,
     date,
     fact,
   };
 });
 
+function newsCategoryBadgeClass(categoryKey: string): string {
+  if (categoryKey === "Advisory") {
+    return "border-accent/30 bg-accent/15 text-accent";
+  }
+  if (categoryKey === "Program") {
+    return "border-[var(--status-ok)]/30 bg-[var(--status-ok)]/15 text-[var(--status-ok)]";
+  }
+  return "border-accent-brass/40 bg-accent-brass/20 text-[var(--status-warn)]";
+}
+
 const historyData = historyEntries[0]?.data;
+const government = governmentEntries[0]?.data;
+const barangays = government?.barangays ?? [];
+const showcase = siteConfig.showcase;
+const heroPhoto = showcase?.hero;
+const landmarks = showcase?.landmarks ?? [];
+const hallPhoto = showcase?.hallPhoto;
 
 const { latitude, longitude, label: geoLabel, mapBbox } = siteConfig.geo;
 const [west, south, east, north] = mapBbox;
@@ -196,17 +222,20 @@ const sourceFilePath =
   canonicalPath="/"
   sourceFilePath={sourceFilePath}
 >
-  <section class="border-b border-border bg-band">
+  <section class="hero-dusk relative overflow-hidden border-b border-border">
+    <HeroPanorama />
     <div
-      class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:py-12"
+      class="relative z-10 mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-12 lg:items-start lg:py-12"
     >
-      <div class="min-w-0">
+      <div class="min-w-0 lg:col-span-7">
         <h1
-          class="font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl"
+          class="font-display text-4xl font-semibold leading-tight text-[var(--hero-ink)] sm:text-5xl"
         >
           {tChrome(lang, "home.heroTitle", { siteName: siteConfig.fullName })}
         </h1>
-        <p class="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
+        <p
+          class="mt-3 max-w-xl text-base leading-relaxed text-[var(--hero-ink-muted)]"
+        >
           {
             tChrome(lang, "home.heroSubtitle", {
               municipality,
@@ -215,7 +244,9 @@ const sourceFilePath =
           }
         </p>
 
-        <SearchFrame class="mt-6">
+        <SearchFrame
+          class="mt-6 border-t-[3px] border-t-accent bg-surface text-ink"
+        >
           <div class="space-y-4">
             <SearchModal
               client:load
@@ -249,12 +280,67 @@ const sourceFilePath =
             </div>
           </div>
         </SearchFrame>
+
+        <div class="mt-4">
+          <LiveStatusBar
+            client:load
+            lang={lang}
+            latitude={siteConfig.geo.latitude}
+            longitude={siteConfig.geo.longitude}
+            locationLabel={siteConfig.geo.label}
+          />
+        </div>
       </div>
 
-      <div class="min-w-0 space-y-4">
+      <div class="min-w-0 space-y-4 lg:col-span-5">
+        {
+          heroPhoto && (
+            <figure class="overflow-hidden rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface">
+              <img
+                src={heroPhoto.src}
+                width={heroPhoto.width}
+                height={heroPhoto.height}
+                alt={resolveLocalizedText(heroPhoto.alt, lang)}
+                class="aspect-[16/10] w-full object-cover"
+                style={
+                  heroPhoto.objectPosition
+                    ? `object-position: ${heroPhoto.objectPosition}`
+                    : undefined
+                }
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border bg-surface px-3 py-2 text-xs leading-relaxed text-ink-muted">
+                <span>{resolveLocalizedText(heroPhoto.caption, lang)}</span>
+                {heroPhoto.sourceUrl ? (
+                  <a
+                    href={heroPhoto.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline"
+                  >
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: heroPhoto.credit,
+                      license: heroPhoto.license,
+                    })}
+                  </a>
+                ) : (
+                  <span>
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: heroPhoto.credit,
+                      license: heroPhoto.license,
+                    })}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          )
+        }
+
         <section
           aria-labelledby="civic-ledger-heading"
-          class="rounded-[var(--radius-container)] border border-border bg-surface p-5 sm:p-6"
+          class="rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface p-5 sm:p-6"
         >
           <h2
             id="civic-ledger-heading"
@@ -304,52 +390,158 @@ const sourceFilePath =
             }
           </dl>
         </section>
-
-        <LiveStatusBar
-          client:load
-          lang={lang}
-          latitude={siteConfig.geo.latitude}
-          longitude={siteConfig.geo.longitude}
-          locationLabel={siteConfig.geo.label}
-        />
       </div>
     </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="ten-doors-heading">
-    <div class="flex flex-wrap items-end justify-between gap-2">
-      <div>
-        <h2
-          id="ten-doors-heading"
-          class="font-display text-2xl font-semibold text-ink sm:text-3xl"
-        >
-          {tChrome(lang, "home.tenDoorsTitle")}
-        </h2>
-        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          {tChrome(lang, "home.tenDoorsIntro")}
-        </p>
-      </div>
-      <a
-        href={localizePath("/services", lang)}
-        class="rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-[0.06em] text-accent underline-offset-2 hover:underline"
-      >
-        {tChrome(lang, "services.title")}
-        <Icon name="arrow-right" class="ml-1 inline h-3.5 w-3.5 shrink-0" />
-      </a>
-    </div>
-    <TenDoorsGrid
-      categories={categories}
-      services={services}
-      lang={lang}
-      class="mt-5"
-      ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
-    />
   </section>
 
   <section
-    class="border-y border-border bg-band"
-    aria-labelledby="latest-updates-heading"
+    class="border-b border-border bg-surface"
+    aria-labelledby="ten-doors-heading"
   >
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2
+            id="ten-doors-heading"
+            class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+          >
+            {tChrome(lang, "home.tenDoorsTitle")}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            {tChrome(lang, "home.tenDoorsIntro")}
+          </p>
+        </div>
+        <a
+          href={localizePath("/services", lang)}
+          class="rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-[0.06em] text-accent underline-offset-2 hover:underline"
+        >
+          {tChrome(lang, "services.title")}
+          <Icon name="arrow-right" class="ml-1 inline h-3.5 w-3.5 shrink-0" />
+        </a>
+      </div>
+      <TenDoorsGrid
+        categories={categories}
+        services={services}
+        lang={lang}
+        class="mt-5"
+        ariaLabel={tChrome(lang, "home.tenDoorsTitle")}
+      />
+    </div>
+  </section>
+
+  <section
+    class="border-b border-border bg-band"
+    aria-labelledby="discover-heading"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <h2
+        id="discover-heading"
+        class="font-display text-2xl font-semibold text-ink sm:text-3xl"
+      >
+        {tChrome(lang, "home.discoverTitle", { municipality })}
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {
+          tChrome(lang, "home.discoverIntro", {
+            municipality,
+            province: siteConfig.province,
+          })
+        }
+      </p>
+
+      {
+        landmarks.length > 0 && (
+          <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {landmarks.map((photo) => (
+              <article class="flex flex-col overflow-hidden rounded-[var(--radius-container)] border border-border bg-surface">
+                <img
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={resolveLocalizedText(photo.alt, lang)}
+                  class="aspect-[16/10] w-full object-cover"
+                  style={
+                    photo.objectPosition
+                      ? `object-position: ${photo.objectPosition}`
+                      : undefined
+                  }
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 class="font-display text-lg font-semibold leading-snug text-ink">
+                    {resolveLocalizedText(photo.caption, lang)}
+                  </h3>
+                  {photo.description && (
+                    <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      {resolveLocalizedText(photo.description, lang)}
+                    </p>
+                  )}
+                  <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+                    {photo.sourceUrl ? (
+                      <a
+                        href={photo.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline"
+                      >
+                        {tChrome(lang, "home.photoCredit", {
+                          credit: photo.credit,
+                          license: photo.license,
+                        })}
+                      </a>
+                    ) : (
+                      <span>
+                        {tChrome(lang, "home.photoCredit", {
+                          credit: photo.credit,
+                          license: photo.license,
+                        })}
+                      </span>
+                    )}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        barangays.length > 0 && (
+          <div class="mt-6 rounded-[var(--radius-container)] border border-border bg-surface p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-semibold text-ink">
+                {tChrome(lang, "home.barangaysJumpTitle", {
+                  municipality,
+                  count: barangays.length,
+                })}
+              </h3>
+              <a
+                href={localizePath("/government#barangays", lang)}
+                class="rounded-[var(--radius-control)] font-mono text-xs uppercase tracking-[0.06em] text-accent underline-offset-2 hover:underline"
+              >
+                {tChrome(lang, "home.barangaysViewAll")}
+              </a>
+            </div>
+            <ul class="mt-4 flex list-none flex-wrap gap-2">
+              {barangays.map((barangay) => (
+                <li>
+                  <a
+                    href={localizePath("/government#barangays", lang)}
+                    class="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-border bg-ground px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-band hover:text-accent"
+                  >
+                    {barangay.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="bg-ground" aria-labelledby="latest-updates-heading">
     <div class="mx-auto max-w-6xl px-4 py-10">
       <div
         class="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3"
@@ -381,7 +573,12 @@ const sourceFilePath =
                 <article class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
                   <div class="flex shrink-0 flex-wrap items-center gap-2 sm:w-44">
                     {update.category && (
-                      <span class="inline-flex items-center rounded-[var(--radius-stamp)] border border-accent px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em] text-accent">
+                      <span
+                        class:list={[
+                          "inline-flex items-center rounded-[var(--radius-stamp)] border px-2 py-0.5 font-mono text-xs font-medium uppercase leading-none tracking-[0.06em]",
+                          newsCategoryBadgeClass(update.categoryKey),
+                        ]}
+                      >
                         {update.category}
                       </span>
                     )}
@@ -444,11 +641,10 @@ const sourceFilePath =
     )
   }
 
-  <section
-    class="mx-auto max-w-6xl px-4 py-10"
-    aria-labelledby="location-heading"
-  >
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+  <section class="bg-surface" aria-labelledby="location-heading">
+    <div
+      class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start"
+    >
       <div class="min-w-0">
         <h2
           id="location-heading"
@@ -459,6 +655,49 @@ const sourceFilePath =
         <p class="mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
           {tChrome(lang, "home.locationIntro")}
         </p>
+        {
+          hallPhoto && (
+            <figure class="mt-4 overflow-hidden rounded-[var(--radius-container)] border border-border bg-ground">
+              <img
+                src={hallPhoto.src}
+                width={hallPhoto.width}
+                height={hallPhoto.height}
+                alt={resolveLocalizedText(hallPhoto.alt, lang)}
+                class="aspect-[16/10] w-full object-cover"
+                style={
+                  hallPhoto.objectPosition
+                    ? `object-position: ${hallPhoto.objectPosition}`
+                    : undefined
+                }
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border bg-surface px-3 py-2 text-xs leading-relaxed text-ink-muted">
+                <span>{resolveLocalizedText(hallPhoto.caption, lang)}</span>
+                {hallPhoto.sourceUrl ? (
+                  <a
+                    href={hallPhoto.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline-offset-2 transition-colors duration-150 hover:text-accent hover:underline"
+                  >
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: hallPhoto.credit,
+                      license: hallPhoto.license,
+                    })}
+                  </a>
+                ) : (
+                  <span>
+                    {tChrome(lang, "home.photoCredit", {
+                      credit: hallPhoto.credit,
+                      license: hallPhoto.license,
+                    })}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          )
+        }
         <address class="mt-4 not-italic text-sm leading-relaxed text-ink">
           {siteConfig.contact.hallAddress}
         </address>
