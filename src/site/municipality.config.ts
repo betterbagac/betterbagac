@@ -142,6 +142,7 @@ export const siteConfig = MunicipalityConfigSchema.parse({
     longitude: 120.3918,
     label: `${municipality.name}, ${municipality.province}`,
     mapBbox: [120.3718, 14.5801, 120.4118, 14.6101],
+    barangayLookupUrl: "https://public.jmrecondo.com/v1/geo/contains",
   },
 
   hotlines: {

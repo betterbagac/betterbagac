@@ -73,6 +73,7 @@ export const GeoSchema = z.object({
   longitude: z.number().min(-180).max(180),
   label: z.string().trim().min(1),
   mapBbox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  barangayLookupUrl: HttpUrlSchema.optional(),
 });
 export type Geo = z.infer<typeof GeoSchema>;
 

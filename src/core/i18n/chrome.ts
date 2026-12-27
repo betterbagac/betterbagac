@@ -172,6 +172,20 @@ const enMessages = {
   "live.offline":
     "Live data unavailable. Values are not shown when unavailable.",
 
+  "locator.checkButton": "Check my barangay",
+  "locator.checkAgain": "Check again",
+  "locator.checking": "Checking location…",
+  "locator.privacyHint":
+    "Uses your browser location only when clicked. Coordinates are never stored.",
+  "locator.inMunicipality": "You are in {municipality} — Brgy. {barangay}",
+  "locator.outsideMunicipality": "You are outside {municipality} ({location})",
+  "locator.outsideCountry":
+    "You are outside {municipality} (outside mapped barangays)",
+  "locator.permissionDenied":
+    "Location access was denied. Allow location access in your browser to check.",
+  "locator.unsupported": "Your browser does not support location checks.",
+  "locator.unavailable": "Location check is unavailable right now.",
+
   "breadcrumb.label": "Breadcrumb",
   "breadcrumb.home": "Home",
 
@@ -780,6 +794,21 @@ const filMessages = {
     "Ang live na datos ay mula sa mga pampublikong API at maaaring maantala o hindi available.",
   "live.offline":
     "Hindi available ang live na datos. Hindi ipinapakita ang mga halaga kapag hindi available.",
+
+  "locator.checkButton": "Suriin ang aking barangay",
+  "locator.checkAgain": "Suriin muli",
+  "locator.checking": "Sinusuri ang lokasyon…",
+  "locator.privacyHint":
+    "Gagamitin lamang ang lokasyon ng iyong browser kapag pinindot. Hindi iniimbak ang koordinado.",
+  "locator.inMunicipality": "Nasa {municipality} ka — Brgy. {barangay}",
+  "locator.outsideMunicipality": "Wala ka sa {municipality} ({location})",
+  "locator.outsideCountry":
+    "Wala ka sa {municipality} (labas sa nakamapang barangay)",
+  "locator.permissionDenied":
+    "Tinanggihan ang pahintulot sa lokasyon. Payagan ito sa iyong browser upang masuri.",
+  "locator.unsupported":
+    "Hindi sinusuportahan ng iyong browser ang pagsusuri ng lokasyon.",
+  "locator.unavailable": "Hindi available ang pagsusuri ng lokasyon sa ngayon.",
 
   "breadcrumb.label": "Breadcrumb",
   "breadcrumb.home": "Tahanan",

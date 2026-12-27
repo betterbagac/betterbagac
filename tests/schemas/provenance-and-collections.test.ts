@@ -362,6 +362,7 @@ describe("MunicipalityConfigSchema & Bagac siteConfig", () => {
       longitude: 120.3918,
       label: "Bagac, Bataan",
       mapBbox: [120.3718, 14.5801, 120.4118, 14.6101],
+      barangayLookupUrl: "https://public.jmrecondo.com/v1/geo/contains",
     });
     expect(parsed.hotlines).toEqual({ emergency: "911", redCross: "143" });
     expect(parsed.links).toMatchObject({

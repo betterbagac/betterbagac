@@ -5,6 +5,7 @@ import Icon from "@core/components/Icon.astro";
 import TenDoorsGrid from "@core/components/TenDoorsGrid.astro";
 import { type Lang, tChrome } from "@core/i18n/chrome";
 import { localizePath } from "@core/i18n/routes";
+import BarangayLocator from "@core/islands/BarangayLocator";
 import LiveStatusBar from "@core/islands/LiveStatusBar";
 import SearchModal from "@core/islands/SearchModal";
 import PageShell from "@core/layouts/PageShell.astro";
@@ -213,6 +214,8 @@ const mapTitle = tChrome(lang, "home.mapTitle", { place: geoLabel });
 
 const sourceFilePath =
   lang === "fil" ? "src/pages/fil/index.astro" : "src/pages/index.astro";
+
+const barangayLookupUrl = siteConfig.geo.barangayLookupUrl;
 ---
 
 <PageShell
@@ -535,6 +538,15 @@ const sourceFilePath =
                 </li>
               ))}
             </ul>
+            {barangayLookupUrl && (
+              <BarangayLocator
+                client:visible
+                lang={lang}
+                endpoint={barangayLookupUrl}
+                municipalityName={municipality}
+                province={siteConfig.province}
+              />
+            )}
           </div>
         )
       }
