@@ -76,22 +76,44 @@ interface ChartColors {
   palette: readonly string[];
 }
 
-function readCssVar(
+function resolveColorVar(
+  probe: HTMLElement | null,
   styles: CSSStyleDeclaration,
   name: string,
   fallback: string,
 ): string {
-  const value = styles.getPropertyValue(name).trim();
-  return value.length > 0 ? value : fallback;
+  const raw = styles.getPropertyValue(name).trim();
+  if (raw.length === 0) return fallback;
+  if (!raw.includes("light-dark(") && !raw.includes("var(")) {
+    return raw;
+  }
+  if (probe) {
+    probe.style.color = "";
+    probe.style.color = `var(${name})`;
+    const computed = window.getComputedStyle(probe).color.trim();
+    if (
+      computed.length > 0 &&
+      !computed.includes("light-dark(") &&
+      !computed.includes("var(")
+    ) {
+      return computed;
+    }
+  }
+  return fallback;
 }
 
 function resolveSeriesPalette(
+  probe: HTMLElement | null,
   styles: CSSStyleDeclaration,
   fallbackPalette: readonly string[],
 ): string[] {
   const resolved: string[] = [];
   for (let i = 1; i <= 8; i++) {
-    const val = styles.getPropertyValue(`--chart-${i}`).trim();
+    const fallback =
+      fallbackPalette[(i - 1) % fallbackPalette.length] ??
+      fallbackPalette[0] ??
+      "";
+    const val = resolveColorVar(probe, styles, `--chart-${i}`, fallback);
     if (val.length > 0) resolved.push(val);
   }
   return resolved.length > 0 ? resolved : [...fallbackPalette];
@@ -110,11 +132,31 @@ function useChartColors(fallbackPalette: readonly string[]): ChartColors {
 
   React.useEffect(() => {
     const update = () => {
+      let probe: HTMLElement | null = null;
       try {
-        const styles = window.getComputedStyle(document.documentElement);
-        const axis = readCssVar(styles, "--ink-muted", FALLBACK_AXIS_COLOR);
-        const grid = readCssVar(styles, "--border", FALLBACK_GRID_COLOR);
-        const palette = resolveSeriesPalette(styles, fallbackPalette);
+        const root = document.documentElement;
+        if (document.body) {
+          probe = document.createElement("span");
+          probe.setAttribute("aria-hidden", "true");
+          probe.style.position = "absolute";
+          probe.style.visibility = "hidden";
+          probe.style.pointerEvents = "none";
+          document.body.appendChild(probe);
+        }
+        const styles = window.getComputedStyle(root);
+        const axis = resolveColorVar(
+          probe,
+          styles,
+          "--ink-muted",
+          FALLBACK_AXIS_COLOR,
+        );
+        const grid = resolveColorVar(
+          probe,
+          styles,
+          "--border",
+          FALLBACK_GRID_COLOR,
+        );
+        const palette = resolveSeriesPalette(probe, styles, fallbackPalette);
         setColors((previous) =>
           previous.axis === axis &&
           previous.grid === grid &&
@@ -134,6 +176,8 @@ function useChartColors(fallbackPalette: readonly string[]): ChartColors {
                 palette: fallbackPalette,
               },
         );
+      } finally {
+        probe?.remove();
       }
     };
 
