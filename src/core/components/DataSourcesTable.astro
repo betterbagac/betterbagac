@@ -19,7 +19,29 @@ const statLabelClass =
   "font-mono text-xs uppercase tracking-[0.06em] text-ink-muted";
 const thClass =
   "px-3 py-2 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted";
-const tdClass = "px-3 py-3 align-top text-sm text-ink";
+
+// One DOM tree, two layouts (same responsive pattern as DPWHTable): rows
+// render as stacked cards below md and restore native table display at md
+// and above. Explicit ARIA roles pin the table semantics while the CSS
+// display changes, and the clipped <thead> below md keeps the sr-only column
+// headers available to assistive technology.
+const tableClass = "block w-full border-collapse text-left md:table";
+const theadClass = "max-md:sr-only border-b border-border bg-band/60";
+const tbodyClass =
+  "block space-y-3 md:table-row-group md:space-y-0 md:divide-y md:divide-border";
+const trClass =
+  "block rounded-[var(--radius-container)] border border-border bg-surface p-4 align-top transition-colors duration-150 hover:bg-band/30 md:table-row md:rounded-none md:border-0 md:bg-transparent md:p-0";
+const rowHeadClass =
+  "block px-0 py-2 align-top font-normal text-sm text-ink md:table-cell md:px-3 md:py-3";
+const tdClass =
+  "block px-0 py-2 align-top text-sm text-ink md:table-cell md:px-3 md:py-3";
+// Visible column labels for the stacked cards below md; hidden at md and
+// above where the table header row carries the column names instead.
+const cellLabelClass =
+  "mb-1 block font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:hidden";
+// Full-width 44px-tall target below md; compact inline link at md and above.
+const historyLinkClass =
+  "flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border border-border px-3 text-sm font-medium text-accent underline-offset-2 transition-colors duration-150 hover:border-accent hover:text-[var(--accent-hover)] hover:underline md:inline-flex md:min-h-0 md:w-auto md:justify-start md:gap-1 md:border-0 md:px-0 md:text-xs";
 
 function tierLabel(tier: SourceTier): string {
   return tChrome(lang, `civicFact.tier.${tier}`);
@@ -107,39 +129,42 @@ function nonZeroTiers(tiers: Record<SourceTier, number>): Array<{
         {tChrome(lang, "dataSources.empty")}
       </p>
     ) : (
-      <div class="overflow-x-auto rounded-[var(--radius-container)] border border-border bg-surface">
-        <table class="w-full min-w-[52rem] border-collapse text-left">
+      <div class="md:overflow-x-auto md:rounded-[var(--radius-container)] md:border md:border-border md:bg-surface">
+        <table class={tableClass} role="table">
           <caption class="sr-only">
             {tChrome(lang, "dataSources.ledger")}
           </caption>
-          <thead class="border-b border-border bg-band/60">
-            <tr>
-              <th scope="col" class={thClass}>
+          <thead class={theadClass} role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader" class={thClass}>
                 {tChrome(lang, "dataSources.dataset")}
               </th>
-              <th scope="col" class={thClass}>
+              <th scope="col" role="columnheader" class={thClass}>
                 {tChrome(lang, "dataSources.records")}
               </th>
-              <th scope="col" class={thClass}>
+              <th scope="col" role="columnheader" class={thClass}>
                 {tChrome(lang, "dataSources.tiers")}
               </th>
-              <th scope="col" class={thClass}>
+              <th scope="col" role="columnheader" class={thClass}>
                 {tChrome(lang, "dataSources.lastUpdated")}
               </th>
-              <th scope="col" class={thClass}>
+              <th scope="col" role="columnheader" class={thClass}>
                 {tChrome(lang, "dataSources.history")}
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-border">
+          <tbody class={tbodyClass} role="rowgroup">
             {summary.datasets.map((dataset) => {
               const tiers = nonZeroTiers(dataset.tiers);
               const historyUrl = dataset.sourcePath
                 ? buildHistoryUrl(repo, dataset.sourcePath)
                 : null;
               return (
-                <tr class="transition-colors duration-150 hover:bg-band/30">
-                  <th scope="row" class={`${tdClass} font-normal`}>
+                <tr role="row" class={trClass}>
+                  <th scope="row" role="rowheader" class={rowHeadClass}>
+                    <div class={cellLabelClass}>
+                      {tChrome(lang, "dataSources.dataset")}
+                    </div>
                     <span class="block font-medium text-ink">
                       {dataset.label}
                     </span>
@@ -149,11 +174,14 @@ function nonZeroTiers(tiers: Record<SourceTier, number>): Array<{
                       </span>
                     )}
                   </th>
-                  <td class={tdClass}>
+                  <td role="cell" class={tdClass}>
+                    <div class={cellLabelClass}>
+                      {tChrome(lang, "dataSources.records")}
+                    </div>
                     <span class="block font-mono text-base font-semibold tabular-nums text-ink">
                       {dataset.total.toLocaleString("en-PH")}
                     </span>
-                    <span class="mt-1 block text-xs text-ink-muted">
+                    <span class="mt-1 block text-xs leading-relaxed text-ink-muted">
                       {tChrome(lang, "dataSources.verified")}:
                       <span class="tabular-nums">
                         {" "}
@@ -173,7 +201,10 @@ function nonZeroTiers(tiers: Record<SourceTier, number>): Array<{
                       </span>
                     </span>
                   </td>
-                  <td class={tdClass}>
+                  <td role="cell" class={tdClass}>
+                    <div class={cellLabelClass}>
+                      {tChrome(lang, "dataSources.tiers")}
+                    </div>
                     {tiers.length === 0 ? (
                       <span class="text-ink-muted">
                         {tChrome(lang, "dataSources.unknownDate")}
@@ -193,20 +224,42 @@ function nonZeroTiers(tiers: Record<SourceTier, number>): Array<{
                       </ul>
                     )}
                   </td>
-                  <td class={`${tdClass} whitespace-nowrap font-mono text-xs tabular-nums`}>
+                  <td
+                    role="cell"
+                    class={`${tdClass} font-mono text-xs tabular-nums md:whitespace-nowrap`}
+                  >
+                    <div class={cellLabelClass}>
+                      {tChrome(lang, "dataSources.lastUpdated")}
+                    </div>
                     {dataset.latestRetrievedAt ??
                       tChrome(lang, "dataSources.unknownDate")}
                   </td>
-                  <td class={tdClass}>
+                  <td role="cell" class={tdClass}>
                     {historyUrl ? (
                       <a
                         href={historyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 rounded-[var(--radius-control)] text-xs font-medium text-accent underline-offset-2 transition-colors duration-150 hover:text-[var(--accent-hover)] hover:underline"
+                        class={historyLinkClass}
                       >
                         {tChrome(lang, "dataSources.history")}
-                        <span aria-hidden="true">↗</span>
+                        <svg
+                          aria-hidden="true"
+                          focusable="false"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="h-3.5 w-3.5 shrink-0"
+                        >
+                          <path d="M15 3h6v6" />
+                          <path d="M10 14 21 3" />
+                          <path
+                            d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                          />
+                        </svg>
                         <span class="sr-only">
                           {tChrome(lang, "common.openInNewTab")}
                         </span>
