@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import {
   existsSync,
   lstatSync,
@@ -117,10 +118,41 @@ export function resolveSafeTargetPath(
   const realRoot = existsSync(contentRoot)
     ? realpathSync(contentRoot)
     : resolve(contentRoot);
+  const collectionDir = resolve(realRoot, parsed.collection);
   const candidatePath = resolve(realRoot, parsed.relativePath);
 
-  if (!candidatePath.startsWith(`${realRoot}${sep}`)) {
-    return { ok: false, error: "Target path escapes content root" };
+  if (!candidatePath.startsWith(`${collectionDir}${sep}`)) {
+    return { ok: false, error: "Target path escapes target collection root" };
+  }
+
+  let collectionStat: ReturnType<typeof lstatSync> | null = null;
+  try {
+    collectionStat = lstatSync(collectionDir);
+  } catch {
+    collectionStat = null;
+  }
+
+  if (collectionStat) {
+    if (collectionStat.isSymbolicLink() || !collectionStat.isDirectory()) {
+      return {
+        ok: false,
+        error: "Target collection path must be a regular directory",
+      };
+    }
+    try {
+      const realCollectionDir = realpathSync(collectionDir);
+      if (realCollectionDir !== collectionDir) {
+        return {
+          ok: false,
+          error: "Target collection resolves outside content root",
+        };
+      }
+    } catch {
+      return {
+        ok: false,
+        error: "Target collection contains an unresolvable symbolic link",
+      };
+    }
   }
 
   let candidateStat: ReturnType<typeof lstatSync> | null = null;
@@ -134,12 +166,15 @@ export function resolveSafeTargetPath(
     if (candidateStat.isSymbolicLink()) {
       return { ok: false, error: "Target path must not be a symbolic link" };
     }
+    if (!candidateStat.isFile()) {
+      return { ok: false, error: "Target path must be a regular file" };
+    }
     try {
       const realCandidate = realpathSync(candidatePath);
-      if (!realCandidate.startsWith(`${realRoot}${sep}`)) {
+      if (!realCandidate.startsWith(`${collectionDir}${sep}`)) {
         return {
           ok: false,
-          error: "Target path resolves outside content root",
+          error: "Target path resolves outside target collection directory",
         };
       }
     } catch {
@@ -148,9 +183,9 @@ export function resolveSafeTargetPath(
         error: "Target path contains an unresolvable symbolic link",
       };
     }
-  } else {
+  } else if (collectionStat) {
     let ancestor = dirname(candidatePath);
-    while (ancestor.length >= realRoot.length) {
+    while (ancestor.length >= collectionDir.length) {
       let ancestorStat: ReturnType<typeof lstatSync> | null = null;
       try {
         ancestorStat = lstatSync(ancestor);
@@ -161,10 +196,11 @@ export function resolveSafeTargetPath(
       if (ancestorStat) {
         try {
           const realAncestor = realpathSync(ancestor);
-          if (!isWithinRoot(realAncestor, realRoot)) {
+          if (!isWithinRoot(realAncestor, collectionDir)) {
             return {
               ok: false,
-              error: "Target path resolves outside content root via symlink",
+              error:
+                "Target path resolves outside target collection via symlink",
             };
           }
         } catch {
@@ -177,7 +213,7 @@ export function resolveSafeTargetPath(
       }
 
       const parent = dirname(ancestor);
-      if (parent === ancestor || ancestor === realRoot) {
+      if (parent === ancestor || ancestor === collectionDir) {
         break;
       }
       ancestor = parent;
@@ -409,12 +445,33 @@ export function listStagedCandidates(
     const currentText = isNew
       ? ""
       : readFileSync(safeTarget.absolutePath, "utf8");
-    const proposedText = serializePayload(envelope.payload, safeTarget.format);
-    const diff = computeLineDiff(currentText, proposedText);
     const validation = validateParsedPayload(
       safeTarget.collection,
       envelope.payload,
     );
+    const payloadToSerialize =
+      validation.valid && validation.parsed !== undefined
+        ? validation.parsed
+        : envelope.payload;
+
+    let proposedText: string;
+    try {
+      proposedText = serializePayload(payloadToSerialize, safeTarget.format);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      results.push(
+        buildMalformedSummary(
+          entry.name,
+          rawText,
+          `Failed to serialize payload: ${message}`,
+          [{ path: "payload", message }],
+          safeTarget.relativePath,
+        ),
+      );
+      continue;
+    }
+
+    const diff = computeLineDiff(currentText, proposedText);
     const provenance = resolveCandidateProvenance(envelope);
 
     results.push({
@@ -473,6 +530,38 @@ export function approveStagedCandidate(
     return { ok: false, status: 400, error: safeTarget.error };
   }
 
+  const stagingFormat: TargetFormat = filename.toLowerCase().endsWith(".json")
+    ? "json"
+    : "yaml";
+  const stagedRawText = readFileSync(safeStaging.absolutePath, "utf8");
+  const parsedStaged = parseRawData(stagedRawText, stagingFormat);
+  if (!parsedStaged.ok) {
+    return {
+      ok: false,
+      status: 422,
+      error: `Malformed staged file: ${parsedStaged.error}`,
+      errors: [{ path: "(staging)", message: parsedStaged.error }],
+    };
+  }
+  const envelopeResult = StagedCandidateEnvelopeSchema.safeParse(
+    parsedStaged.data,
+  );
+  if (!envelopeResult.success) {
+    return {
+      ok: false,
+      status: 422,
+      error: "Malformed staged candidate envelope",
+      errors: mapZodIssues(envelopeResult.error),
+    };
+  }
+  if (envelopeResult.data.target !== safeTarget.relativePath) {
+    return {
+      ok: false,
+      status: 400,
+      error: `Target mismatch: staged file targets "${envelopeResult.data.target}", not "${safeTarget.relativePath}"`,
+    };
+  }
+
   const parsed = parseRawData(rawText, safeTarget.format);
   if (!parsed.ok) {
     return {
@@ -497,9 +586,9 @@ export function approveStagedCandidate(
   const targetDir = dirname(safeTarget.absolutePath);
   mkdirSync(targetDir, { recursive: true });
 
-  const tmpPath = `${safeTarget.absolutePath}.tmp-${process.pid}-${Date.now()}`;
+  const tmpPath = `${safeTarget.absolutePath}.tmp-${process.pid}-${randomUUID()}`;
   try {
-    writeFileSync(tmpPath, formatted, "utf8");
+    writeFileSync(tmpPath, formatted, { encoding: "utf8", flag: "wx" });
     renameSync(tmpPath, safeTarget.absolutePath);
   } catch (err) {
     if (existsSync(tmpPath)) {

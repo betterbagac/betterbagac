@@ -40,7 +40,9 @@ export const COLLECTION_SCHEMAS: Record<ReviewCollection, z.ZodTypeAny> = {
 };
 
 const REVIEW_COLLECTION_SET = new Set<string>(REVIEW_COLLECTIONS);
-const DATA_FILENAME_PATTERN = /^(.+)\.(yaml|yml|json)$/i;
+const SEGMENT_PATTERN = /^[a-zA-Z0-9_-][a-zA-Z0-9._-]*$/;
+const DATA_FILENAME_PATTERN =
+  /^([a-zA-Z0-9_-][a-zA-Z0-9._-]*)\.(yaml|yml|json)$/;
 
 /**
  * Validates a relative candidate target path inside the site content tree and
@@ -77,12 +79,16 @@ export function parseTargetPath(target: string):
   }
   if (
     segments.some(
-      (segment) => segment.length === 0 || segment === "." || segment === "..",
+      (segment) =>
+        segment.length === 0 ||
+        segment === "." ||
+        segment === ".." ||
+        !SEGMENT_PATTERN.test(segment),
     )
   ) {
     return {
       ok: false,
-      error: "Target path contains empty or traversal segments",
+      error: "Target path contains invalid or disallowed path segments",
     };
   }
 
@@ -97,12 +103,11 @@ export function parseTargetPath(target: string):
     return {
       ok: false,
       error:
-        "Target path must end with .yaml, .yml, or .json and have a non-empty filename",
+        "Target path must end with lowercase .yaml, .yml, or .json and have a valid filename",
     };
   }
 
-  const format: TargetFormat =
-    match[2].toLowerCase() === "json" ? "json" : "yaml";
+  const format: TargetFormat = match[2] === "json" ? "json" : "yaml";
 
   return {
     ok: true,

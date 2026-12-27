@@ -197,6 +197,27 @@ describe("review fs-ops", () => {
         resolveSafeTargetPath(contentRoot, "services/linked-dir/new.yaml").ok,
       ).toBe(false);
 
+      // Cross-collection symlink inside contentRoot must also be rejected
+      mkdirSync(join(contentRoot, "finance"), { recursive: true });
+      symlinkSync(
+        join(contentRoot, "finance"),
+        join(contentRoot, "services", "linked-finance"),
+      );
+      expect(
+        resolveSafeTargetPath(
+          contentRoot,
+          "services/linked-finance/fy2026.yaml",
+        ).ok,
+      ).toBe(false);
+
+      // Directory at target file path must be rejected (400, not EISDIR)
+      mkdirSync(join(contentRoot, "services", "as-dir.yaml"), {
+        recursive: true,
+      });
+      expect(
+        resolveSafeTargetPath(contentRoot, "services/as-dir.yaml").ok,
+      ).toBe(false);
+
       expect(resolveSafeStagingFile(stagingDir, "../secret.yaml").ok).toBe(
         false,
       );
@@ -286,7 +307,11 @@ describe("review fs-ops", () => {
     const stagedPath = join(stagingDir, "bad-service.yaml");
     writeFileSync(
       stagedPath,
-      "target: services/bad.yaml\npayload: {}\n",
+      yaml.dump({
+        target: "services/bad.yaml",
+        provenance: VALID_PROVENANCE,
+        payload: {},
+      }),
       "utf8",
     );
 
@@ -360,5 +385,94 @@ describe("review fs-ops", () => {
     if (!missing.ok) {
       expect(missing.status).toBe(404);
     }
+  });
+
+  it("rejects approving a malformed staged envelope (422) or mismatched target (400) without modifying disk", () => {
+    mkdirSync(stagingDir, { recursive: true });
+
+    const malformedPath = join(stagingDir, "malformed.yaml");
+    writeFileSync(
+      malformedPath,
+      "target: services/birth-certificate.yaml\npayload: [unterminated\n",
+      "utf8",
+    );
+    const malformedRes = approveStagedCandidate(
+      stagingDir,
+      contentRoot,
+      "malformed.yaml",
+      "services/birth-certificate.yaml",
+      yaml.dump(VALID_SERVICE_PAYLOAD),
+    );
+    expect(malformedRes.ok).toBe(false);
+    if (!malformedRes.ok) {
+      expect(malformedRes.status).toBe(422);
+    }
+    expect(existsSync(malformedPath)).toBe(true);
+    expect(
+      existsSync(join(contentRoot, "services", "birth-certificate.yaml")),
+    ).toBe(false);
+
+    const mismatchedPath = join(stagingDir, "mismatched.yaml");
+    writeFileSync(
+      mismatchedPath,
+      yaml.dump({
+        target: "services/other-service.yaml",
+        provenance: VALID_PROVENANCE,
+        payload: VALID_SERVICE_PAYLOAD,
+      }),
+      "utf8",
+    );
+    const mismatchRes = approveStagedCandidate(
+      stagingDir,
+      contentRoot,
+      "mismatched.yaml",
+      "services/birth-certificate.yaml",
+      yaml.dump(VALID_SERVICE_PAYLOAD),
+    );
+    expect(mismatchRes.ok).toBe(false);
+    if (!mismatchRes.ok) {
+      expect(mismatchRes.status).toBe(400);
+    }
+    expect(existsSync(mismatchedPath)).toBe(true);
+    expect(
+      existsSync(join(contentRoot, "services", "birth-certificate.yaml")),
+    ).toBe(false);
+  });
+
+  it("matches listStagedCandidates proposedText exactly with what approveStagedCandidate writes to disk", () => {
+    mkdirSync(stagingDir, { recursive: true });
+    // Omit optional defaulted fields (e.g., isPartial) and include an extra key stripped by Zod
+    const rawPayloadWithExtras = {
+      ...VALID_SERVICE_PAYLOAD,
+      extraIgnoredField: "should-be-stripped",
+    };
+
+    writeFileSync(
+      join(stagingDir, "parity.yaml"),
+      yaml.dump({
+        target: "services/birth-certificate.yaml",
+        payload: rawPayloadWithExtras,
+      }),
+      "utf8",
+    );
+
+    const [candidate] = listStagedCandidates(stagingDir, contentRoot);
+    expect(candidate.validation.valid).toBe(true);
+    expect(candidate.proposedText).not.toContain("extraIgnoredField");
+
+    const approved = approveStagedCandidate(
+      stagingDir,
+      contentRoot,
+      "parity.yaml",
+      "services/birth-certificate.yaml",
+      candidate.proposedText,
+    );
+    expect(approved.ok).toBe(true);
+
+    const writtenText = readFileSync(
+      join(contentRoot, "services", "birth-certificate.yaml"),
+      "utf8",
+    );
+    expect(writtenText).toBe(candidate.proposedText);
   });
 });

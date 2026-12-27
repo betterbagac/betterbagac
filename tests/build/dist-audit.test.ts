@@ -209,7 +209,7 @@ describe.skipIf(!distExists)(`dist/ post-build audit (${skipReason})`, () => {
     const leakedSitemapRefs: string[] = [];
     for (const file of sitemapFiles) {
       const xml = readFileSync(file, "utf8");
-      if (/\/_review\b/i.test(xml)) {
+      if (/_review|_staging/i.test(xml)) {
         leakedSitemapRefs.push(relative(DIST_DIR, file));
       }
     }

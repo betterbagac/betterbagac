@@ -25,14 +25,16 @@ export function reviewWorkbenchIntegration(
         }
 
         const rootDir = fileURLToPath(config.root);
-        const contentRoot =
-          options.contentRoot ?? resolve(rootDir, "src/site/content");
-        const stagingDir =
-          options.stagingDir ?? resolve(contentRoot, "_staging");
+        const contentRoot = options.contentRoot
+          ? resolve(rootDir, options.contentRoot)
+          : resolve(rootDir, "src/site/content");
+        const stagingDir = options.stagingDir
+          ? resolve(rootDir, options.stagingDir)
+          : resolve(contentRoot, "_staging");
 
         injectRoute({
           pattern: "/_review",
-          entrypoint: "./src/core/review/ReviewPage.astro",
+          entrypoint: resolve(rootDir, "src/core/review/ReviewPage.astro"),
         });
 
         updateConfig({

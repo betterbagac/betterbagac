@@ -22,34 +22,50 @@ export interface ReviewMiddlewareOptions {
 const DEFAULT_MAX_BODY_BYTES = 2 * 1024 * 1024;
 const LOOPBACK_ADDRESSES = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const INVALID_HOST_CHARS = /[/@?#\s]/;
 
-function extractHostnameFromHost(
-  hostHeader: string | undefined,
-): string | null {
-  if (!hostHeader || hostHeader.trim().length === 0) {
+function parseLoopbackHost(hostHeader: string | undefined): string | null {
+  if (
+    !hostHeader ||
+    hostHeader.length === 0 ||
+    INVALID_HOST_CHARS.test(hostHeader)
+  ) {
     return null;
   }
   try {
-    return new URL(`http://${hostHeader.trim()}`).hostname.toLowerCase();
+    const parsed = new URL(`http://${hostHeader}`);
+    const hostname = parsed.hostname.toLowerCase();
+    if (!LOOPBACK_HOSTNAMES.has(hostname)) {
+      return null;
+    }
+    return hostHeader.trim().toLowerCase();
   } catch {
     return null;
   }
 }
 
-function extractHostnameFromOrigin(originHeader: string): string | null {
-  if (originHeader.trim().length === 0) {
-    return null;
+function isMatchingOrigin(originHeader: string, expectedHost: string): boolean {
+  const trimmed = originHeader.trim();
+  if (trimmed.length === 0) {
+    return false;
   }
   try {
-    return new URL(originHeader.trim()).hostname.toLowerCase();
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return false;
+    }
+    if (!LOOPBACK_HOSTNAMES.has(parsed.hostname.toLowerCase())) {
+      return false;
+    }
+    return parsed.host.toLowerCase() === expectedHost;
   } catch {
-    return null;
+    return false;
   }
 }
 
 /**
  * Verifies that a request originated from a loopback interface with a loopback
- * `Host` header and (when present) a loopback `Origin` header, unless
+ * `Host` header and (when present) an exact same-host `Origin` header, unless
  * `allowLan` is explicitly enabled.
  */
 export function isLoopbackRequest(
@@ -67,21 +83,29 @@ export function isLoopbackRequest(
 
   const hostHeader =
     typeof req.headers.host === "string" ? req.headers.host : undefined;
-  const hostHostname = extractHostnameFromHost(hostHeader);
-  if (!hostHostname || !LOOPBACK_HOSTNAMES.has(hostHostname)) {
+  const normalizedHost = parseLoopbackHost(hostHeader);
+  if (!normalizedHost) {
     return false;
   }
 
   const originHeader =
     typeof req.headers.origin === "string" ? req.headers.origin : undefined;
   if (originHeader !== undefined) {
-    const originHostname = extractHostnameFromOrigin(originHeader);
-    if (!originHostname || !LOOPBACK_HOSTNAMES.has(originHostname)) {
+    if (!isMatchingOrigin(originHeader, normalizedHost)) {
       return false;
     }
   }
 
   return true;
+}
+
+function hasJsonContentType(req: IncomingMessage): boolean {
+  const raw = req.headers["content-type"];
+  if (typeof raw !== "string") {
+    return false;
+  }
+  const mediaType = raw.split(";")[0].trim().toLowerCase();
+  return mediaType === "application/json";
 }
 
 function sendJson(
@@ -115,6 +139,7 @@ function readJsonBody(
     if (typeof rawLength === "string") {
       const parsedLength = Number(rawLength);
       if (Number.isFinite(parsedLength) && parsedLength > maxBodyBytes) {
+        req.resume();
         finish({
           ok: false,
           status: 413,
@@ -132,6 +157,7 @@ function readJsonBody(
       const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, "utf8");
       totalBytes += buf.length;
       if (totalBytes > maxBodyBytes) {
+        req.resume();
         finish({
           ok: false,
           status: 413,
@@ -171,11 +197,19 @@ function readJsonBody(
   });
 }
 
-function getPathname(url: string | undefined): string {
+function getDecodedPathname(
+  url: string | undefined,
+): { ok: true; pathname: string } | { ok: false } {
+  let rawPathname: string;
   try {
-    return new URL(url ?? "/", "http://localhost").pathname;
+    rawPathname = new URL(url ?? "/", "http://localhost").pathname;
   } catch {
-    return url ?? "/";
+    return { ok: false };
+  }
+  try {
+    return { ok: true, pathname: decodeURIComponent(rawPathname) };
+  } catch {
+    return { ok: false };
   }
 }
 
@@ -190,21 +224,17 @@ export function createReviewApiMiddleware(
   const maxBodyBytes = options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES;
 
   return (req, res, next) => {
-    const pathname = getPathname(req.url);
-
-    if (pathname === "/_review" || pathname === "/_review/") {
-      if (!isLoopbackRequest(req, allowLan)) {
-        sendJson(res, 403, {
-          error:
-            "Forbidden: /_review is restricted to loopback requests (set REVIEW_ALLOW_LAN=1 to override).",
-        });
-        return;
-      }
-      next();
+    const decoded = getDecodedPathname(req.url);
+    if (!decoded.ok) {
+      sendJson(res, 400, { error: "Malformed request URI" });
       return;
     }
 
-    if (!pathname.startsWith("/_review/api/")) {
+    const { pathname } = decoded;
+    const isReviewPath =
+      pathname === "/_review" || pathname.startsWith("/_review/");
+
+    if (!isReviewPath) {
       next();
       return;
     }
@@ -212,8 +242,13 @@ export function createReviewApiMiddleware(
     if (!isLoopbackRequest(req, allowLan)) {
       sendJson(res, 403, {
         error:
-          "Forbidden: /_review/api is restricted to loopback requests (set REVIEW_ALLOW_LAN=1 to override).",
+          "Forbidden: /_review is restricted to loopback requests (set REVIEW_ALLOW_LAN=1 to override).",
       });
+      return;
+    }
+
+    if (!pathname.startsWith("/_review/api/")) {
+      next();
       return;
     }
 
@@ -244,6 +279,14 @@ export function createReviewApiMiddleware(
     ) {
       if (method !== "POST") {
         sendJson(res, 405, { error: "Method not allowed" });
+        return;
+      }
+
+      if (!hasJsonContentType(req)) {
+        sendJson(res, 415, {
+          error:
+            "Unsupported Media Type: Content-Type must be application/json",
+        });
         return;
       }
 

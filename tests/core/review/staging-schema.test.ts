@@ -37,7 +37,7 @@ describe("parseTargetPath", () => {
     });
   });
 
-  it("rejects traversal, absolute paths, backslashes, _staging, unknown collections, and non-data extensions", () => {
+  it("rejects traversal, absolute paths, backslashes, _staging, unknown collections, disallowed characters, dotfiles, and non-lowercase extensions", () => {
     for (const bad of [
       "",
       "../services/birth-certificate.yaml",
@@ -50,6 +50,13 @@ describe("parseTargetPath", () => {
       "services/foo.ts",
       "services/",
       "services/.yaml",
+      "services/.hidden.yaml",
+      "services/.hidden/foo.yaml",
+      "services/foo\0.yaml",
+      "services/my service.yaml",
+      "services/foo.YAML",
+      "services/foo.YML",
+      "dpwh/projects.JSON",
     ]) {
       expect(parseTargetPath(bad).ok, `expected "${bad}" to fail`).toBe(false);
     }

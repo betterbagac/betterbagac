@@ -318,6 +318,105 @@ describe("review api-middleware", () => {
       });
       expect(allowed.nextCalled).toBe(true);
     });
+
+    it("rejects cross-port localhost Origin CSRF with 403 and rejects malformed Host headers", async () => {
+      for (const badHost of [
+        "localhost:4321/path",
+        "evil@localhost:4321",
+        "localhost:4321?q=1",
+        "localhost:4321#frag",
+        "localhost:4321 ",
+        "local host:4321",
+      ]) {
+        expect(
+          isLoopbackRequest(
+            createMockReq({
+              url: "/_review",
+              remoteAddress: "127.0.0.1",
+              headers: { host: badHost },
+            }),
+            false,
+          ),
+          `expected Host "${badHost}" to be rejected`,
+        ).toBe(false);
+      }
+
+      const mw = createReviewApiMiddleware({
+        contentRoot,
+        stagingDir,
+        allowLan: false,
+      });
+
+      const crossPort = await runMiddleware(mw, {
+        method: "POST",
+        url: "/_review/api/validate",
+        remoteAddress: "127.0.0.1",
+        headers: {
+          host: "localhost:4321",
+          origin: "http://localhost:3000",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          target: "services/birth-certificate.yaml",
+          rawText: yaml.dump(VALID_SERVICE_PAYLOAD),
+        }),
+      });
+
+      expect(crossPort.statusCode).toBe(403);
+    });
+
+    it("guards percent-encoded /_review paths, subpaths, and rejects malformed URI encoding with 400", async () => {
+      const mw = createReviewApiMiddleware({
+        contentRoot,
+        stagingDir,
+        allowLan: false,
+      });
+
+      const encodedBlocked = await runMiddleware(mw, {
+        method: "GET",
+        url: "/%5freview/subpath",
+        remoteAddress: "192.168.1.42",
+      });
+      expect(encodedBlocked.statusCode).toBe(403);
+
+      const badUri = await runMiddleware(mw, {
+        method: "GET",
+        url: "/_review/%E0%A4%A",
+        remoteAddress: "127.0.0.1",
+      });
+      expect(badUri.statusCode).toBe(400);
+    });
+
+    it("rejects non-JSON Content-Type (text/plain) on POST endpoints with 415 even when allowLan is true", async () => {
+      for (const allowLan of [false, true]) {
+        const mw = createReviewApiMiddleware({
+          contentRoot,
+          stagingDir,
+          allowLan,
+        });
+
+        for (const endpoint of [
+          "/_review/api/validate",
+          "/_review/api/approve",
+          "/_review/api/reject",
+        ]) {
+          const res = await runMiddleware(mw, {
+            method: "POST",
+            url: endpoint,
+            remoteAddress: allowLan ? "192.168.1.42" : "127.0.0.1",
+            headers: {
+              host: allowLan ? "192.168.1.10:4321" : "localhost:4321",
+              "content-type": "text/plain; charset=utf-8",
+            },
+            body: JSON.stringify({ filename: "x.yaml" }),
+          });
+          expect(
+            res.statusCode,
+            `expected 415 for ${endpoint} (allowLan=${String(allowLan)})`,
+          ).toBe(415);
+        }
+      }
+    });
   });
 
   describe("body size limit", () => {

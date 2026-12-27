@@ -383,4 +383,115 @@ describe("ReviewWorkbench", () => {
       await screen.findByRole("heading", { name: /No staged candidates/i }),
     ).toBeTruthy();
   });
+
+  it("renders unsafe sourceUrl schemes (javascript:) as plain text instead of an anchor link", async () => {
+    const xssCandidate = makeCandidate({
+      provenance: {
+        sourceName: "Untrusted Source",
+        sourceUrl: "javascript:alert(1)",
+        sourceTier: "news-civic",
+        retrievedAt: "2026-12-28",
+        excerpt: "Excerpt text.",
+      },
+    });
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      makeJsonResponse({ candidates: [xssCandidate] }),
+    );
+
+    render(<ReviewWorkbench />);
+
+    expect(await screen.findByText("javascript:alert(1)")).toBeTruthy();
+    expect(
+      screen.queryByRole("link", { name: /javascript:alert/i }),
+    ).toBeNull();
+  });
+
+  it("keeps Approve & Write disabled when an earlier validation is aborted by a newer edit", async () => {
+    const user = userEvent.setup();
+    const candidate = makeCandidate();
+
+    let validateCallCount = 0;
+    const secondValidation: { resolve: ((res: Response) => void) | null } = {
+      resolve: null,
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation((input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url === "/_review/api/candidates") {
+        return Promise.resolve(makeJsonResponse({ candidates: [candidate] }));
+      }
+      if (url === "/_review/api/validate") {
+        validateCallCount += 1;
+        if (validateCallCount === 1) {
+          return new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              reject(new DOMException("Aborted", "AbortError"));
+            });
+          });
+        }
+        return new Promise<Response>((resolve) => {
+          secondValidation.resolve = resolve;
+        });
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    render(<ReviewWorkbench />);
+
+    await screen.findByRole("heading", {
+      name: "services/birth-certificate.yaml",
+    });
+
+    await user.click(screen.getByRole("tab", { name: /Editor/i }));
+    const editor = screen.getByLabelText(
+      /Proposed file contents/i,
+    ) as HTMLTextAreaElement;
+
+    fireEvent.change(editor, {
+      target: { value: "slug: birth-certificate\nfee: PHP 200\n" },
+    });
+
+    await waitFor(
+      () => {
+        expect(validateCallCount).toBe(1);
+      },
+      { timeout: 1500 },
+    );
+
+    // Trigger second edit while first validation is in flight (aborting first)
+    fireEvent.change(editor, {
+      target: { value: "slug: birth-certificate\nfee: PHP 250\n" },
+    });
+
+    // Wait briefly for aborted first promise's .finally() to settle
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const approveButton = screen.getByRole("button", {
+      name: /Approve & Write/i,
+    }) as HTMLButtonElement;
+    expect(approveButton.disabled).toBe(true);
+    expect(screen.getByText(/Validating…/i)).toBeTruthy();
+
+    await waitFor(
+      () => {
+        expect(validateCallCount).toBe(2);
+      },
+      { timeout: 1500 },
+    );
+    expect(approveButton.disabled).toBe(true);
+
+    secondValidation.resolve?.(
+      makeJsonResponse({
+        valid: true,
+        errors: [],
+        diff: candidate.diff,
+        currentText: candidate.currentText,
+      }),
+    );
+
+    await waitFor(() => {
+      expect(approveButton.disabled).toBe(false);
+    });
+  });
 });

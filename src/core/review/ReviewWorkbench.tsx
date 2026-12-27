@@ -124,6 +124,15 @@ function getTierBadgeVariant(tier: SourceTier): BadgeVariant {
   }
 }
 
+function isSafeHttpUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function ReviewWorkbench() {
   const [candidates, setCandidates] = useState<StagedCandidateSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -144,8 +153,21 @@ export function ReviewWorkbench() {
 
   const validateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const validateAbortRef = useRef<AbortController | null>(null);
+  const validateSeqRef = useRef(0);
+
+  const cancelPendingValidation = useCallback(() => {
+    validateSeqRef.current += 1;
+    if (validateTimerRef.current) {
+      clearTimeout(validateTimerRef.current);
+      validateTimerRef.current = null;
+    }
+    validateAbortRef.current?.abort();
+    validateAbortRef.current = null;
+    setValidatingFilename(null);
+  }, []);
 
   const fetchCandidates = useCallback(async () => {
+    cancelPendingValidation();
     setLoading(true);
     setLoadError(null);
     try {
@@ -179,17 +201,14 @@ export function ReviewWorkbench() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [cancelPendingValidation]);
 
   useEffect(() => {
     void fetchCandidates();
     return () => {
-      if (validateTimerRef.current) {
-        clearTimeout(validateTimerRef.current);
-      }
-      validateAbortRef.current?.abort();
+      cancelPendingValidation();
     };
-  }, [fetchCandidates]);
+  }, [fetchCandidates, cancelPendingValidation]);
 
   const filteredCandidates = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -281,13 +300,21 @@ export function ReviewWorkbench() {
       return;
     }
 
+    const seq = validateSeqRef.current + 1;
+    validateSeqRef.current = seq;
     if (validateTimerRef.current) {
       clearTimeout(validateTimerRef.current);
+      validateTimerRef.current = null;
     }
     validateAbortRef.current?.abort();
+    validateAbortRef.current = null;
     setValidatingFilename(filename);
 
     validateTimerRef.current = setTimeout(() => {
+      validateTimerRef.current = null;
+      if (validateSeqRef.current !== seq) {
+        return;
+      }
       const controller = new AbortController();
       validateAbortRef.current = controller;
 
@@ -298,6 +325,9 @@ export function ReviewWorkbench() {
         signal: controller.signal,
       })
         .then(async (response) => {
+          if (validateSeqRef.current !== seq) {
+            return;
+          }
           const payload = (await response.json().catch(() => null)) as {
             valid?: boolean;
             errors?: ValidationIssue[];
@@ -331,7 +361,10 @@ export function ReviewWorkbench() {
           });
         })
         .catch((err: unknown) => {
-          if (err instanceof DOMException && err.name === "AbortError") {
+          if (
+            validateSeqRef.current !== seq ||
+            (err instanceof DOMException && err.name === "AbortError")
+          ) {
             return;
           }
           const message =
@@ -354,22 +387,24 @@ export function ReviewWorkbench() {
           });
         })
         .finally(() => {
-          setValidatingFilename((current) =>
-            current === filename ? null : current,
-          );
+          if (validateSeqRef.current === seq) {
+            setValidatingFilename((current) =>
+              current === filename ? null : current,
+            );
+          }
         });
     }, 300);
   };
 
   const removeCandidateFromState = (filename: string) => {
-    setCandidates((prev) => {
-      const next = prev.filter((item) => item.filename !== filename);
-      setSelectedFilename((current) => {
-        if (current !== filename) return current;
-        return next[0]?.filename ?? null;
-      });
-      return next;
-    });
+    cancelPendingValidation();
+    const nextCandidates = candidates.filter(
+      (item) => item.filename !== filename,
+    );
+    setCandidates(nextCandidates);
+    setSelectedFilename((current) =>
+      current === filename ? (nextCandidates[0]?.filename ?? null) : current,
+    );
     setDrafts((prev) => {
       const next = { ...prev };
       delete next[filename];
@@ -510,8 +545,7 @@ export function ReviewWorkbench() {
             </h1>
             <Badge variant="warning">Dev only</Badge>
             <span className="font-mono text-xs text-ink-muted tabular-nums">
-              {candidates.length}{" "}
-              {candidates.length === 1 ? "pending" : "pending"}
+              {candidates.length} pending
             </span>
           </div>
 
@@ -851,20 +885,28 @@ export function ReviewWorkbench() {
                               Source URL
                             </dt>
                             <dd className="mt-0.5">
-                              <a
-                                href={selectedCandidate.provenance.sourceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-11 items-center gap-1.5 break-all text-sm text-accent underline decoration-border hover:text-[var(--accent-hover)]"
-                              >
-                                <span>
+                              {isSafeHttpUrl(
+                                selectedCandidate.provenance.sourceUrl,
+                              ) ? (
+                                <a
+                                  href={selectedCandidate.provenance.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-11 items-center gap-1.5 break-all text-sm text-accent underline decoration-border hover:text-[var(--accent-hover)]"
+                                >
+                                  <span>
+                                    {selectedCandidate.provenance.sourceUrl}
+                                  </span>
+                                  <ExternalLink
+                                    aria-hidden="true"
+                                    className="h-3.5 w-3.5 shrink-0"
+                                  />
+                                </a>
+                              ) : (
+                                <span className="break-all font-mono text-xs text-ink">
                                   {selectedCandidate.provenance.sourceUrl}
                                 </span>
-                                <ExternalLink
-                                  aria-hidden="true"
-                                  className="h-3.5 w-3.5 shrink-0"
-                                />
-                              </a>
+                              )}
                             </dd>
                           </div>
                         ) : null}
