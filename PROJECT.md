@@ -101,22 +101,30 @@ That layer is what makes the engine replaceable. Keep `src/core/` generic and mu
 
 ## Priority backlog (next work)
 
-### P0 — Phase 2: local dev-only `/_review` staging workbench
+### P0 — Phase 2: local dev-only `/_review` staging workbench (implemented)
 
-Planned immediately after Phase 1 cutover; **not implemented on this branch**.
+Implemented on `feat/phase2-review-workbench` as a dev-only Astro integration
+(`src/core/review/integration.ts`, registered in `astro.config.mjs`) that is a complete no-op
+outside `astro dev` and emits zero `/_review` files into production `dist/`.
 
-- Dev-only Astro route/workbench guarded by `import.meta.env.DEV` and excluded from production
-  `dist/`.
-- Reads candidate records placed in `src/site/content/_staging/` by Gemini/Antigravity research
-  or scraping sessions (each candidate includes target path, `sourceTier`, `sourceUrl`,
-  `excerpt`, `retrievedAt`).
-- Shows target path, source tier, source URL, excerpt, retrieval date, current-vs-proposed diff,
-  and a schema-validated whole-file inline editor.
-- **Approve & Write** calls a dev-only local endpoint (`/_review/api`) that validates against the
-  target Zod schema, writes the record to `src/site/content/...`, and removes/archives the
-  staged file — leaving a clean `git diff` for maintainer review and commit. **Reject** discards
-  the candidate.
-- Until Phase 2 lands, new or corrected records are staged in PRs for human review.
+- **Staging envelope format (`src/site/content/_staging/*.{yaml,yml,json}`):** each candidate
+  envelope validates against `StagedCandidateEnvelopeSchema` (`src/core/review/staging-schema.ts`)
+  with `target` (relative path under one of the 9 collections), `payload` (record object),
+  optional `provenance` (required on the envelope when `payload.provenance` is absent or invalid),
+  and optional `notes`, `stagedBy`, and `stagedAt`.
+- **Loopback guard:** `createReviewApiMiddleware` (`src/core/review/api-middleware.ts`) restricts
+  `/_review` and `/_review/api/*` to loopback socket addresses (`127.0.0.1`, `::1`,
+  `::ffff:127.0.0.1`) with loopback `Host` and `Origin` headers. Set `REVIEW_ALLOW_LAN=1` only
+  when intentionally reviewing over a trusted local network.
+- **Workbench UI (`/_review`):** `ReviewPage.astro` + `ReviewWorkbench.tsx` display the staged
+  queue, collection/text filters, provenance metadata (target path, `New`/`Update`, source tier,
+  source URL, excerpt, retrieval date, notes), side-by-side/unified current-vs-proposed diff, and
+  a schema-validated whole-file inline editor (300ms debounced `POST /_review/api/validate`).
+- **Approve & Write / Reject:** **Approve & Write** (`POST /_review/api/approve`) validates the
+  payload against the target collection's Zod schema, atomically writes canonical YAML/JSON to
+  `src/site/content/<target>`, and deletes the staged file — leaving a clean `git diff` for
+  maintainer review and commit. **Reject** (`POST /_review/api/reject`) confirms via dialog and
+  deletes the staged file without touching production content.
 
 ### P1 — Incremental provenance backfilling & content completion
 

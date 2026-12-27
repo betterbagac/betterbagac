@@ -280,12 +280,25 @@ explicit directives:
   2026-01-30; this repository is maintained as its own product.
 - **License boundary:** source code MIT; compiled civic content/data CC0 1.0; third-party
   agency PDFs and marks retain owners' rights.
-- **Phase 2 — `/_review` workbench (not yet implemented):** a local dev-only Astro workbench
-  guarded by `import.meta.env.DEV` and excluded from production `dist/`. It will read staged
-  candidate records from `src/site/content/_staging/`, show target path, source tier, source
-  URL, excerpt, retrieval date, current-vs-proposed diff, and a schema-validated whole-file
-  editor, and write approved records into `src/site/content/` via a dev-only endpoint for a
-  clean `git diff`. Phase 1 ships without `/_review` or `_staging`; all new records require
-  human review via PR until Phase 2 lands.
+- **Phase 2 — dev-only `/_review` staging workbench (implemented):** mounted by the dev-only
+  Astro integration `reviewWorkbenchIntegration` (`src/core/review/integration.ts`, wired in
+  `astro.config.mjs`). In `astro:config:setup`, it returns immediately unless `command === "dev"`,
+  guaranteeing zero `/_review` routes, bundles, or assets ever reach production `dist/` (enforced
+  by `tests/build/dist-audit.test.ts`).
+  - **Envelope format (`src/site/content/_staging/*.{yaml,yml,json}`):** validated by
+    `StagedCandidateEnvelopeSchema` (`src/core/review/staging-schema.ts`) with `target` (safe
+    relative path under one of the 9 collections), `payload` (object validated against the target
+    collection's Zod schema via `COLLECTION_SCHEMAS`), `provenance` (on the envelope or fallback
+    from `payload.provenance`), and optional `notes`, `stagedBy`, and `stagedAt`.
+  - **Loopback guard & local API (`src/core/review/api-middleware.ts`):** Vite dev middleware
+    guards `/_review` and `/_review/api/*` to loopback socket addresses (`127.0.0.1`, `::1`,
+    `::ffff:127.0.0.1`) plus loopback `Host` and `Origin` headers unless `REVIEW_ALLOW_LAN=1` is
+    set. Exposes `GET /_review/api/candidates`, `POST /_review/api/validate`,
+    `POST /_review/api/approve` (atomic temp-file write + rename into `src/site/content/` and
+    removal of the staged file), and `POST /_review/api/reject` (deletes staged file only), with
+    symlink and path-traversal rejection in `src/core/review/fs-ops.ts`.
+  - **UI (`src/core/review/ReviewPage.astro` + `ReviewWorkbench.tsx`):** municipality-agnostic
+    workbench using semantic theme tokens, Radix `Tabs`/`Dialog`, live debounced schema validation,
+    side-by-side/unified LCS diff (`src/core/review/diff.ts`), and malformed-envelope handling.
 - **Backlog:** incrementally verify `unverified-legacy` records with primary sources and fill
   missing Filipino copy through human-reviewed contributions.
