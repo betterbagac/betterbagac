@@ -243,7 +243,50 @@ export const siteConfig = MunicipalityConfigSchema.parse({
           "https://commons.wikimedia.org/wiki/File:Bagac_Bataan_beach.jpg",
         objectPosition: "center 55%",
       },
-      municipalHallPhoto,
+      {
+        src: "/assets/images/bagac/st-catherine-parish.webp",
+        width: 900,
+        height: 675,
+        alt: {
+          en: "Facade and belfry of the Diocesan Shrine and Parish of St. Catherine of Alexandria in Bagac, Bataan",
+          fil: "Harapan at kampanaryo ng Diocesan Shrine and Parish of St. Catherine of Alexandria sa Bagac, Bataan",
+        },
+        caption: {
+          en: "Diocesan Shrine and Parish of St. Catherine of Alexandria",
+          fil: "Diocesan Shrine and Parish of St. Catherine of Alexandria",
+        },
+        description: {
+          en: "Historic stone parish church in the Bagac town proper under the Diocese of Balanga.",
+          fil: "Makasaysayang simbahang bato sa kabayanan ng Bagac sa ilalim ng Diyosesis ng Balanga.",
+        },
+        credit: "Judgefloro",
+        license: "CC BY-SA 3.0",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Bagac,Bataanjf6695_13.JPG",
+        objectPosition: "center 35%",
+      },
+      {
+        src: "/assets/images/bagac/death-march-km00.webp",
+        width: 900,
+        height: 675,
+        alt: {
+          en: "Zero Kilometer (KM 00) Bataan Death March obelisk marker in Bagac, Bataan",
+          fil: "Panandang Zero Kilometer (KM 00) ng Bataan Death March sa Bagac, Bataan",
+        },
+        caption: {
+          en: "Zero Kilometer Death March Marker",
+          fil: "Panandang Zero Kilometer ng Death March",
+        },
+        description: {
+          en: "KM 00 obelisk marking the Bagac starting point of the April 1942 Bataan Death March.",
+          fil: "Obeliskong KM 00 na nagmamarka sa pinagsimulan ng 1942 Bataan Death March sa Bagac.",
+        },
+        credit: "Judgefloro",
+        license: "Public domain",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:09703jfHighway_Churches_Bagac_Pilar_Bridges_Bataan_Landmarksfvf_02.JPG",
+        objectPosition: "center 30%",
+      },
     ],
     hallPhoto: municipalHallPhoto,
   },

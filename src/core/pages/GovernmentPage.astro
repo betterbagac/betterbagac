@@ -78,6 +78,13 @@ const description = tChrome(lang, "government.description", {
 const sourceFilePath =
   lang === "fil" ? "src/pages/fil/government.astro" : "src/pages/government.astro";
 
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function officialPosition(official: (typeof officials)[number]): string {
   return resolveLocalizedText(
     official.position ?? official.role ?? official.title,
@@ -310,7 +317,10 @@ function officialPosition(official: (typeof officials)[number]): string {
             </h2>
             <ul class="mt-4 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {barangays.map((barangay) => (
-                <li class="rounded-[var(--radius-container)] border border-border bg-surface px-4 py-3">
+                <li
+                  id={`barangay-${slugify(barangay.name)}`}
+                  class="scroll-mt-28 rounded-[var(--radius-container)] border border-border bg-surface px-4 py-3"
+                >
                   <h3 class="font-display text-base font-semibold text-ink">
                     {barangay.name}
                   </h3>

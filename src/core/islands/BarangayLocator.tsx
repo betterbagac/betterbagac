@@ -14,6 +14,7 @@ export interface BarangayLocatorProps {
   endpoint: string;
   municipalityName: string;
   province: string;
+  variant?: "inline" | "hero";
 }
 
 interface BarangayMatch {
@@ -68,6 +69,7 @@ export function BarangayLocator({
   endpoint,
   municipalityName,
   province,
+  variant = "inline",
 }: BarangayLocatorProps) {
   const [state, setState] = React.useState<LocatorState>({ status: "idle" });
   const requestSeqRef = React.useRef(0);
@@ -198,33 +200,50 @@ export function BarangayLocator({
     buttonLabel = tChrome(lang, "common.retry");
   }
 
+  const isHero = variant === "hero";
+  const hasStatus = state.status !== "idle" && state.status !== "checking";
+
   return (
-    <div className="mt-4 border-t border-border pt-4">
-      {!isUnsupported ? (
-        <Button
-          variant="outline"
-          size="sm"
-          className="min-h-[44px] text-xs sm:min-h-[36px]"
-          onClick={checkLocation}
-          disabled={isChecking}
+    <div
+      className={
+        isHero
+          ? "rounded-[var(--radius-container)] border border-[var(--hero-border)] bg-surface px-4 py-3"
+          : "mt-4 border-t border-border pt-4"
+      }
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        {!isUnsupported ? (
+          <Button
+            variant="outline"
+            size="sm"
+            className="min-h-[44px] shrink-0 text-xs sm:min-h-[36px]"
+            onClick={checkLocation}
+            disabled={isChecking}
+          >
+            {isChecking || state.status === "idle" ? (
+              <LocateFixed
+                className={`h-4 w-4 shrink-0${isChecking ? " animate-pulse" : ""}`}
+                aria-hidden="true"
+              />
+            ) : (
+              <RotateCw className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            {buttonLabel}
+          </Button>
+        ) : null}
+
+        <p
+          className={
+            isHero
+              ? "min-w-0 flex-1 text-xs leading-relaxed text-ink-muted"
+              : "mt-0 max-w-prose text-xs leading-relaxed text-ink-muted"
+          }
         >
-          {isChecking || state.status === "idle" ? (
-            <LocateFixed
-              className={`h-4 w-4 shrink-0${isChecking ? " animate-pulse" : ""}`}
-              aria-hidden="true"
-            />
-          ) : (
-            <RotateCw className="h-4 w-4 shrink-0" aria-hidden="true" />
-          )}
-          {buttonLabel}
-        </Button>
-      ) : null}
+          {tChrome(lang, "locator.privacyHint")}
+        </p>
+      </div>
 
-      <p className="mt-2 max-w-prose text-xs leading-relaxed text-ink-muted">
-        {tChrome(lang, "locator.privacyHint")}
-      </p>
-
-      <div aria-live="polite" className="mt-3">
+      <div aria-live="polite" className={hasStatus ? "mt-2.5" : undefined}>
         {state.status === "inMunicipality" ? (
           <div className="flex items-start gap-2 rounded-[var(--radius-container)] border border-[var(--status-ok)]/30 bg-[var(--status-ok)]/15 px-3 py-2.5 text-sm text-[var(--status-ok)]">
             <CheckCircle2

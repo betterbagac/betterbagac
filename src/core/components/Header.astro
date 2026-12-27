@@ -43,6 +43,22 @@ const openInNewTabLabel = tChrome(lang, "common.openInNewTab");
 
 const navigatorLabel = `${siteConfig.project.displayName} — ${menuLabel}`;
 
+const barangayLookupUrl = siteConfig.geo.barangayLookupUrl;
+const locatorStripPrompt = tChrome(lang, "locator.stripPrompt", {
+  municipality: siteConfig.municipalityName,
+});
+const locatorStripPromptShort = tChrome(lang, "locator.stripPromptShort");
+const locatorCheckButton = tChrome(lang, "locator.checkButton");
+const locatorCheckAgain = tChrome(lang, "locator.checkAgain");
+const locatorRetry = tChrome(lang, "common.retry");
+const locatorChecking = tChrome(lang, "locator.checking");
+const locatorInFullTemplate = tChrome(lang, "locator.inMunicipality");
+const locatorOutsideFullTemplate = tChrome(lang, "locator.outsideMunicipality");
+const locatorOutsideCountry = tChrome(lang, "locator.outsideCountry");
+const locatorDeniedFull = tChrome(lang, "locator.permissionDenied");
+const locatorUnsupported = tChrome(lang, "locator.unsupported");
+const locatorUnavailableFull = tChrome(lang, "locator.unavailable");
+
 const navLinkClass =
   "whitespace-nowrap rounded-[var(--radius-control)] px-2 py-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-band hover:text-ink";
 const activeNavLinkClass = `${navLinkClass} bg-band text-accent`;
@@ -155,7 +171,7 @@ const summaryMarkerClass =
         }
       </nav>
 
-      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <div class="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
         <nav
           class="flex items-center rounded-[var(--radius-control)] border border-border bg-surface px-0.5 text-xs font-semibold"
           aria-label={languageLabel}
@@ -165,7 +181,7 @@ const summaryMarkerClass =
             hreflang="en"
             lang="en"
             aria-current={lang === "en" ? "page" : undefined}
-            class={`inline-flex min-h-[44px] min-w-[38px] items-center justify-center px-1 py-1 sm:min-h-[36px] sm:min-w-[36px] sm:px-1.5 ${lang === "en" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
+            class={`inline-flex min-h-[44px] min-w-[36px] items-center justify-center px-1 py-1 sm:min-h-[36px] sm:px-1.5 ${lang === "en" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
           >
             EN
           </a>
@@ -175,7 +191,7 @@ const summaryMarkerClass =
             hreflang="fil"
             lang="fil"
             aria-current={lang === "fil" ? "page" : undefined}
-            class={`inline-flex min-h-[44px] min-w-[38px] items-center justify-center px-1 py-1 sm:min-h-[36px] sm:min-w-[36px] sm:px-1.5 ${lang === "fil" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
+            class={`inline-flex min-h-[44px] min-w-[36px] items-center justify-center px-1 py-1 sm:min-h-[36px] sm:px-1.5 ${lang === "fil" ? "text-accent underline decoration-1 underline-offset-2" : "text-ink-muted hover:text-accent"}`}
           >
             FIL
           </a>
@@ -184,7 +200,7 @@ const summaryMarkerClass =
         <button
           type="button"
           data-theme-toggle
-          class="inline-flex min-h-[44px] min-w-[40px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:min-h-[36px] sm:min-w-[36px]"
+          class="inline-flex min-h-[44px] min-w-[36px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:min-h-[36px]"
         >
           <span class="theme-light-only items-center justify-center">
             <svg
@@ -201,7 +217,7 @@ const summaryMarkerClass =
             </svg>
             <span class="sr-only">{tChrome(lang, "theme.toDark")}</span>
           </span>
-          <span class="theme-dark-only items-center justify-center text-white">
+          <span class="theme-dark-only items-center justify-center text-ink">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -239,7 +255,7 @@ const summaryMarkerClass =
             {menuLabel}
           </summary>
           <div
-            class="absolute inset-x-0 top-full z-40 border-b border-border bg-ground px-4 pb-4 pt-2"
+            class="absolute inset-x-0 top-full z-40 border-b border-border bg-ground px-4 pb-4 pt-2 shadow-[var(--shadow-overlay)]"
           >
             <nav
               class="mx-auto grid max-w-6xl gap-0.5"
@@ -328,6 +344,72 @@ const summaryMarkerClass =
       </div>
     </div>
   </header>
+  {
+    barangayLookupUrl && (
+      <div
+        data-barangay-strip-shell
+        class="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none data-[strip-hidden=true]:grid-rows-[0fr] data-[strip-hidden=true]:opacity-0 data-[strip-hidden=true]:pointer-events-none"
+      >
+        <div class="overflow-hidden bg-surface">
+          <div
+            data-barangay-strip
+            class="border-b border-border bg-band text-ink transition-colors duration-150"
+          >
+            <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
+              <div class="flex min-w-0 items-center gap-1.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  class="h-3.5 w-3.5 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <p
+                  data-barangay-status
+                  aria-live="polite"
+                  class="min-w-0 truncate"
+                  title={locatorStripPrompt}
+                >
+                  <span class="sm:hidden">{locatorStripPromptShort}</span>
+                  <span class="hidden sm:inline">{locatorStripPrompt}</span>
+                </p>
+              </div>
+              <div class="shrink-0">
+                <button
+                  type="button"
+                  data-barangay-locator
+                  data-endpoint={barangayLookupUrl}
+                  data-municipality={siteConfig.municipalityName}
+                  data-province={siteConfig.province}
+                  data-label-strip-prompt={locatorStripPrompt}
+                  data-label-checking={locatorChecking}
+                  data-label-check-again={locatorCheckAgain}
+                  data-label-retry={locatorRetry}
+                  data-label-in-full-template={locatorInFullTemplate}
+                  data-label-outside-full-template={locatorOutsideFullTemplate}
+                  data-label-outside-country={locatorOutsideCountry}
+                  data-label-denied-full={locatorDeniedFull}
+                  data-label-unsupported={locatorUnsupported}
+                  data-label-unavailable-full={locatorUnavailableFull}
+                  class="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-control)] border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] sm:min-h-[30px]"
+                >
+                  {locatorCheckButton}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
   {showCornice && HeaderCornice && <HeaderCornice />}
 </div>
 <script is:inline>
@@ -404,5 +486,309 @@ const summaryMarkerClass =
       applyMeta();
       window.dispatchEvent(new CustomEvent("portal-theme-change"));
     });
+
+    const locatorStrip = document.querySelector("[data-barangay-strip]");
+    const locatorButton = document.querySelector("[data-barangay-locator]");
+    if (locatorStrip && locatorButton) {
+      const locatorStorageKey = "portal-barangay-status";
+      const locatorStatus = locatorStrip.querySelector(
+        "[data-barangay-status]",
+      );
+      const locatorStripStateClasses = {
+        idle: "border-border bg-band/80 text-ink",
+        checking: "border-border bg-band/80 text-ink",
+        in: "border-[var(--status-ok)]/30 bg-[var(--status-ok)]/15 text-[var(--status-ok)]",
+        outside: "border-border bg-band text-ink",
+        outsideCountry: "border-border bg-band text-ink",
+        denied:
+          "border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 text-[var(--status-alert)]",
+        unavailable:
+          "border-[var(--status-alert)]/30 bg-[var(--status-alert)]/10 text-[var(--status-alert)]",
+        unsupported: "border-border bg-band text-ink-muted",
+      };
+      const locatorEndpoint = locatorButton.getAttribute("data-endpoint") || "";
+      const locatorMunicipality =
+        locatorButton.getAttribute("data-municipality") || "";
+      const locatorProvince =
+        locatorButton.getAttribute("data-province") || "";
+      const locatorLabelStripPrompt =
+        locatorButton.getAttribute("data-label-strip-prompt") || "";
+      const locatorLabelChecking =
+        locatorButton.getAttribute("data-label-checking") || "";
+      const locatorLabelCheckAgain =
+        locatorButton.getAttribute("data-label-check-again") || "";
+      const locatorLabelRetry =
+        locatorButton.getAttribute("data-label-retry") || "";
+      const locatorLabelInFullTemplate =
+        locatorButton.getAttribute("data-label-in-full-template") || "";
+      const locatorLabelOutsideFullTemplate =
+        locatorButton.getAttribute("data-label-outside-full-template") || "";
+      const locatorLabelOutsideCountry =
+        locatorButton.getAttribute("data-label-outside-country") || "";
+      const locatorLabelDeniedFull =
+        locatorButton.getAttribute("data-label-denied-full") || "";
+      const locatorLabelUnsupported =
+        locatorButton.getAttribute("data-label-unsupported") || "";
+      const locatorLabelUnavailableFull =
+        locatorButton.getAttribute("data-label-unavailable-full") || "";
+
+      const formatLocatorLabel = (template, params) =>
+        template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) =>
+          Object.prototype.hasOwnProperty.call(params, name)
+            ? String(params[name])
+            : match,
+        );
+
+      const applyLocatorState = (state, text, buttonText) => {
+        const labelText = text || locatorLabelStripPrompt;
+        const stateClass =
+          locatorStripStateClasses[state] ||
+          locatorStripStateClasses.idle;
+        locatorStrip.className =
+          `border-b transition-colors duration-150 ${stateClass}`;
+        locatorStrip.dataset.state = state;
+        if (locatorStatus) {
+          locatorStatus.textContent = labelText;
+          locatorStatus.title = labelText;
+        }
+        const isUnsupported = state === "unsupported";
+        locatorButton.style.display = isUnsupported ? "none" : "";
+        locatorButton.hidden = isUnsupported;
+        if (buttonText) locatorButton.textContent = buttonText;
+      };
+
+      const setLocatorStatus = (state, text, buttonText, persist) => {
+        applyLocatorState(state, text, buttonText);
+        if (!persist) return;
+        try {
+          sessionStorage.setItem(
+            locatorStorageKey,
+            JSON.stringify({ state, text, buttonText }),
+          );
+        } catch (_error) {
+          /* Ignore storage errors; the status still shows for this page. */
+        }
+      };
+
+      try {
+        const stored = sessionStorage.getItem(locatorStorageKey);
+        if (stored) {
+          const saved = JSON.parse(stored);
+          if (
+            saved &&
+            typeof saved.state === "string" &&
+            typeof saved.text === "string" &&
+            saved.text.length > 0 &&
+            typeof saved.buttonText === "string" &&
+            Object.prototype.hasOwnProperty.call(
+              locatorStripStateClasses,
+              saved.state,
+            )
+          ) {
+            applyLocatorState(saved.state, saved.text, saved.buttonText);
+          }
+        }
+      } catch (_error) {
+        /* Ignore malformed or unavailable storage. */
+      }
+
+      const lookupBarangay = async (latitude, longitude) => {
+        const separator = locatorEndpoint.includes("?") ? "&" : "?";
+        const url =
+          `${locatorEndpoint}${separator}lat=${encodeURIComponent(String(latitude))}` +
+          `&lng=${encodeURIComponent(String(longitude))}`;
+        try {
+          const response = await fetch(url);
+          if (response.status === 404) {
+            const text = formatLocatorLabel(locatorLabelOutsideCountry, {
+              municipality: locatorMunicipality,
+            });
+            setLocatorStatus(
+              "outsideCountry",
+              text,
+              locatorLabelCheckAgain,
+              true,
+            );
+            return;
+          }
+          if (!response.ok) throw new Error("unavailable");
+
+          let payload;
+          try {
+            payload = await response.json();
+          } catch (_error) {
+            throw new Error("unavailable");
+          }
+
+          const barangay =
+            payload &&
+            typeof payload === "object" &&
+            payload.barangay &&
+            typeof payload.barangay === "object"
+              ? payload.barangay
+              : null;
+          if (
+            !barangay ||
+            typeof barangay.name !== "string" ||
+            barangay.name.trim().length === 0 ||
+            typeof barangay.city !== "string" ||
+            typeof barangay.province !== "string"
+          ) {
+            throw new Error("unavailable");
+          }
+
+          const name = barangay.name.trim();
+          const city = barangay.city.trim();
+          const barangayProvince = barangay.province.trim();
+          const normalize = (value) => value.trim().toLowerCase();
+          const cityMatches =
+            normalize(city) === normalize(locatorMunicipality);
+          const provinceMatches =
+            barangayProvince.length === 0 ||
+            normalize(barangayProvince) === normalize(locatorProvince);
+
+          if (cityMatches && provinceMatches) {
+            const text = formatLocatorLabel(locatorLabelInFullTemplate, {
+              barangay: name,
+              municipality: locatorMunicipality,
+            });
+            setLocatorStatus("in", text, locatorLabelCheckAgain, true);
+            return;
+          }
+
+          const parts = [`Brgy. ${name}`];
+          if (city.length > 0) parts.push(city);
+          if (barangayProvince.length > 0) parts.push(barangayProvince);
+          const location = parts.join(", ");
+          const text = formatLocatorLabel(
+            locatorLabelOutsideFullTemplate,
+            { municipality: locatorMunicipality, location },
+          );
+          setLocatorStatus("outside", text, locatorLabelCheckAgain, true);
+        } catch (_error) {
+          setLocatorStatus(
+            "unavailable",
+            locatorLabelUnavailableFull,
+            locatorLabelRetry,
+            true,
+          );
+        }
+      };
+
+      locatorButton.addEventListener("click", () => {
+        if (locatorStrip.dataset.state === "checking") return;
+        if (
+          typeof navigator === "undefined" ||
+          !("geolocation" in navigator) ||
+          !navigator.geolocation
+        ) {
+          setLocatorStatus(
+            "unsupported",
+            locatorLabelUnsupported,
+            "",
+            true,
+          );
+          return;
+        }
+        applyLocatorState("checking", locatorLabelChecking);
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            void lookupBarangay(
+              position.coords.latitude,
+              position.coords.longitude,
+            );
+          },
+          (error) => {
+            if (error && error.code === 1) {
+              setLocatorStatus(
+                "denied",
+                locatorLabelDeniedFull,
+                locatorLabelRetry,
+                true,
+              );
+            } else {
+              setLocatorStatus(
+                "unavailable",
+                locatorLabelUnavailableFull,
+                locatorLabelRetry,
+                true,
+              );
+            }
+          },
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 },
+        );
+      });
+    }
+
+    const stripShell = document.querySelector("[data-barangay-strip-shell]");
+    if (stripShell && locatorStrip) {
+      let lastScrollY = window.scrollY;
+      let lastScrollTime = performance.now();
+      let downTravel = 0;
+      let upTravel = 0;
+      let scrollFrame = 0;
+
+      const canHideStrip = () =>
+        window.scrollY > 48 &&
+        !stripShell.matches(":focus-within") &&
+        locatorStrip.dataset.state !== "checking" &&
+        !document.querySelector("details[data-header-menu][open]");
+
+      const updateStripVisibility = () => {
+        scrollFrame = 0;
+        const now = performance.now();
+        const currentY = window.scrollY;
+        const deltaY = currentY - lastScrollY;
+        const elapsed = Math.max(now - lastScrollTime, 1);
+        lastScrollY = currentY;
+        lastScrollTime = now;
+
+        if (currentY <= 48) {
+          downTravel = 0;
+          upTravel = 0;
+          if (stripShell.dataset.stripHidden === "true") {
+            stripShell.dataset.stripHidden = "false";
+          }
+          return;
+        }
+
+        if (deltaY > 0) {
+          upTravel = 0;
+          downTravel += deltaY;
+          if (!canHideStrip()) {
+            downTravel = 0;
+            return;
+          }
+          if (window.scrollY > 80 && downTravel >= 24) {
+            stripShell.dataset.stripHidden = "true";
+            downTravel = 0;
+          }
+          return;
+        }
+
+        if (deltaY < 0) {
+          downTravel = 0;
+          const upward = -deltaY;
+          upTravel += upward;
+          const upwardVelocity = upward / elapsed;
+          if (
+            stripShell.dataset.stripHidden === "true" &&
+            ((upwardVelocity >= 0.75 && upTravel >= 28) || upTravel >= 220)
+          ) {
+            stripShell.dataset.stripHidden = "false";
+            upTravel = 0;
+          }
+        }
+      };
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollFrame) return;
+          scrollFrame = window.requestAnimationFrame(updateStripVisibility);
+        },
+        { passive: true },
+      );
+    }
   })();
 </script>

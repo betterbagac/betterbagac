@@ -54,7 +54,7 @@
   --dark-accent: #E07B56;
   --dark-accent-hover: #EC9370;
   --dark-primary: #B54A2B;
-  --dark-primary-hover: #C95736;
+  --dark-primary-hover: #A03E22;
   --dark-primary-foreground: #FCF9F2;
   --dark-accent-brass: #D4B06A;
   --dark-status-ok: #5BB38D;
@@ -106,6 +106,7 @@
   --civic-blue: var(--light-civic-blue);
   --civic-blue-soft: var(--light-civic-blue-soft);
   --civic-blue-border: var(--light-civic-blue-border);
+  --civic-blue-on-dark: #6FA3E0;
   --hotline-bg: var(--light-hotline-bg);
   --hotline-ink: var(--light-hotline-ink);
   --hero-bg: var(--light-hero-bg);

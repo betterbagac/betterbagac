@@ -172,6 +172,15 @@ const enMessages = {
   "live.offline":
     "Live data unavailable. Values are not shown when unavailable.",
 
+  "locator.headerIdle": "Check barangay",
+  "locator.headerChecking": "Checking…",
+  "locator.headerIn": "Brgy. {barangay}, {municipality}",
+  "locator.headerOutside": "Outside {municipality}",
+  "locator.headerDenied": "Location denied",
+  "locator.headerUnavailable": "Location unavailable",
+  "locator.stripPrompt":
+    "Check if you are in {municipality} and which barangay.",
+  "locator.stripPromptShort": "Check your barangay",
   "locator.checkButton": "Check my barangay",
   "locator.checkAgain": "Check again",
   "locator.checking": "Checking location…",
@@ -795,6 +804,15 @@ const filMessages = {
   "live.offline":
     "Hindi available ang live na datos. Hindi ipinapakita ang mga halaga kapag hindi available.",
 
+  "locator.headerIdle": "Suriin barangay",
+  "locator.headerChecking": "Sinusuri…",
+  "locator.headerIn": "Brgy. {barangay}, {municipality}",
+  "locator.headerOutside": "Labas ng {municipality}",
+  "locator.headerDenied": "Tinanggihan",
+  "locator.headerUnavailable": "Hindi available",
+  "locator.stripPrompt":
+    "Suriin kung nasa {municipality} ka at kung saang barangay.",
+  "locator.stripPromptShort": "Alamin ang barangay",
   "locator.checkButton": "Suriin ang aking barangay",
   "locator.checkAgain": "Suriin muli",
   "locator.checking": "Sinusuri ang lokasyon…",

@@ -163,6 +163,21 @@
 }
 
 @layer components {
+  .photo-adaptive {
+    filter: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+      .photo-adaptive {
+      filter: brightness(0.92) contrast(1.03);
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .photo-adaptive {
+    filter: brightness(0.92) contrast(1.03);
+  }
+
   .hero-dusk {
     background-color: var(--hero-bg);
     background-image:

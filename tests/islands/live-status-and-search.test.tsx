@@ -301,7 +301,9 @@ describe("SearchModal", () => {
     await user.click(screen.getByRole("button", { name: /Search/i }));
     expect(screen.getByRole("dialog")).toBeTruthy();
 
-    const input = screen.getByRole("textbox");
+    const input = screen.getByRole("combobox", {
+      name: /Search services/i,
+    });
     await user.type(input, "amilyar");
 
     const link = await screen.findByRole("link", {
@@ -507,7 +509,9 @@ describe("SearchModal", () => {
       within(dialog).getByRole("button", { name: "birth certificate" }),
     );
 
-    const input = within(dialog).getByRole("textbox") as HTMLInputElement;
+    const input = within(dialog).getByRole("combobox", {
+      name: /Search services/i,
+    }) as HTMLInputElement;
     expect(input.value).toBe("birth certificate");
     expect(
       await within(dialog).findByRole("link", { name: /Birth Certificate/i }),
@@ -522,7 +526,10 @@ describe("SearchModal", () => {
 
     await user.click(screen.getByRole("button", { name: /Search/i }));
     const dialog = await screen.findByRole("dialog");
-    await user.type(within(dialog).getByRole("textbox"), "birth");
+    await user.type(
+      within(dialog).getByRole("combobox", { name: /Search services/i }),
+      "birth",
+    );
 
     const link = await within(dialog).findByRole("link", {
       name: /Birth Certificate/i,
@@ -549,7 +556,9 @@ describe("SearchModal", () => {
 
     await user.click(screen.getByRole("button", { name: /Search/i }));
     const dialog = await screen.findByRole("dialog");
-    const input = within(dialog).getByRole("textbox");
+    const input = within(dialog).getByRole("combobox", {
+      name: /Search services/i,
+    });
     await user.type(input, "certifcate");
     expect(
       await within(dialog).findByRole("link", {
@@ -616,7 +625,9 @@ describe("SearchModal", () => {
 
     await user.click(screen.getByRole("button", { name: /Maghanap/i }));
     const dialog = await screen.findByRole("dialog");
-    const input = within(dialog).getByRole("textbox");
+    const input = within(dialog).getByRole("combobox", {
+      name: /Maghanap ng serbisyo/i,
+    });
     await user.type(input, "sertipiko");
 
     const link = await screen.findByRole("link", {

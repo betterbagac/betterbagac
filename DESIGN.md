@@ -14,6 +14,26 @@ colors:
   herb-verified: "#1F5E48"
   toasted-ochre: "#8A4610"
   alert-vermilion: "#B82924"
+  civic-blue: "#1D4E89"
+  civic-blue-on-dark: "#6FA3E0"
+  espresso-dusk: "#2A1B13"
+  espresso-ground: "#1D1713"
+  smoked-piedra: "#271F19"
+  warm-cedar: "#31261F"
+  capiz-cream: "#F4ECE0"
+  soft-sand: "#C5B49D"
+  aged-timber: "#4A3B30"
+  lantern-terracotta: "#E07B56"
+  lantern-primary: "#B54A2B"
+  lantern-primary-hover: "#A03E22"
+  lantern-brass: "#D4B06A"
+  sage-verified: "#5BB38D"
+  warm-ochre: "#E39C4F"
+  brick-vermilion: "#9E2520"
+  hotline-dark: "#18304D"
+  hotline-ink-dark: "#EEF4FB"
+  espresso-dusk-dark: "#16110E"
+  footer-dark: "#130F0C"
 typography:
   display:
     fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif"
@@ -181,8 +201,11 @@ strictly in `src/site/theme.css`:
   card surface (`#31261F`), deep footer ground (`#130F0C`), Aged Timber border (`#4A3B30`).
 - **Ink:** Capiz Cream primary (`#F4ECE0`, 14.3:1 on ground), Soft Sand muted (`#C5B49D`, 8.2:1).
 - **Accent split for AA contrast:** Lantern Terracotta (`#E07B56`, hover `#EC9370`) for links,
-  focus rings, and active text; deep Terracotta (`#B54A2B`, hover `#C95736`) with `#FCF9F2` text
+  focus rings, and active text; deep Terracotta (`#B54A2B`, hover `#A03E22`, >5.4:1) with `#FCF9F2` text
   for solid primary buttons (`--primary`). Lantern Brass (`#D4B06A`) for decorative rules/cornice.
+- **BetterGov civic-blue network layer:** Civic Blue (`#1D4E89` light / `#18304D` dark) for the
+  top hotline & network utility strip, with `#6FA3E0` (`--civic-blue-on-dark`) for the network
+  indicator dot on dark footer surfaces.
 - **Status:** Sage Herb verified (`#5BB38D`), Warm Ochre warning (`#E39C4F`), deep Brick Vermilion
   emergency strip (`#9E2520`) with `#FCF9F2` text.
 - **Assets & charts:** Header swaps cleanly to `siteConfig.assets.logoWhite` via pure CSS
@@ -258,8 +281,18 @@ separated from the next group by `24px`.
 
 A sticky header sits over the page with a 4px Baldosa cornice band beneath it. The header
 carries the logo, desktop navigation, a Transparency `<details>` menu (Budget overview +
-external Public record ↗), and an always-visible `EN | FIL` static language toggle. On small
-screens, navigation collapses into a CSS-only `<details>` menu while `EN | FIL` stays visible.
+external Public record ↗), and an always-visible `EN | FIL` static language toggle. When a
+barangay lookup endpoint is configured, a slim full-width sticky location strip renders
+directly below the main navbar row (inside the sticky wrapper, above the cornice): a MapPin
+icon and opt-in prompt/status on the left (shortened on mobile so it never truncates), and a
+`Check my barangay` button on the right (`>=44px` tap target on mobile). The strip collapses
+smoothly via a CSS grid-row transition when scrolling down past `80px`, stays tucked during
+slow upward reading nudges, and reappears near the top (`<=48px`) or on deliberate/fast upward
+scrolls (and never hides while focused, checking, or when the mobile menu is open). It shifts
+its border, fill, and ink for inside-municipality, outside, denied/unavailable, and unsupported
+states, persists only the resolved status text in session storage (never coordinates), and
+truncates long barangay names with a full-text title. On small screens, navigation collapses
+into a CSS-only `<details>` menu with an overlay shadow while `EN | FIL` stays visible.
 Bands alternate Lime Plaster, Piedra Stone, and Warm Paper to carry structure without rules
 or shadows.
 

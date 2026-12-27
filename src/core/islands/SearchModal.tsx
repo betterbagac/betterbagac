@@ -212,6 +212,10 @@ export function SearchModal({
       : undefined;
   const activeModalResultIndex =
     results.length === 0 ? 0 : Math.min(activeIndex, results.length - 1);
+  const activeModalOptionId =
+    open && isSearching && results.length > 0
+      ? `${resultsListId}-option-${activeModalResultIndex}`
+      : undefined;
   const activeSuggestionIndex =
     suggestions.length === 0
       ? 0
@@ -264,29 +268,31 @@ export function SearchModal({
 
   React.useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if (
-        event.key !== "/" ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        isTextInput(event.target)
-      ) {
+      const isCmdK =
+        (event.metaKey || event.ctrlKey) &&
+        !event.altKey &&
+        event.key.toLowerCase() === "k";
+      const isSlash =
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isTextInput(event.target);
+      if (!isCmdK && !isSlash) return;
+      event.preventDefault();
+      if (isHero && !isMobile) {
+        inputRef.current?.focus();
         return;
       }
-      event.preventDefault();
-      if (isHero) {
-        if (isMobile) {
-          setOpen(true);
-        } else {
-          inputRef.current?.focus();
-        }
-      } else {
-        setOpen(true);
+      if (open) {
+        inputRef.current?.focus();
+        return;
       }
+      setOpen(true);
     };
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, [isHero, isMobile]);
+  }, [isHero, isMobile, open]);
 
   React.useEffect(() => {
     if (!isHero || isMobile || !panelOpen) return;
@@ -751,6 +757,11 @@ export function SearchModal({
           <Input
             ref={inputRef}
             value={query}
+            role="combobox"
+            aria-expanded={open && isSearching && results.length > 0}
+            aria-controls={resultsListId}
+            aria-activedescendant={activeModalOptionId}
+            aria-autocomplete="list"
             onChange={(event) => {
               setQuery(event.target.value);
               setActiveIndex(0);
@@ -761,7 +772,7 @@ export function SearchModal({
             autoComplete="off"
             className={cn(
               "min-h-[44px] bg-ground pl-9 text-base sm:text-sm",
-              query ? "pr-11" : "pr-3",
+              query ? "pr-16" : "pr-3",
             )}
           />
           {query ? (
@@ -773,9 +784,9 @@ export function SearchModal({
                 setActiveIndex(0);
                 inputRef.current?.focus();
               }}
-              className="absolute right-1.5 top-1/2 inline-flex min-h-[40px] min-w-[40px] -translate-y-1/2 items-center justify-center rounded-[var(--radius-control)] text-ink-muted transition-colors duration-150 hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+              className="absolute right-1.5 top-1/2 inline-flex min-h-[44px] -translate-y-1/2 items-center justify-center rounded-[var(--radius-control)] px-2 text-xs font-medium text-ink-muted transition-colors duration-150 hover:bg-band hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
             >
-              <X aria-hidden="true" className="h-4 w-4" />
+              {tChrome(lang, "search.clearRecent")}
             </button>
           ) : null}
         </div>
